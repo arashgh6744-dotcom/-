@@ -1,0 +1,88 @@
+name: aromist
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: on-failure
+    environment:
+      POSTGRES_USER: aromist
+      POSTGRES_PASSWORD: aromist_local_dev
+      POSTGRES_DB: aromist
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aromist -d aromist"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # One-shot: installs deps into its own volume, pushes the schema, seeds data.
+  migrate:
+    image: node:22-bookworm
+    working_dir: /workspace
+    restart: "no"
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/workspace
+      - deps_migrate:/workspace/node_modules
+    environment:
+      DATABASE_URL: postgresql://aromist:aromist_local_dev@db:5432/aromist?schema=public
+      NODE_ENV: development
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        npm ci --no-audit --no-fund
+        npx prisma db push --skip-generate
+        npx tsx prisma/seed.ts
+
+  web:
+    image: node:22-bookworm
+    working_dir: /workspace
+    restart: on-failure
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/workspace
+      - deps_web:/workspace/node_modules
+    environment:
+      DATABASE_URL: postgresql://aromist:aromist_local_dev@db:5432/aromist?schema=public
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+      CHOKIDAR_USEPOLLING: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Next dev restarts itself when its heap nears the V8 limit; a larger heap
+      # keeps the preview stable while compiling ~50 routes.
+      NODE_OPTIONS: --max-old-space-size=4096
+      BASE44_PREVIEW_MODE: ${BASE44_PREVIEW_MODE:-}
+      BASE44_PUBLIC_HOST_SUFFIX: ${BASE44_PUBLIC_HOST_SUFFIX:-}
+      BASE44_SANDBOX_HOST_DOMAIN: ${BASE44_SANDBOX_HOST_DOMAIN:-}
+    env_file:
+      - ./.env.base44-defaults
+      - /run/base44/app.env
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    command:
+      - sh
+      - -ec
+      - |
+        npm ci --no-audit --no-fund
+        exec npm run dev
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 8s
+      retries: 20
+      start_period: 180s
+
+volumes:
+  pgdata:
+  deps_web:
+  deps_migrate:

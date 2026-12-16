@@ -1,0 +1,174 @@
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
+import { readCart, CART_COOKIE } from '@/lib/cart';
+import { getCurrentUser } from '@/lib/auth';
+import { getSettings } from '@/lib/settings';
+import { makeOrderNumber } from '@/lib/utils';
+import { cookies } from 'next/headers';
+
+export const dynamic = 'force-dynamic';
+
+const schema = z.object({
+  name: z.string().min(3, 'نام و نام خانوادگی را کامل وارد کنید.'),
+  phone: z.string().regex(/^09\d{9}$/, 'شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.'),
+  email: z.string().email('ایمیل معتبر نیست.').optional().or(z.literal('')),
+  province: z.string().min(2, 'استان را انتخاب کنید.'),
+  city: z.string().min(2, 'شهر را وارد کنید.'),
+  addressLine: z.string().min(10, 'نشانی را کامل وارد کنید.'),
+  postalCode: z.string().regex(/^\d{10}$/, 'کد پستی باید ۱۰ رقم باشد.'),
+  buildingNo: z.string().optional(),
+  unit: z.string().optional(),
+  note: z.string().optional(),
+  shippingMethodId: z.string().min(1, 'روش ارسال را انتخاب کنید.'),
+  discountCode: z.string().optional(),
+});
+
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? 'اطلاعات وارد شده معتبر نیست.' },
+      { status: 400 },
+    );
+  }
+
+  const user = await getCurrentUser();
+  const cart = await readCart();
+  if (!cart || cart.items.length === 0) {
+    return NextResponse.json({ error: 'سبد خرید خالی است.' }, { status: 400 });
+  }
+
+  // Re-read every variant from the database — client prices are never trusted.
+  const variantIds = cart.items.map((i) => i.variantId);
+  const variants = await prisma.productVariant.findMany({
+    where: { id: { in: variantIds } },
+    include: { product: { include: { brand: true } } },
+  });
+
+  const lines = cart.items.map((item) => {
+    const v = variants.find((x) => x.id === item.variantId);
+    if (!v || !v.isActive || !v.product.isActive) return { error: 'یکی از محصولات سبد خرید در دسترس نیست.' };
+    if (v.stock < item.quantity) {
+      return { error: `موجودی «${v.product.nameFa}» کافی نیست. موجودی فعلی: ${v.stock}` };
+    }
+    return {
+      variantId: v.id,
+      productSlug: v.product.slug,
+      productNameFa: v.product.nameFa,
+      brandNameFa: v.product.brand.nameFa,
+      imageUrl: v.product.images?.[0] ?? null,
+      volumeMl: v.volumeMl,
+      unitPrice: v.price,
+      quantity: item.quantity,
+      lineTotal: v.price * item.quantity,
+    };
+  });
+
+  const invalid = lines.find((l) => 'error' in l) as { error: string } | undefined;
+  if (invalid) return NextResponse.json({ error: invalid.error }, { status: 409 });
+
+  const validLines = lines as Array<{
+    variantId: string;
+    productSlug: string;
+    productNameFa: string;
+    brandNameFa: string;
+    imageUrl: string | null;
+    volumeMl: number;
+    unitPrice: number;
+    quantity: number;
+    lineTotal: number;
+  }>;
+
+  const subtotal = validLines.reduce((s, l) => s + l.lineTotal, 0);
+
+  const method = await prisma.shippingMethod.findUnique({
+    where: { id: parsed.data.shippingMethodId },
+  });
+  if (!method || !method.isActive) {
+    return NextResponse.json({ error: 'روش ارسال انتخاب‌شده در دسترس نیست.' }, { status: 400 });
+  }
+
+  const settings = await getSettings();
+  const shippingCost = subtotal >= settings.freeShippingThreshold ? 0 : method.cost;
+
+  let discountTotal = 0;
+  let discountCode: string | null = null;
+  let discountId: string | null = null;
+
+  if (parsed.data.discountCode && parsed.data.discountCode.trim()) {
+    const code = parsed.data.discountCode.trim().toUpperCase();
+    const discount = await prisma.discount.findUnique({ where: { code } });
+    const now = new Date();
+    const usable =
+      discount &&
+      discount.isActive &&
+      (!discount.startsAt || discount.startsAt <= now) &&
+      (!discount.expiresAt || discount.expiresAt >= now) &&
+      (!discount.usageLimit || discount.usedCount < discount.usageLimit) &&
+      subtotal >= discount.minOrderAmount;
+
+    if (!usable) {
+      return NextResponse.json({ error: 'کد تخفیف معتبر نیست یا شرایط استفاده را ندارد.' }, { status: 400 });
+    }
+
+    discountTotal =
+      discount.type === 'PERCENT'
+        ? Math.round((subtotal * discount.value) / 100)
+        : discount.value;
+    if (discount.maxDiscount) discountTotal = Math.min(discountTotal, discount.maxDiscount);
+    discountTotal = Math.min(discountTotal, subtotal);
+    discountCode = discount.code;
+    discountId = discount.id;
+  }
+
+  const total = Math.max(0, subtotal - discountTotal + shippingCost);
+
+  const order = await prisma.order.create({
+    data: {
+      orderNumber: makeOrderNumber(),
+      userId: user?.id ?? null,
+      status: 'PENDING_PAYMENT',
+      paymentStatus: 'UNPAID',
+      subtotal,
+      discountTotal,
+      shippingCost,
+      total,
+      discountCode,
+      receiverName: parsed.data.name,
+      receiverPhone: parsed.data.phone,
+      province: parsed.data.province,
+      city: parsed.data.city,
+      addressLine: parsed.data.addressLine,
+      postalCode: parsed.data.postalCode,
+      buildingNo: parsed.data.buildingNo || null,
+      unit: parsed.data.unit || null,
+      deliveryNote: parsed.data.note || null,
+      shippingMethodName: method.name,
+      items: { create: validLines },
+      payments: { create: { gateway: 'zarinpal', amount: total, status: 'UNPAID' } },
+    },
+  });
+
+  if (discountId) {
+    await prisma.discount.update({ where: { id: discountId }, data: { usedCount: { increment: 1 } } });
+    await prisma.discountUsage.create({
+      data: { discountId, userId: user?.id ?? null, orderId: order.id, amount: discountTotal },
+    });
+  }
+
+  await prisma.cartItem.deleteMany({ where: { cartId: cart.id } });
+
+  const store = await cookies();
+  store.set('aromist_order_access', order.orderNumber, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 30,
+  });
+  store.delete(CART_COOKIE);
+
+  return NextResponse.json({ orderNumber: order.orderNumber, total });
+}
