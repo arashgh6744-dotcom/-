@@ -7,6 +7,9 @@ import {
   type Sillage,
 } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { migrateLegacyToGrams } from './legacy-to-grams';
 
 const prisma = new PrismaClient();
 
@@ -1350,6 +1353,10 @@ ${p.short} ${p.story}
 async function main() {
   console.log('→ seeding AROMIST');
 
+  // Runs once, before any upsert can touch the catalogue: maps the legacy
+  // volume/stock data onto the gram model without dropping anything.
+  await migrateLegacyToGrams(prisma);
+
   const brandIds: Record<string, string> = {};
   for (const [i, b] of BRANDS.entries()) {
     const row = await prisma.brand.upsert({
@@ -1399,11 +1406,15 @@ async function main() {
   }
 
   for (const p of PRODUCTS) {
-    const price100 = p.p100;
-    const price50 = Math.round((price100 * 0.62) / 10000) * 10000;
-    const compare = (base: number) => (p.discount ? Math.round((base * p.discount) / 10000) * 10000 : null);
+    // The store sells by weight: one price per gram, one shared stock in grams.
+    const pricePerGram = Math.max(1000, Math.round(p.p100 / 100 / 1000) * 1000);
+    const stockGrams = p.slug === 'bleu-de-chanel-edp' ? 90 : 40 + ((p.sold ?? 0) % 7) * 10;
+    const comparePerGram = (perGram: number, grams: number) =>
+      p.discount ? Math.round((perGram * grams * p.discount) / 10000) * 10000 : null;
+    const photo = `public/images/products/${p.slug}.jpg`;
+    const images = existsSync(join(process.cwd(), photo)) ? [`/images/products/${p.slug}.jpg`] : [];
 
-    const product = await prisma.product.upsert({
+    const seeded = await prisma.product.upsert({
       where: { slug: p.slug },
       update: {
         nameFa: p.nameFa,
@@ -1419,6 +1430,7 @@ async function main() {
         isExclusive: !!p.exclusive,
         isFeatured: !!p.featured,
         isGiftSet: !!p.gift,
+        images,
       },
       create: {
         slug: p.slug,
@@ -1452,7 +1464,9 @@ async function main() {
         formality: p.radar[5],
         seasons: p.seasons,
         occasions: p.occasions,
-        images: [],
+        images,
+        pricePerGram,
+        stockGrams,
         isBestSeller: !!p.best,
         isNew: !!p.fresh,
         isExclusive: !!p.exclusive,
@@ -1466,21 +1480,36 @@ async function main() {
       },
     });
 
-    const variants = [
-      { volumeMl: 50, price: price50, compareAtPrice: compare(price50), stock: 4 + ((p.sold ?? 0) % 9) },
-      { volumeMl: 100, price: price100, compareAtPrice: compare(price100), stock: 2 + ((p.sold ?? 0) % 14) },
-    ];
-    for (const v of variants) {
+    // An existing catalogue row keeps its own price per gram and stock: the seed
+    // only fills them when they are still empty (a fresh row, or a product the
+    // legacy migration could not price). Admin edits survive a re-seed.
+    const product =
+      seeded.pricePerGram > 0
+        ? seeded
+        : await prisma.product.update({
+            where: { id: seeded.id },
+            data: { pricePerGram },
+          });
+    const perGram = product.pricePerGram;
+
+    // Four fixed purchase weights. They are NOT variations: the price is derived
+    // from pricePerGram and the stock lives on the product, shared by all of them.
+    // Rows that carry a legacy volume are never deleted.
+    await prisma.productVariant.deleteMany({
+      where: { productId: product.id, grams: { notIn: [20, 30, 50, 100] }, volumeMl: null },
+    });
+    for (const grams of [20, 30, 50, 100]) {
+      const price = perGram * grams;
+      const compareAtPrice = comparePerGram(perGram, grams);
       await prisma.productVariant.upsert({
-        where: { sku: `${p.slug}-${v.volumeMl}` },
-        update: { price: v.price, compareAtPrice: v.compareAtPrice, stock: v.stock },
+        where: { sku: `${p.slug}-${grams}g` },
+        update: { price, compareAtPrice, grams, isActive: true },
         create: {
           productId: product.id,
-          volumeMl: v.volumeMl,
-          sku: `${p.slug}-${v.volumeMl}`,
-          price: v.price,
-          compareAtPrice: v.compareAtPrice,
-          stock: v.stock,
+          grams,
+          sku: `${p.slug}-${grams}g`,
+          price,
+          compareAtPrice,
         },
       });
     }
@@ -1674,11 +1703,11 @@ async function main() {
   const existingOrder = await prisma.order.findFirst({ where: { userId: demo.id } });
   if (!existingOrder) {
     const v1 = await prisma.productVariant.findFirst({
-      where: { product: { slug: 'coco-mademoiselle-edp' }, volumeMl: 100 },
+      where: { product: { slug: 'coco-mademoiselle-edp' }, grams: 50 },
       include: { product: { include: { brand: true } } },
     });
     const v2 = await prisma.productVariant.findFirst({
-      where: { product: { slug: 'sauvage-edp' }, volumeMl: 100 },
+      where: { product: { slug: 'sauvage-edp' }, grams: 30 },
       include: { product: { include: { brand: true } } },
     });
     if (v1 && v2) {
@@ -1707,20 +1736,24 @@ async function main() {
             create: [
               {
                 variantId: v1.id,
+                productId: v1.productId,
                 productSlug: v1.product.slug,
                 productNameFa: v1.product.nameFa,
                 brandNameFa: v1.product.brand.nameFa,
-                volumeMl: v1.volumeMl,
+                grams: v1.grams,
+                pricePerGram: v1.product.pricePerGram,
                 unitPrice: v1.price,
                 quantity: 1,
                 lineTotal: v1.price,
               },
               {
                 variantId: v2.id,
+                productId: v2.productId,
                 productSlug: v2.product.slug,
                 productNameFa: v2.product.nameFa,
                 brandNameFa: v2.product.brand.nameFa,
-                volumeMl: v2.volumeMl,
+                grams: v2.grams,
+                pricePerGram: v2.product.pricePerGram,
                 unitPrice: v2.price,
                 quantity: 1,
                 lineTotal: v2.price,

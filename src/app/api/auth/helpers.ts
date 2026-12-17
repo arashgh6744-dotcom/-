@@ -46,14 +46,18 @@ export async function attachGuestCartToUser(userId: string) {
   for (const item of guestCart.items) {
     const variant = await prisma.productVariant.findUnique({
       where: { id: item.variantId },
-      select: { id: true, stock: true },
+      select: { id: true, grams: true, product: { select: { stockGrams: true } } },
     });
-    if (!variant || variant.stock <= 0) continue;
+    if (!variant || variant.grams <= 0) continue;
+
+    // The four weights share one gram balance; checkout re-validates the total.
+    const cap = Math.floor(variant.product.stockGrams / variant.grams);
+    if (cap < 1) continue;
 
     const existing = await prisma.cartItem.findUnique({
       where: { cartId_variantId: { cartId: userCart.id, variantId: item.variantId } },
     });
-    const mergedQty = Math.min((existing?.quantity ?? 0) + item.quantity, variant.stock);
+    const mergedQty = Math.min((existing?.quantity ?? 0) + item.quantity, cap);
     if (existing) {
       await prisma.cartItem.update({
         where: { id: existing.id },

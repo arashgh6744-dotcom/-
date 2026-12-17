@@ -130,7 +130,7 @@ export default async function OrderPage({
                       {item.productNameFa}
                     </Link>
                     <p className="mt-0.5 text-[11px] text-brand-muted num">
-                      {toFaDigits(item.volumeMl)} میل × {toFaDigits(item.quantity)}
+                      {toFaDigits(item.grams)} گرم × {toFaDigits(item.quantity)}
                     </p>
                   </div>
                   <p className="shrink-0 text-[12.5px] font-bold num">{formatToman(item.lineTotal)}</p>

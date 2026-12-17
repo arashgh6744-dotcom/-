@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { readCart, CART_COOKIE } from '@/lib/cart';
 import { getCurrentUser } from '@/lib/auth';
 import { getSettings } from '@/lib/settings';
+import { reserveForCart } from '@/lib/inventory';
 import { makeOrderNumber } from '@/lib/utils';
 import { cookies } from 'next/headers';
 
@@ -40,7 +41,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'سبد خرید خالی است.' }, { status: 400 });
   }
 
-  // Re-read every variant from the database — client prices are never trusted.
+  // Re-read every weight from the database — client prices are never trusted.
   const variantIds = cart.items.map((i) => i.variantId);
   const variants = await prisma.productVariant.findMany({
     where: { id: { in: variantIds } },
@@ -49,20 +50,24 @@ export async function POST(request: Request) {
 
   const lines = cart.items.map((item) => {
     const v = variants.find((x) => x.id === item.variantId);
-    if (!v || !v.isActive || !v.product.isActive) return { error: 'یکی از محصولات سبد خرید در دسترس نیست.' };
-    if (v.stock < item.quantity) {
-      return { error: `موجودی «${v.product.nameFa}» کافی نیست. موجودی فعلی: ${v.stock}` };
+    if (!v || !v.isActive || !v.product.isActive || v.grams <= 0) {
+      return { error: 'یکی از محصولات سبد خرید در دسترس نیست.' };
     }
+    // The gram model derives every price from the product's price per gram.
+    const pricePerGram = v.product.pricePerGram;
+    const unitPrice = pricePerGram * v.grams;
     return {
       variantId: v.id,
+      productId: v.productId,
       productSlug: v.product.slug,
       productNameFa: v.product.nameFa,
       brandNameFa: v.product.brand.nameFa,
       imageUrl: v.product.images?.[0] ?? null,
-      volumeMl: v.volumeMl,
-      unitPrice: v.price,
+      grams: v.grams,
+      pricePerGram,
+      unitPrice,
       quantity: item.quantity,
-      lineTotal: v.price * item.quantity,
+      lineTotal: unitPrice * item.quantity,
     };
   });
 
@@ -71,17 +76,29 @@ export async function POST(request: Request) {
 
   const validLines = lines as Array<{
     variantId: string;
+    productId: string;
     productSlug: string;
     productNameFa: string;
     brandNameFa: string;
     imageUrl: string | null;
-    volumeMl: number;
+    grams: number;
+    pricePerGram: number;
     unitPrice: number;
     quantity: number;
     lineTotal: number;
   }>;
 
   const subtotal = validLines.reduce((s, l) => s + l.lineTotal, 0);
+
+  // The four weights share one gram balance, so the reservation holds the total.
+  const gramsByProduct = new Map<string, { grams: number; nameFa: string }>();
+  for (const line of validLines) {
+    const current = gramsByProduct.get(line.productId);
+    gramsByProduct.set(line.productId, {
+      grams: (current?.grams ?? 0) + line.grams * line.quantity,
+      nameFa: line.productNameFa,
+    });
+  }
 
   const method = await prisma.shippingMethod.findUnique({
     where: { id: parsed.data.shippingMethodId },
@@ -151,6 +168,28 @@ export async function POST(request: Request) {
     },
   });
 
+  // Checkout holds the grams for 15 minutes. This is the authoritative stock
+  // check (row locks, live reservations excluded) — nothing above reserves.
+  const reservation = await reserveForCart({
+    token: cart.id,
+    cartId: cart.id,
+    items: [...gramsByProduct.entries()].map(([productId, value]) => ({
+      productId,
+      grams: value.grams,
+      nameFa: value.nameFa,
+    })),
+  });
+
+  if (!reservation.ok) {
+    await prisma.order.delete({ where: { id: order.id } });
+    return NextResponse.json({ error: reservation.error, available: reservation.available }, { status: 409 });
+  }
+
+  await prisma.reservation.update({
+    where: { id: reservation.reservationId },
+    data: { orderId: order.id },
+  });
+
   if (discountId) {
     await prisma.discount.update({ where: { id: discountId }, data: { usedCount: { increment: 1 } } });
     await prisma.discountUsage.create({
@@ -170,5 +209,9 @@ export async function POST(request: Request) {
   });
   store.delete(CART_COOKIE);
 
-  return NextResponse.json({ orderNumber: order.orderNumber, total });
+  return NextResponse.json({
+    orderNumber: order.orderNumber,
+    total,
+    reservationExpiresAt: reservation.expiresAt,
+  });
 }

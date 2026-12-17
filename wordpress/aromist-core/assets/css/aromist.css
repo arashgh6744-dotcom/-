@@ -1,0 +1,418 @@
+/**
+ * AROMIST Core — storefront styles.
+ *
+ * Dependency-free, RTL-first, inherits theme fonts (no font CDN).
+ * Palette is exposed as CSS custom properties so themes can override:
+ *
+ *   --aromist-ink    #1E1B16  headline / body ink
+ *   --aromist-gold   #B89635  brand accent
+ *   --aromist-cream  #FAF7F1  selected chip / section fill
+ *   --aromist-line   #E7E1D6  hairlines and borders
+ *   --aromist-orange #D97706  warnings / expired states
+ */
+
+:root {
+	--aromist-ink: #1e1b16;
+	--aromist-gold: #b89635;
+	--aromist-cream: #faf7f1;
+	--aromist-line: #e7e1d6;
+	--aromist-orange: #d97706;
+
+	/* Derived tokens (overridable by themes). */
+	--aromist-ink-soft: rgba(30, 27, 22, 0.64);
+	--aromist-gold-soft: rgba(184, 150, 53, 0.28);
+	--aromist-radius: 14px;
+	--aromist-radius-pill: 999px;
+	--aromist-shadow: 0 12px 32px rgba(30, 27, 22, 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+ * Shared wrapper rules: every AROMIST island is RTL-first, never wider than
+ * its container (no horizontal overflow on 375px screens) and inherits the
+ * theme typography instead of shipping its own font stack.
+ * ------------------------------------------------------------------------- */
+
+.aromist-weights,
+.aromist-price-per-gram,
+.aromist-loop-price,
+.aromist-countdown,
+.aromist-guide,
+.aromist-mobile-nav {
+	direction: rtl;
+	unicode-bidi: isolate;
+	box-sizing: border-box;
+	max-width: 100%;
+	font-family: inherit;
+}
+
+/* Tabular numerals everywhere a price or a quantity is displayed. */
+.aromist-weights__total,
+.aromist-weights__hint,
+.aromist-price-per-gram,
+.aromist-loop-price,
+.aromist-countdown,
+.aromist-guide__step-index {
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum" 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * Weight selector (single product, Elementor widget, [aromist_weights]).
+ * ------------------------------------------------------------------------- */
+
+.aromist-weights {
+	direction: rtl;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 1.25rem 0 1.5rem;
+	padding: 1.25rem 1.5rem;
+	background: #fff;
+	border: 1px solid var(--aromist-line);
+	border-radius: var(--aromist-radius);
+	box-shadow: var(--aromist-shadow);
+}
+
+.aromist-weights__label {
+	display: block;
+	margin: 0 0 0.75rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--aromist-ink-soft);
+}
+
+.aromist-weights__options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	max-width: 100%;
+}
+
+.aromist-weights__option {
+	appearance: none;
+	-webkit-appearance: none;
+	font-family: inherit;
+	font-size: 0.9375rem;
+	font-weight: 500;
+	line-height: 1.2;
+	color: var(--aromist-ink);
+	background: #fff;
+	border: 1px solid var(--aromist-line);
+	border-radius: var(--aromist-radius-pill);
+	padding: 0.625rem 1.25rem;
+	cursor: pointer;
+	min-width: 0;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aromist-weights__option:hover:not(:disabled) {
+	border-color: var(--aromist-gold);
+	color: var(--aromist-gold);
+}
+
+/* Selected chip: warm cream fill + gold ring. */
+.aromist-weights__option.is-selected,
+.aromist-weights__option[aria-pressed="true"] {
+	background: var(--aromist-cream);
+	border-color: var(--aromist-gold);
+	color: var(--aromist-ink);
+	box-shadow: inset 0 0 0 1px var(--aromist-gold);
+}
+
+/* Sold-out weights: struck through, dimmed, cursor invites the tooltip. */
+.aromist-weights__option:disabled,
+.aromist-weights__option[aria-disabled="true"] {
+	background: transparent;
+	border-color: var(--aromist-line);
+	color: var(--aromist-ink-soft);
+	opacity: 0.5;
+	cursor: help;
+	text-decoration: line-through;
+	text-decoration-color: var(--aromist-orange);
+	text-decoration-thickness: 1.5px;
+}
+
+.aromist-weights__total {
+	margin: 1.125rem 0 0;
+	font-size: 1.0625rem;
+	font-weight: 600;
+	color: var(--aromist-ink);
+}
+
+.aromist-weights__hint {
+	margin: 0.375rem 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.7;
+	color: var(--aromist-ink-soft);
+}
+
+/* ---------------------------------------------------------------------------
+ * Price-per-gram line (single product summary + [aromist_price_per_gram]).
+ * ------------------------------------------------------------------------- */
+
+.aromist-price-per-gram {
+	direction: rtl;
+	margin: 0.5rem 0 1rem;
+	font-size: 0.9375rem;
+	line-height: 1.7;
+	color: var(--aromist-ink-soft);
+}
+
+.aromist-price-per-gram strong {
+	color: var(--aromist-ink);
+	font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+ * Shop loop suffix: «از … تومان / هر گرم» (never a misleading total).
+ * ------------------------------------------------------------------------- */
+
+.aromist-loop-price {
+	display: block;
+	margin: 0.5rem 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.6;
+	color: var(--aromist-ink-soft);
+}
+
+/* ---------------------------------------------------------------------------
+ * Reservation countdown pill (15-minute checkout hold).
+ * The element is rendered by the server with data-aromist-countdown and
+ * data-expires-at; aromist.js replaces its text with a Persian mm:ss ticker.
+ * ------------------------------------------------------------------------- */
+
+.aromist-countdown {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.375rem 0.9375rem;
+	margin: 0 0 1rem;
+	background: var(--aromist-cream);
+	border: 1px solid var(--aromist-gold);
+	border-radius: var(--aromist-radius-pill);
+	color: var(--aromist-ink);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.8;
+	white-space: nowrap;
+}
+
+.aromist-countdown.is-expired {
+	display: block;
+	white-space: normal;
+	text-align: center;
+	background: rgba(217, 119, 6, 0.08);
+	border-color: var(--aromist-orange);
+	border-radius: var(--aromist-radius);
+	color: var(--aromist-orange);
+}
+
+/* ---------------------------------------------------------------------------
+ * Fragrance-guide CTA section ([aromist_guide_cta] + Elementor widget).
+ * ------------------------------------------------------------------------- */
+
+.aromist-guide {
+	direction: rtl;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 2rem auto;
+	padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
+	background: var(--aromist-cream);
+	border: 1px solid var(--aromist-line);
+	border-radius: var(--aromist-radius);
+	text-align: center;
+}
+
+.aromist-guide__inner {
+	max-width: 46rem;
+	margin-inline: auto;
+}
+
+.aromist-guide__eyebrow {
+	margin: 0 0 0.75rem;
+	color: var(--aromist-gold);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.aromist-guide__headline {
+	margin: 0 0 1rem;
+	color: var(--aromist-ink);
+	font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.aromist-guide__description {
+	margin: 0 auto 1.75rem;
+	max-width: 38rem;
+	color: var(--aromist-ink-soft);
+	font-size: 1rem;
+	line-height: 2;
+}
+
+.aromist-guide__steps {
+	list-style: none;
+	margin: 0 auto 2rem;
+	padding: 0;
+	max-width: 34rem;
+	display: grid;
+	gap: 0.875rem;
+	text-align: right;
+}
+
+.aromist-guide__step {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	color: var(--aromist-ink);
+	line-height: 1.9;
+}
+
+.aromist-guide__step-index {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	margin-top: 0.25rem;
+	background: #fff;
+	border: 1px solid var(--aromist-gold);
+	border-radius: 50%;
+	color: var(--aromist-gold);
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+.aromist-guide__cta {
+	display: inline-block;
+	padding: 0.875rem 2rem;
+	background: var(--aromist-gold);
+	border: 1px solid var(--aromist-gold);
+	border-radius: var(--aromist-radius-pill);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+	transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aromist-guide__cta:hover,
+.aromist-guide__cta:focus {
+	color: #fff;
+	filter: brightness(0.93);
+	box-shadow: 0 10px 24px var(--aromist-gold-soft);
+}
+
+.aromist-guide__cta:active {
+	transform: translateY(1px);
+}
+
+/* ---------------------------------------------------------------------------
+ * Optional mobile bottom nav (markup provided by the theme or a widget;
+ * classes documented here so implementations stay consistent).
+ * ------------------------------------------------------------------------- */
+
+.aromist-mobile-nav {
+	position: fixed;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: 999;
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: #fff;
+	border-top: 1px solid var(--aromist-line);
+	box-shadow: 0 -8px 24px rgba(30, 27, 22, 0.08);
+}
+
+.aromist-mobile-nav li {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.aromist-mobile-nav a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.5rem 0.25rem;
+	color: var(--aromist-ink);
+	font-size: 0.6875rem;
+	line-height: 1.6;
+	text-decoration: none;
+}
+
+.aromist-mobile-nav .aromist-mobile-nav__icon {
+	color: var(--aromist-gold);
+}
+
+@media (min-width: 769px) {
+	.aromist-mobile-nav {
+		display: none;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Accessibility: always-visible focus rings on interactive AROMIST elements.
+ * ------------------------------------------------------------------------- */
+
+.aromist-weights__option:focus-visible,
+.aromist-guide__cta:focus-visible,
+.aromist-countdown:focus-visible,
+.aromist-mobile-nav a:focus-visible {
+	outline: 2px solid var(--aromist-gold);
+	outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Responsive: keep the selector usable at 375px with zero horizontal scroll.
+ * ------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+	.aromist-weights {
+		margin: 1rem 0;
+		padding: 1rem;
+	}
+
+	.aromist-weights__options {
+		gap: 0.375rem;
+	}
+
+	.aromist-weights__option {
+		flex: 1 1 calc(50% - 0.375rem);
+		justify-content: center;
+		padding: 0.625rem 0.5rem;
+		text-align: center;
+	}
+
+	.aromist-countdown {
+		font-size: 0.8125rem;
+	}
+
+	.aromist-guide {
+		margin: 1.25rem 0;
+		padding: 2rem 1rem;
+	}
+
+	.aromist-guide__steps {
+		gap: 0.625rem;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * prefers-reduced-motion: drop every transition/animation.
+ * ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.aromist-weights__option,
+	.aromist-guide__cta,
+	.aromist-countdown,
+	.aromist-mobile-nav a {
+		transition: none !important;
+		animation: none !important;
+	}
+}

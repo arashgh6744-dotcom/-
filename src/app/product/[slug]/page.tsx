@@ -79,14 +79,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       variants: {
         select: {
           id: true,
-          volumeMl: true,
+          grams: true,
           sku: true,
           price: true,
           compareAtPrice: true,
-          stock: true,
           isActive: true,
         },
-        orderBy: { volumeMl: 'asc' },
+        orderBy: { grams: 'asc' },
       },
       notes: {
         select: {
@@ -127,10 +126,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     .catch(() => {});
 
   const activeVariants = product.variants.filter((v) => v.isActive);
-  const totalStock = product.variants.reduce((sum, v) => sum + Math.max(0, v.stock), 0);
+  const totalStock = product.stockGrams;
+  // JSON-LD needs one concrete offer: the lightest weight of the four.
   const offerVariant =
     [...(activeVariants.length ? activeVariants : product.variants)].sort(
-      (a, b) => a.price - b.price,
+      (a, b) => a.grams - b.grams,
     )[0] ?? null;
 
   const crumbs: Crumb[] = [
@@ -153,6 +153,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ratingCount: product.ratingCount,
     gender: product.gender,
     concentration: product.concentration,
+    pricePerGram: product.pricePerGram,
+    stockGrams: product.stockGrams,
     variants: product.variants,
     isNew: product.isNew,
     isBestSeller: product.isBestSeller,
@@ -167,7 +169,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     gender: product.gender,
     familyNameFa: product.family?.nameFa ?? null,
     concentration: product.concentration,
-    volumesMl: activeVariants.map((v) => v.volumeMl),
+    weightsGrams: activeVariants.map((v) => v.grams),
     seasons: product.seasons,
     occasions: product.occasions,
     longevity: product.longevity,

@@ -3,12 +3,62 @@ import Link from 'next/link';
 import type { Prisma } from '@prisma/client';
 import { getAdminUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { formatFaDate, formatToman, toFaDigits } from '@/lib/persian';
+import { reservedGrams } from '@/lib/inventory';
+import { faNumber, formatFaDate, formatToman, toFaDigits } from '@/lib/persian';
 import { BottleArt } from '@/components/product/BottleArt';
 import { EmptyState, PanelCard, TableWrap, Td, Th } from '@/components/admin/ui';
-import { StockCell } from '@/components/admin/StockCell';
+import { InventoryStockEditor } from '@/components/admin/InventoryStockEditor';
 
 export const dynamic = 'force-dynamic';
+
+/** Below this many grams a fragrance counts as «کم‌موجود». */
+const LOW_STOCK_GRAMS = 200;
+
+/** Ledger reason codes → Persian labels; unknown codes fall back to the raw value. */
+const REASON_LABELS: Record<string, string> = {
+  sale: 'فروش',
+  manual_adjustment: 'اصلاح دستی',
+  approved_return: 'مرجوعی تأییدشده',
+  reservation_release: 'آزادسازی رزرو',
+};
+
+const RESERVATION_STATUS_LABELS: Record<string, string> = {
+  ACTIVE: 'فعال',
+  CONSUMED: 'مصرف‌شده',
+  RELEASED: 'آزادشده',
+  EXPIRED: 'منقضی',
+};
+
+/** Persian clock time (Tehran), e.g. «۱۴:۰۵» — reservations expire within minutes. */
+function formatFaTime(date: Date): string {
+  return toFaDigits(
+    new Intl.DateTimeFormat('en-US', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'Asia/Tehran',
+    }).format(date),
+  );
+}
+
+function stockBadge(grams: number) {
+  if (grams <= 0) {
+    return {
+      label: 'ناموجود',
+      tone: 'border-rose-200 bg-rose-50 text-brand-red',
+    };
+  }
+  if (grams <= LOW_STOCK_GRAMS) {
+    return {
+      label: 'کم‌موجود',
+      tone: 'border-amber-200 bg-amber-50 text-amber-700',
+    };
+  }
+  return {
+    label: 'موجود',
+    tone: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  };
+}
 
 export default async function AdminInventoryPage({
   searchParams,
@@ -21,34 +71,46 @@ export default async function AdminInventoryPage({
   const sp = await searchParams;
   const filter = typeof sp.filter === 'string' ? sp.filter : 'all';
 
-  const where: Prisma.ProductVariantWhereInput =
-    filter === 'low' ? { stock: { gte: 1, lte: 3 } } : filter === 'out' ? { stock: { lte: 0 } } : {};
+  const where: Prisma.ProductWhereInput =
+    filter === 'low'
+      ? { stockGrams: { gte: 1, lte: LOW_STOCK_GRAMS } }
+      : filter === 'out'
+        ? { stockGrams: { lte: 0 } }
+        : {};
 
-  const [variants, transactions, lowCount, outCount] = await Promise.all([
-    prisma.productVariant.findMany({
+  const [products, transactions, reservations, lowCount, outCount] = await Promise.all([
+    prisma.product.findMany({
       where,
-      orderBy: [{ product: { nameFa: 'asc' } }, { volumeMl: 'asc' }],
+      orderBy: { nameFa: 'asc' },
       take: 100,
-      include: {
-        product: { select: { id: true, nameFa: true, slug: true, images: true, brand: { select: { nameFa: true } } } },
-      },
+      include: { brand: { select: { nameFa: true } } },
     }),
     prisma.inventoryTransaction.findMany({
       orderBy: { createdAt: 'desc' },
       take: 12,
-      include: {
-        variant: {
-          select: {
-            volumeMl: true,
-            sku: true,
-            product: { select: { nameFa: true, slug: true } },
-          },
-        },
-      },
+      include: { product: { select: { nameFa: true, slug: true } } },
     }),
-    prisma.productVariant.count({ where: { stock: { gte: 1, lte: 3 } } }),
-    prisma.productVariant.count({ where: { stock: { lte: 0 } } }),
+    prisma.reservation.findMany({
+      where: { status: 'ACTIVE', expiresAt: { gt: new Date() } },
+      orderBy: { expiresAt: 'desc' },
+      take: 10,
+      include: { items: true },
+    }),
+    prisma.product.count({ where: { stockGrams: { gte: 1, lte: LOW_STOCK_GRAMS } } }),
+    prisma.product.count({ where: { stockGrams: { lte: 0 } } }),
   ]);
+
+  // Grams currently held by live reservations, and names for reservation items.
+  const [reserved, reservationProducts] = await Promise.all([
+    reservedGrams(prisma, products.map((p) => p.id)),
+    prisma.product.findMany({
+      where: {
+        id: { in: [...new Set(reservations.flatMap((r) => r.items.map((i) => i.productId)))] },
+      },
+      select: { id: true, nameFa: true },
+    }),
+  ]);
+  const reservationProductNames = new Map(reservationProducts.map((p) => [p.id, p.nameFa]));
 
   const chipHref = (f: string) => `/admin/inventory${f === 'all' ? '' : `?filter=${f}`}`;
 
@@ -70,9 +132,9 @@ export default async function AdminInventoryPage({
       </div>
 
       <div className="card overflow-hidden">
-        {variants.length === 0 ? (
+        {products.length === 0 ? (
           <EmptyState
-            title="تنوعی در این نمایش یافت نشد"
+            title="محصولی در این نمایش یافت نشد"
             description="فیلتر دیگری را امتحان کنید یا محصول جدیدی بسازید."
           />
         ) : (
@@ -80,52 +142,57 @@ export default async function AdminInventoryPage({
             <thead>
               <tr>
                 <Th>محصول</Th>
-                <Th>حجم</Th>
-                <Th>SKU</Th>
-                <Th>قیمت</Th>
-                <Th>موجودی فعلی</Th>
-                <Th>ثبت تغییر موجودی</Th>
+                <Th>قیمت هر گرم</Th>
+                <Th>موجودی (گرم)</Th>
+                <Th>رزرو شده</Th>
+                <Th>قابل فروش</Th>
+                <Th>وضعیت</Th>
+                <Th>اصلاح موجودی</Th>
               </tr>
             </thead>
             <tbody>
-              {variants.map((v) => {
-                const image = v.product.images[0];
-                const tone =
-                  v.stock <= 0
-                    ? 'bg-rose-50 text-brand-red border-rose-200'
-                    : v.stock <= 3
-                      ? 'bg-amber-50 text-amber-700 border-amber-200'
-                      : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+              {products.map((p) => {
+                const image = p.images[0];
+                const reservedGramsOfProduct = reserved.get(p.id) ?? 0;
+                const sellable = Math.max(0, p.stockGrams - reservedGramsOfProduct);
+                const badge = stockBadge(p.stockGrams);
                 return (
-                  <tr key={v.id} className="hover:bg-brand-canvas/60">
+                  <tr key={p.id} className="hover:bg-brand-canvas/60">
                     <Td>
                       <span className="flex items-center gap-3">
                         {image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={image}
-                            alt={v.product.nameFa}
+                            alt={p.nameFa}
                             className="size-10 shrink-0 rounded-lg border border-brand-line object-cover"
                           />
                         ) : (
-                          <BottleArt seed={v.product.slug} compact bare className="size-10 shrink-0 rounded-lg" />
+                          <BottleArt seed={p.slug} compact bare className="size-10 shrink-0 rounded-lg" />
                         )}
                         <span>
-                          <span className="line-clamp-1 text-[13px] font-semibold">{v.product.nameFa}</span>
-                          <span className="block text-[10px] text-brand-muted">{v.product.brand.nameFa}</span>
+                          <span className="line-clamp-1 text-[13px] font-semibold">{p.nameFa}</span>
+                          <span className="block text-[10px] text-brand-muted">{p.brand.nameFa}</span>
                         </span>
                       </span>
                     </Td>
-                    <Td className="text-xs">{toFaDigits(v.volumeMl)} میلی‌لیتر</Td>
-                    <Td dir="ltr" className="text-[11px] text-brand-muted">{v.sku}</Td>
-                    <Td className="whitespace-nowrap text-xs">{formatToman(v.price)}</Td>
+                    <Td className="whitespace-nowrap text-xs">{formatToman(p.pricePerGram)}</Td>
+                    <Td className="whitespace-nowrap text-xs font-semibold">
+                      {faNumber(p.stockGrams)}
+                    </Td>
+                    <Td className="whitespace-nowrap text-xs text-amber-700">
+                      {reservedGramsOfProduct > 0 ? faNumber(reservedGramsOfProduct) : '—'}
+                    </Td>
+                    <Td className="whitespace-nowrap text-xs">{faNumber(sellable)}</Td>
                     <Td>
-                      <span className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold ${tone}`}>
-                        {toFaDigits(v.stock)}
+                      <span
+                        className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-bold ${badge.tone}`}
+                      >
+                        {badge.label}
                       </span>
                     </Td>
                     <Td>
-                      <StockCell variantId={v.id} stock={v.stock} />
+                      <InventoryStockEditor productId={p.id} currentGrams={p.stockGrams} />
                     </Td>
                   </tr>
                 );
@@ -135,39 +202,85 @@ export default async function AdminInventoryPage({
         )}
       </div>
 
-      <PanelCard title="آخرین تراکنش‌های انبار">
-        {transactions.length === 0 ? (
-          <EmptyState title="تراکنشی ثبت نشده است" description="با تغییر موجودی یک تنوع، تاریخچه اینجا نمایش داده می‌شود." />
+      <PanelCard title="رزروهای فعال انبار">
+        {reservations.length === 0 ? (
+          <EmptyState
+            title="رزرو فعالی وجود ندارد"
+            description="ورود مشتری به صفحه پرداخت، موجودی را به مدت ۱۵ دقیقه رزرو می‌کند."
+          />
         ) : (
           <ul className="divide-y divide-brand-line">
-            {transactions.map((t) => (
-              <li key={t.id} className="flex items-center justify-between gap-3 py-2.5">
-                <div>
-                  <p className="text-[13px] font-semibold">
-                    {t.variant.product.nameFa}{' '}
-                    <span className="text-[11px] font-normal text-brand-muted">
-                      — {toFaDigits(t.variant.volumeMl)} میلی‌لیتر
-                    </span>
-                  </p>
-                  <p className="text-[11px] text-brand-muted">
-                    {t.reason}
-                    {t.note ? ` — ${t.note}` : ''}
-                  </p>
-                </div>
-                <div className="text-left">
-                  <span
-                    className={`text-[13px] font-bold ${
+            {reservations.flatMap((r) =>
+              r.items.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex items-center justify-between gap-3 py-2.5"
+                >
+                  <div>
+                    <p className="text-[13px] font-semibold">
+                      {reservationProductNames.get(item.productId) ?? 'محصول حذف‌شده'}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-brand-muted">
+                      {faNumber(item.grams)} گرم رزرو — انقضا: {formatFaDate(r.expiresAt)}، ساعت{' '}
+                      {formatFaTime(r.expiresAt)}
+                    </p>
+                  </div>
+                  <span className="chip !border-amber-200 !bg-amber-50 !text-amber-700">
+                    {RESERVATION_STATUS_LABELS[r.status] ?? r.status}
+                  </span>
+                </li>
+              )),
+            )}
+          </ul>
+        )}
+      </PanelCard>
+
+      <PanelCard title="آخرین تراکنش‌های انبار" bodyClassName="p-0">
+        {transactions.length === 0 ? (
+          <EmptyState
+            title="تراکنشی ثبت نشده است"
+            description="با اصلاح موجودی یک محصول یا ثبت فروش، تاریخچه اینجا نمایش داده می‌شود."
+          />
+        ) : (
+          <TableWrap>
+            <thead>
+              <tr>
+                <Th>محصول</Th>
+                <Th>تغییر (گرم)</Th>
+                <Th>مانده پس از تغییر</Th>
+                <Th>دلیل</Th>
+                <Th>یادداشت</Th>
+                <Th>تاریخ</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {transactions.map((t) => (
+                <tr key={t.id} className="hover:bg-brand-canvas/60">
+                  <Td className="whitespace-nowrap text-[13px] font-semibold">
+                    {t.product?.nameFa ?? 'محصول حذف‌شده'}
+                  </Td>
+                  <Td
+                    className={`whitespace-nowrap text-[13px] font-bold ${
                       t.change > 0 ? 'text-emerald-600' : 'text-brand-red'
                     }`}
                   >
                     {t.change > 0 ? '+' : '−'}
-                    {toFaDigits(Math.abs(t.change))}
-                  </span>
-                  <p className="text-[10px] text-brand-muted">{formatFaDate(t.createdAt)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+                    {faNumber(Math.abs(t.change))}
+                  </Td>
+                  <Td className="whitespace-nowrap text-xs">{faNumber(t.balanceAfter)}</Td>
+                  <Td className="text-xs text-brand-muted">
+                    {REASON_LABELS[t.reason] ?? t.reason}
+                  </Td>
+                  <Td className="max-w-48 truncate text-xs text-brand-muted">
+                    {t.note ?? '—'}
+                  </Td>
+                  <Td className="whitespace-nowrap text-[11px] text-brand-muted">
+                    {formatFaDate(t.createdAt)}
+                  </Td>
+                </tr>
+              ))}
+            </tbody>
+          </TableWrap>
         )}
       </PanelCard>
     </div>

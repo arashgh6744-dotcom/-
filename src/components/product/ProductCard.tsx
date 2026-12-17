@@ -17,15 +17,15 @@ export function ProductCard({ product, className }: { product: CardProduct; clas
   const [quickOpen, setQuickOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const liked = isFavorite(product.id);
-  const soldOut = product.stock <= 0;
+  const soldOut = product.stockGrams <= 0;
 
   const onQuickAdd = async () => {
-    if (!product.variantId) {
+    if (!product.defaultVariantId) {
       setQuickOpen(true);
       return;
     }
     setBusy(true);
-    await addToCart(product.variantId, 1);
+    await addToCart(product.defaultVariantId, 1);
     setBusy(false);
   };
 
@@ -118,7 +118,10 @@ export function ProductCard({ product, className }: { product: CardProduct; clas
           </h3>
           <p className="mt-1.5 truncate text-[11px] text-brand-muted">
             {GENDER_LABEL[product.gender]} · {CONCENTRATION_LABEL[product.concentration]} ·{' '}
-            <span className="num">{toFaDigits(product.volumeMl)}</span> میل
+            <span className="num">
+              {product.weights.map((w) => toFaDigits(w.grams)).join(' / ')}
+            </span>{' '}
+            گرم
           </p>
 
           <div className="mt-2 h-4">
@@ -127,16 +130,17 @@ export function ProductCard({ product, className }: { product: CardProduct; clas
 
           <div className="mt-auto pt-3">
             <div className="flex min-h-[2.6rem] flex-col justify-end">
-              {product.compareAtPrice && product.compareAtPrice > product.price ? (
+              {product.compareAtPricePerGram &&
+              product.compareAtPricePerGram > product.pricePerGram ? (
                 <span className="text-[11px] text-brand-muted line-through num">
-                  {formatToman(product.compareAtPrice)}
+                  {formatToman(product.compareAtPricePerGram)}
                 </span>
               ) : (
                 <span className="text-[11px] text-transparent select-none">—</span>
               )}
               <span className="text-[15px] font-bold text-brand-ink num">
-                {formatToman(product.price)}{' '}
-                <span className="text-[11px] font-normal text-brand-muted">تومان</span>
+                {formatToman(product.pricePerGram)}{' '}
+                <span className="text-[11px] font-normal text-brand-muted">تومان / هر گرم</span>
               </span>
             </div>
           </div>

@@ -62,14 +62,14 @@ export function CartLines({ lines }: { lines: CartLine[] }) {
                   {l.productNameFa}
                 </Link>
                 <p className="mt-1 text-[11.5px] text-brand-muted num">
-                  {toFaDigits(l.volumeMl)} میلی‌لیتر
+                  {toFaDigits(l.grams)} گرم
                 </p>
-                {l.stock <= 3 && l.stock > 0 && (
+                {l.stockGrams <= 200 && l.stockGrams > 0 && (
                   <p className="mt-1 text-[10.5px] font-semibold text-brand-red num">
-                    تنها {toFaDigits(l.stock)} عدد باقی مانده
+                    تنها {toFaDigits(l.stockGrams)} گرم باقی مانده
                   </p>
                 )}
-                {l.stock <= 0 && (
+                {l.grams > l.stockGrams && (
                   <p className="mt-1 text-[10.5px] font-semibold text-brand-red">ناموجود</p>
                 )}
               </div>
@@ -88,7 +88,9 @@ export function CartLines({ lines }: { lines: CartLine[] }) {
                 <button
                   type="button"
                   onClick={() => change(l.id, l.quantity + 1)}
-                  disabled={l.quantity >= l.stock || busy === l.id}
+                  disabled={
+                    l.quantity >= Math.floor(l.stockGrams / Math.max(1, l.grams)) || busy === l.id
+                  }
                   aria-label="افزایش تعداد"
                   className="grid size-7 place-items-center rounded-full hover:bg-[#F3F1EC] disabled:opacity-40"
                 >

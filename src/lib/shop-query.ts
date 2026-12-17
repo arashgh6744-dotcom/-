@@ -55,15 +55,15 @@ export function buildShopQuery(params: RawParams, extraWhere?: Prisma.ProductWhe
 
   const variantConditions: Prisma.ProductVariantWhereInput = { isActive: true };
 
-  if (volumes.length > 0) variantConditions.volumeMl = { in: volumes };
+  if (volumes.length > 0) variantConditions.grams = { in: volumes };
   if (minPrice > 0 || maxPrice < PRICE_MAX) {
     variantConditions.price = { gte: minPrice, lte: maxPrice };
   }
   if (avail === 'on-sale') variantConditions.compareAtPrice = { not: null };
-  if (avail === 'in-stock') variantConditions.stock = { gt: 0 };
-  if (avail === 'out-of-stock') variantConditions.stock = { lte: 0 };
 
   const and: Prisma.ProductWhereInput[] = [{ isActive: true }];
+  if (avail === 'in-stock') and.push({ stockGrams: { gt: 0 } });
+  if (avail === 'out-of-stock') and.push({ stockGrams: { lte: 0 } });
 
   if (extraWhere) and.push(extraWhere);
   if (genders.length) and.push({ gender: { in: genders as never[] } });
@@ -139,20 +139,19 @@ export async function runShopQuery(
         return b.soldCount - a.soldCount;
       case 'newest':
         return b.createdAt.getTime() - a.createdAt.getTime();
-      case 'price-asc': {
-        const av = primaryVariant(a.variants)?.price ?? 0;
-        const bv = primaryVariant(b.variants)?.price ?? 0;
-        return av - bv;
-      }
-      case 'price-desc': {
-        const av = primaryVariant(a.variants)?.price ?? 0;
-        const bv = primaryVariant(b.variants)?.price ?? 0;
-        return bv - av;
-      }
+      case 'price-asc':
+        return a.pricePerGram - b.pricePerGram;
+      case 'price-desc':
+        return b.pricePerGram - a.pricePerGram;
       case 'discount': {
-        const av = primaryVariant(a.variants);
-        const bv = primaryVariant(b.variants);
-        return (bv ? discountPercent(bv) : 0) - (av ? discountPercent(av) : 0);
+        const perGram = (row: typeof a) => {
+          const smallest = primaryVariant(row.variants);
+          const compare = smallest?.compareAtPrice
+            ? Math.round(smallest.compareAtPrice / smallest.grams)
+            : null;
+          return discountPercent({ price: row.pricePerGram, compareAtPrice: compare });
+        };
+        return perGram(b) - perGram(a);
       }
       case 'rating':
         return b.ratingAvg - a.ratingAvg;

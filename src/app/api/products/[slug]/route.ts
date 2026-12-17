@@ -11,8 +11,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       brand: { select: { nameFa: true, nameEn: true, slug: true } },
       variants: {
         where: { isActive: true },
-        orderBy: { volumeMl: 'asc' },
-        select: { id: true, volumeMl: true, price: true, compareAtPrice: true, stock: true },
+        orderBy: { grams: 'asc' },
+        select: { id: true, grams: true, price: true, compareAtPrice: true },
       },
     },
   });
@@ -33,6 +33,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     shortDesc: product.shortDesc,
     ratingAvg: product.ratingAvg,
     ratingCount: product.ratingCount,
+    pricePerGram: product.pricePerGram,
+    stockGrams: product.stockGrams,
     variants: product.variants,
   });
 }

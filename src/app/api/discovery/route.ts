@@ -127,12 +127,13 @@ type ProductRow = {
   isBestSeller: boolean;
   isExclusive: boolean;
   brand: { nameFa: string; nameEn: string };
+  pricePerGram: number;
+  stockGrams: number;
   variants: {
     id: string;
-    volumeMl: number;
+    grams: number;
     price: number;
     compareAtPrice: number | null;
-    stock: number;
     isActive: boolean;
   }[];
   family: { slug: string; nameFa: string } | null;
@@ -300,7 +301,7 @@ export async function POST(request: Request) {
     .sort(
       (a, b) =>
         b.score - a.score ||
-        Number(b.card.stock > 0) - Number(a.card.stock > 0) ||
+        Number(b.card.stockGrams > 0) - Number(a.card.stockGrams > 0) ||
         b.entry.product.ratingAvg - a.entry.product.ratingAvg ||
         b.entry.product.soldCount - a.entry.product.soldCount,
     )
@@ -313,6 +314,8 @@ export async function POST(request: Request) {
     nameEn: entry.product.nameEn,
     brandNameFa: entry.product.brand.nameFa,
     price: entry.price,
+    grams: entry.variant.grams,
+    pricePerGram: entry.product.pricePerGram,
     compareAtPrice: entry.variant.compareAtPrice,
     image: entry.product.images[0] ?? null,
     ratingAvg: entry.product.ratingAvg,

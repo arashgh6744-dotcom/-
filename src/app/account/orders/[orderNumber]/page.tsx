@@ -86,7 +86,7 @@ export default async function OrderDetailPage({ params }: PageProps) {
                   {item.productNameFa}
                 </Link>
                 <p className="mt-1 text-xs text-brand-muted">
-                  {item.brandNameFa} · <span className="num">{toFaDigits(item.volumeMl)}</span> میلی‌لیتر
+                  {item.brandNameFa} · <span className="num">{toFaDigits(item.grams)}</span> گرم
                 </p>
                 <p className="mt-1 text-xs text-brand-muted num">
                   {formatToman(item.unitPrice)} × {toFaDigits(item.quantity)} عدد

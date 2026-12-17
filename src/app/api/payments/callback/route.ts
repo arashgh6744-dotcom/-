@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { settlePaidOrder } from '@/lib/inventory';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,38 +50,14 @@ export async function GET(request: Request) {
       return fail('تأیید پرداخت از سوی درگاه انجام نشد.');
     }
 
-    await prisma.$transaction([
-      prisma.payment.update({
-        where: { id: payment.id },
-        data: { status: 'PAID', refId: String(refId ?? ''), payload: JSON.stringify(data?.data ?? {}) },
-      }),
-      prisma.order.update({
-        where: { id: payment.orderId },
-        data: { status: 'PAID', paymentStatus: 'PAID' },
-      }),
-    ]);
+    await prisma.payment.update({
+      where: { id: payment.id },
+      data: { status: 'PAID', refId: String(refId ?? ''), payload: JSON.stringify(data?.data ?? {}) },
+    });
 
-    for (const item of payment.order.items) {
-      if (!item.variantId) continue;
-      const variant = await prisma.productVariant.findUnique({
-        where: { id: item.variantId },
-        select: { id: true, productId: true, stock: true },
-      });
-      if (!variant) continue;
-      const nextStock = Math.max(0, variant.stock - item.quantity);
-      await prisma.productVariant.update({ where: { id: variant.id }, data: { stock: nextStock } });
-      await prisma.inventoryTransaction.create({
-        data: {
-          variantId: variant.id,
-          change: -item.quantity,
-          reason: `فروش سفارش ${orderNumber}`,
-        },
-      });
-      await prisma.product.update({
-        where: { id: variant.productId },
-        data: { soldCount: { increment: item.quantity } },
-      });
-    }
+    // Exactly-once settlement: consumes the checkout reservation (or deducts the
+    // grams directly when it had already expired) and writes the inventory ledger.
+    await settlePaidOrder(payment.orderId);
 
     return NextResponse.redirect(new URL(`/order/${orderNumber}?payment=success`, request.url));
   } catch {

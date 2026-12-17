@@ -17,7 +17,7 @@ const KEY_LABEL: Record<string, string> = {
   occasion: 'مناسبت',
   longevity: 'ماندگاری',
   sillage: 'پخش بو',
-  volume: 'حجم',
+  volume: 'وزن',
   avail: 'وضعیت',
   min: 'از قیمت',
   max: 'تا قیمت',
@@ -108,7 +108,7 @@ export function ShopToolbar({
       if (key === 'brand') label = labels.brands[value] ?? value;
       if (key === 'family') label = labels.families[value] ?? value;
       if (key === 'notes') label = labels.notes[value] ?? value;
-      if (key === 'volume') label = `${toFaDigits(value)} میل`;
+      if (key === 'volume') label = `${toFaDigits(value)} گرم`;
       if (key === 'min') label = `از ${toFaDigits(Number(value).toLocaleString('en-US'))}`;
       if (key === 'max') label = `تا ${toFaDigits(Number(value).toLocaleString('en-US'))}`;
       chips.push({ key, value, label });

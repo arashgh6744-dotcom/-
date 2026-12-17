@@ -92,7 +92,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                           </span>
                         </span>
                       </Td>
-                      <Td className="text-xs">{toFaDigits(item.volumeMl)} میلی‌لیتر</Td>
+                      <Td className="text-xs">{toFaDigits(item.grams)} گرم</Td>
                       <Td className="whitespace-nowrap text-xs">{formatToman(item.unitPrice)}</Td>
                       <Td className="text-xs">{toFaDigits(item.quantity)}</Td>
                       <Td className="whitespace-nowrap text-xs font-bold">{formatToman(item.lineTotal)}</Td>

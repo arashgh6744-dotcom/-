@@ -313,11 +313,11 @@ export function FilterPanel({ options }: { options: FilterOptions }) {
         ))}
       </Section>
 
-      <Section title="حجم">
+      <Section title="وزن">
         {VOLUME_OPTIONS.map((v) => (
           <CheckRow
             key={v}
-            label={`${toFaDigits(v)} میلی‌لیتر`}
+            label={`${toFaDigits(v)} گرم`}
             checked={active('volume').includes(String(v))}
             onChange={() => toggleMulti('volume', String(v))}
           />

@@ -2,11 +2,11 @@ import type { Concentration, Gender, Longevity, Sillage } from '@prisma/client';
 
 export type DetailVariant = {
   id: string;
-  volumeMl: number;
+  /** Purchase weight of this row. Price and stock are never stored per weight. */
+  grams: number;
   sku: string;
   price: number;
   compareAtPrice: number | null;
-  stock: number;
   isActive: boolean;
 };
 
@@ -39,7 +39,7 @@ export type SpecInput = {
   gender: Gender;
   familyNameFa: string | null;
   concentration: Concentration;
-  volumesMl: number[];
+  weightsGrams: number[];
   seasons: string[];
   occasions: string[];
   longevity: Longevity;
@@ -59,6 +59,9 @@ export type PurchaseProduct = {
   ratingCount: number;
   gender: Gender;
   concentration: Concentration;
+  /** The store sells by weight: one price per gram, one shared balance in grams. */
+  pricePerGram: number;
+  stockGrams: number;
   variants: DetailVariant[];
   isNew: boolean;
   isBestSeller: boolean;

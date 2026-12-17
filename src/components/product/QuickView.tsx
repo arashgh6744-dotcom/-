@@ -13,10 +13,9 @@ import { discountPercent } from '@/lib/utils';
 
 type QuickVariant = {
   id: string;
-  volumeMl: number;
+  grams: number;
   price: number;
   compareAtPrice: number | null;
-  stock: number;
 };
 
 type QuickData = {
@@ -31,6 +30,8 @@ type QuickData = {
   shortDesc: string;
   ratingAvg: number;
   ratingCount: number;
+  pricePerGram: number;
+  stockGrams: number;
   variants: QuickVariant[];
 };
 
@@ -56,7 +57,9 @@ export function QuickView({
       .then((d) => {
         if (d) {
           setData(d);
-          setVariantId(d.variants?.[0]?.id ?? null);
+          const list: QuickVariant[] = d.variants ?? [];
+          const pick = list.find((v) => v.grams <= (d.stockGrams ?? 0)) ?? list[0] ?? null;
+          setVariantId(pick?.id ?? null);
         }
       })
       .finally(() => setLoading(false));
@@ -108,7 +111,7 @@ export function QuickView({
             </div>
 
             <div className="mt-4">
-              <p className="mb-2 text-xs font-semibold text-[#5c5c5c]">حجم:</p>
+              <p className="mb-2 text-xs font-semibold text-[#5c5c5c]">وزن:</p>
               <div className="flex flex-wrap gap-2">
                 {data.variants.map((v) => (
                   <button
@@ -116,10 +119,10 @@ export function QuickView({
                     type="button"
                     onClick={() => setVariantId(v.id)}
                     className={`chip ${v.id === variant?.id ? 'chip-active' : ''} ${
-                      v.stock <= 0 ? 'opacity-50' : ''
+                      v.grams > data.stockGrams ? 'opacity-50' : ''
                     }`}
                   >
-                    {toFaDigits(v.volumeMl)} میل
+                    {toFaDigits(v.grams)} گرم
                   </button>
                 ))}
               </div>
@@ -136,16 +139,19 @@ export function QuickView({
                 <span className="text-xs font-normal text-brand-muted">تومان</span>
               </span>
             </div>
+            <p className="mt-1 text-[11px] text-brand-muted">
+              <span className="num">{formatToman(data.pricePerGram)}</span> تومان هر گرم
+            </p>
 
             <div className="mt-5 flex gap-2">
               <button
                 type="button"
-                disabled={!variant || variant.stock <= 0}
+                disabled={!variant || variant.grams > data.stockGrams}
                 onClick={() => variant && addToCart(variant.id, 1)}
                 className="btn btn-primary flex-1"
               >
                 <ShoppingBag className="size-4" />
-                {variant && variant.stock > 0 ? 'افزودن به سبد' : 'ناموجود'}
+                {variant && variant.grams <= data.stockGrams ? 'افزودن به سبد' : 'ناموجود'}
               </button>
               <button
                 type="button"

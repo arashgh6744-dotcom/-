@@ -5,10 +5,11 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export type VariantLike = {
+export type WeightOptionLike = {
+  grams: number;
   price: number;
   compareAtPrice: number | null;
-  stock: number;
+  isActive?: boolean;
 };
 
 export function discountPercent(v: { price: number; compareAtPrice: number | null }): number {
@@ -16,17 +17,11 @@ export function discountPercent(v: { price: number; compareAtPrice: number | nul
   return Math.round(((v.compareAtPrice - v.price) / v.compareAtPrice) * 100);
 }
 
-/** Cheapest active variant — the price shown on grids. */
-export function primaryVariant<T extends VariantLike & { isActive?: boolean }>(
-  variants: T[],
-): T | undefined {
+/** Smallest active weight — used for "starting from" sorting only, never as a card price. */
+export function primaryVariant<T extends WeightOptionLike>(variants: T[]): T | undefined {
   const active = variants.filter((v) => v.isActive !== false);
   const pool = active.length ? active : variants;
-  return [...pool].sort((a, b) => a.price - b.price)[0];
-}
-
-export function totalStock(variants: VariantLike[]): number {
-  return variants.reduce((sum, v) => sum + Math.max(0, v.stock), 0);
+  return [...pool].sort((a, b) => a.grams - b.grams)[0];
 }
 
 export function slugify(input: string): string {

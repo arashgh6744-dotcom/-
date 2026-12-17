@@ -15,11 +15,11 @@ type Line = {
   productNameFa: string;
   productSlug: string;
   brandNameFa: string;
-  volumeMl: number;
+  grams: number;
   unitPrice: number;
   compareAtPrice: number | null;
   image: string | null;
-  stock: number;
+  stockGrams: number;
   lineTotal: number;
 };
 
@@ -163,7 +163,7 @@ export function CartDrawer() {
                         {l.productNameFa}
                       </Link>
                       <p className="mt-0.5 text-[11px] text-brand-muted num">
-                        {toFaDigits(l.volumeMl)} میل
+                        {toFaDigits(l.grams)} گرم
                       </p>
                     </div>
                     <button
@@ -180,7 +180,7 @@ export function CartDrawer() {
                       <button
                         type="button"
                         onClick={() => changeQty(l.id, l.quantity + 1)}
-                        disabled={l.quantity >= l.stock}
+                        disabled={l.quantity >= Math.floor(l.stockGrams / Math.max(1, l.grams))}
                         aria-label="افزایش"
                         className="grid size-6 place-items-center rounded-full hover:bg-[#F3F1EC] disabled:opacity-40"
                       >

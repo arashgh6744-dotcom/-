@@ -32,19 +32,27 @@ export async function POST(request: Request) {
   const user = await getCurrentUser();
   const variant = await prisma.productVariant.findUnique({
     where: { id: parsed.data.variantId },
-    include: { product: { select: { isActive: true } } },
+    include: { product: { select: { id: true, isActive: true, stockGrams: true } } },
   });
 
-  if (!variant || !variant.isActive || !variant.product.isActive) {
+  if (!variant || !variant.isActive || !variant.product.isActive || variant.grams <= 0) {
     return NextResponse.json({ error: 'این محصول در دسترس نیست.' }, { status: 404 });
-  }
-  if (variant.stock <= 0) {
-    return NextResponse.json({ error: 'موجودی این محصول تمام شده است.' }, { status: 409 });
   }
 
   const cart = await getOrCreateCart(user?.id);
+
+  // Adding to the cart never holds stock, but the four weights of a fragrance
+  // share one gram balance, so every line of the same product counts against it.
+  const otherGrams = cart.items
+    .filter((i) => i.variant.productId === variant.productId && i.variantId !== variant.id)
+    .reduce((sum, i) => sum + i.variant.grams * i.quantity, 0);
+  const cap = Math.floor((variant.product.stockGrams - otherGrams) / variant.grams);
+  if (!Number.isFinite(cap) || cap < 1) {
+    return NextResponse.json({ error: 'موجودی این وزن تمام شده است.' }, { status: 409 });
+  }
+
   const existing = cart.items.find((i) => i.variantId === variant.id);
-  const nextQty = Math.min((existing?.quantity ?? 0) + parsed.data.quantity, variant.stock);
+  const nextQty = Math.min((existing?.quantity ?? 0) + parsed.data.quantity, cap);
 
   if (existing) {
     await prisma.cartItem.update({ where: { id: existing.id }, data: { quantity: nextQty } });
@@ -82,7 +90,13 @@ export async function PATCH(request: Request) {
   const item = cart.items.find((i) => i.id === parsed.data.itemId);
   if (!item) return NextResponse.json({ error: 'آیتم یافت نشد.' }, { status: 404 });
 
-  const qty = Math.min(parsed.data.quantity, Math.max(1, item.variant.stock));
+  const otherGrams = cart.items
+    .filter((i) => i.variant.productId === item.variant.productId && i.id !== item.id)
+    .reduce((sum, i) => sum + i.variant.grams * i.quantity, 0);
+  const cap = Math.floor(
+    (item.variant.product.stockGrams - otherGrams) / Math.max(1, item.variant.grams),
+  );
+  const qty = Math.min(parsed.data.quantity, Math.max(1, cap));
   await prisma.cartItem.update({ where: { id: item.id }, data: { quantity: qty } });
 
   const fresh = await readCart();

@@ -88,4 +88,5 @@ export const SORT_OPTIONS = [
   { value: 'rating', label: 'بالاترین امتیاز' },
 ] as const;
 
-export const VOLUME_OPTIONS = [30, 50, 75, 100, 125, 150];
+/** Kept for the shop filter: the four fixed purchase weights, in grams. */
+export { WEIGHT_OPTIONS as VOLUME_OPTIONS } from './weights';

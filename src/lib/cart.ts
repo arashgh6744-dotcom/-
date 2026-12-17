@@ -63,15 +63,18 @@ export async function getOrCreateCart(userId?: string | null) {
 export type CartLine = {
   id: string;
   variantId: string;
+  productId: string;
   quantity: number;
   productNameFa: string;
   productSlug: string;
   brandNameFa: string;
-  volumeMl: number;
+  /** Selected purchase weight in grams — one cart row per weight. */
+  grams: number;
+  pricePerGram: number;
   unitPrice: number;
   compareAtPrice: number | null;
   image: string | null;
-  stock: number;
+  stockGrams: number;
   lineTotal: number;
 };
 
@@ -80,25 +83,29 @@ export type CartSummary = {
   count: number;
   subtotal: number;
   savings: number;
+  /** Total grams requested per product, for aggregated stock validation. */
+  gramsByProduct: Record<string, number>;
 };
 
 export function summariseCart(cart: CartWithItems | null): CartSummary {
-  if (!cart) return { lines: [], count: 0, subtotal: 0, savings: 0 };
+  if (!cart) return { lines: [], count: 0, subtotal: 0, savings: 0, gramsByProduct: {} };
   const lines: CartLine[] = cart.items.map((item) => {
     const v = item.variant;
     const p = v.product;
     return {
       id: item.id,
       variantId: v.id,
+      productId: p.id,
       quantity: item.quantity,
       productNameFa: p.nameFa,
       productSlug: p.slug,
       brandNameFa: p.brand.nameFa,
-      volumeMl: v.volumeMl,
+      grams: v.grams,
+      pricePerGram: p.pricePerGram,
       unitPrice: v.price,
       compareAtPrice: v.compareAtPrice,
       image: p.images?.[0] ?? null,
-      stock: v.stock,
+      stockGrams: p.stockGrams,
       lineTotal: v.price * item.quantity,
     };
   });
@@ -107,5 +114,15 @@ export function summariseCart(cart: CartWithItems | null): CartSummary {
     (s, l) => s + (l.compareAtPrice ? (l.compareAtPrice - l.unitPrice) * l.quantity : 0),
     0,
   );
-  return { lines, count: lines.reduce((s, l) => s + l.quantity, 0), subtotal, savings };
+  const gramsByProduct: Record<string, number> = {};
+  for (const line of lines) {
+    gramsByProduct[line.productId] = (gramsByProduct[line.productId] ?? 0) + line.grams * line.quantity;
+  }
+  return {
+    lines,
+    count: lines.reduce((s, l) => s + l.quantity, 0),
+    subtotal,
+    savings,
+    gramsByProduct,
+  };
 }

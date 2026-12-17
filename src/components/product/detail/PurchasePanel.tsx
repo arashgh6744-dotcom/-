@@ -24,9 +24,9 @@ import type { PurchaseProduct } from './types';
 function pickDefaultVariant(product: PurchaseProduct) {
   const active = product.variants.filter((v) => v.isActive);
   const pool = active.length ? active : product.variants;
-  const inStock = pool.filter((v) => v.stock > 0);
+  const inStock = pool.filter((v) => v.grams <= product.stockGrams);
   const source = inStock.length ? inStock : pool;
-  return [...source].sort((a, b) => a.price - b.price)[0] ?? null;
+  return [...source].sort((a, b) => a.grams - b.grams)[0] ?? null;
 }
 
 /**
@@ -49,21 +49,29 @@ export function PurchasePanel({ product }: { product: PurchaseProduct }) {
     setQty(1);
   }, [variantId]);
 
-  const soldOut = !selected || selected.stock <= 0;
-  const maxQty = selected ? Math.max(1, Math.min(selected.stock, 10)) : 1;
+  const stockGrams = product.stockGrams;
+  const soldOut = !selected || selected.grams > stockGrams;
+  // Quantity counts how many times the selected weight is bought; the shared
+  // gram balance decides how many of them the shelf can fulfil.
+  const maxQty =
+    selected && selected.grams > 0
+      ? Math.max(1, Math.min(Math.floor(stockGrams / selected.grams), 10))
+      : 1;
   const discount = selected ? discountPercent(selected) : 0;
 
-  const stockState = !selected
+  const stockState = soldOut
     ? { tone: 'text-brand-red', dot: 'bg-brand-red', text: 'ناموجود' }
-    : selected.stock <= 0
-      ? { tone: 'text-brand-red', dot: 'bg-brand-red', text: 'ناموجود' }
-      : selected.stock <= 5
-        ? { tone: 'text-brand-deep', dot: 'bg-brand-orange', text: `تنها ${faNumber(selected.stock)} عدد باقی مانده` }
-        : { tone: 'text-brand-green', dot: 'bg-brand-green', text: 'موجود' };
+    : stockGrams <= 200
+      ? {
+          tone: 'text-brand-deep',
+          dot: 'bg-brand-orange',
+          text: `تنها ${faNumber(stockGrams)} گرم باقی مانده`,
+        }
+      : { tone: 'text-brand-green', dot: 'bg-brand-green', text: 'موجود' };
 
   const onAdd = async (buyNow: boolean) => {
-    if (!selected || selected.stock <= 0) {
-      notify('این حجم فعلاً ناموجود است.', 'error');
+    if (!selected || selected.grams > stockGrams) {
+      notify('این وزن فعلاً ناموجود است.', 'error');
       return;
     }
     setBusy(buyNow ? 'buy' : 'cart');
@@ -146,10 +154,10 @@ export function PurchasePanel({ product }: { product: PurchaseProduct }) {
 
       {/* variant selector */}
       <div className="mt-5">
-        <p className="label">انتخاب حجم</p>
+        <p className="label">انتخاب وزن</p>
         <div className="hide-scrollbar flex flex-wrap gap-2">
           {product.variants.map((v) => {
-            const disabled = !v.isActive || v.stock <= 0;
+            const disabled = !v.isActive || v.grams > stockGrams;
             return (
               <button
                 key={v.id}
@@ -165,7 +173,7 @@ export function PurchasePanel({ product }: { product: PurchaseProduct }) {
                   disabled && 'cursor-not-allowed opacity-40 line-through',
                 )}
               >
-                <span className="num">{faNumber(v.volumeMl)}</span> میل
+                <span className="num">{faNumber(v.grams)}</span> گرم
               </button>
             );
           })}
@@ -185,6 +193,10 @@ export function PurchasePanel({ product }: { product: PurchaseProduct }) {
               {formatToman(selected?.price ?? 0)}
             </span>
             <span className="text-[13px] text-brand-muted">تومان</span>
+          </p>
+          <p className="mt-1.5 text-[11px] text-brand-muted">
+            <span className="num">{formatToman(product.pricePerGram)}</span> تومان هر گرم
+            {selected ? ` · ${faNumber(selected.grams)} گرم` : ''}
           </p>
         </div>
         {discount > 0 && (

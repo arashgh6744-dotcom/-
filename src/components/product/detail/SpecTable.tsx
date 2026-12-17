@@ -22,7 +22,7 @@ export function specHasRows(spec: SpecInput) {
     Boolean(spec.releaseYear) ||
     Boolean(spec.country) ||
     Boolean(spec.familyNameFa) ||
-    spec.volumesMl.length > 0 ||
+    spec.weightsGrams.length > 0 ||
     spec.seasons.length > 0 ||
     spec.occasions.length > 0 ||
     Boolean(dayNight(spec.occasions))
@@ -47,11 +47,11 @@ export function SpecTable({ spec }: { spec: SpecInput }) {
   push('خانواده بویایی', spec.familyNameFa);
   push('غلظت', CONCENTRATION_LABEL[spec.concentration]);
   push(
-    'حجم',
-    spec.volumesMl.length
-      ? Array.from(new Set(spec.volumesMl))
+    'وزن‌های قابل خرید',
+    spec.weightsGrams.length
+      ? Array.from(new Set(spec.weightsGrams))
           .sort((a, b) => a - b)
-          .map((v) => `${faNumber(v)} میل`)
+          .map((g) => `${faNumber(g)} گرم`)
           .join('، ')
       : null,
   );

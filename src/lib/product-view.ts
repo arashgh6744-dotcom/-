@@ -1,5 +1,6 @@
 import type { Concentration, Gender } from '@prisma/client';
-import { discountPercent, primaryVariant } from './utils';
+
+export type CardWeight = { grams: number; price: number; available: boolean };
 
 export type CardProduct = {
   id: string;
@@ -11,12 +12,13 @@ export type CardProduct = {
   gender: Gender;
   concentration: Concentration;
   image: string | null;
-  price: number;
-  compareAtPrice: number | null;
+  /** The store sells by weight — grids show this, never a total for an unknown weight. */
+  pricePerGram: number;
+  compareAtPricePerGram: number | null;
   discount: number;
-  stock: number;
-  volumeMl: number;
-  variantId: string | null;
+  stockGrams: number;
+  weights: CardWeight[];
+  defaultVariantId: string | null;
   ratingAvg: number;
   ratingCount: number;
   isNew: boolean;
@@ -26,10 +28,9 @@ export type CardProduct = {
 
 type VariantInput = {
   id: string;
-  volumeMl: number;
+  grams: number;
   price: number;
   compareAtPrice: number | null;
-  stock: number;
   isActive?: boolean;
 };
 
@@ -41,6 +42,8 @@ type ProductInput = {
   gender: Gender;
   concentration: Concentration;
   images: string[];
+  pricePerGram: number;
+  stockGrams: number;
   ratingAvg: number;
   ratingCount: number;
   isNew: boolean;
@@ -51,7 +54,14 @@ type ProductInput = {
 };
 
 export function toCardProduct(p: ProductInput): CardProduct {
-  const v = primaryVariant(p.variants);
+  const active = p.variants.filter((v) => v.isActive !== false);
+  const sorted = [...active].sort((a, b) => a.grams - b.grams);
+  const smallest = sorted[0];
+  const comparePerGram =
+    smallest?.compareAtPrice && smallest.grams > 0
+      ? Math.round(smallest.compareAtPrice / smallest.grams)
+      : null;
+
   return {
     id: p.id,
     slug: p.slug,
@@ -62,12 +72,19 @@ export function toCardProduct(p: ProductInput): CardProduct {
     gender: p.gender,
     concentration: p.concentration,
     image: p.images?.[0] ?? null,
-    price: v?.price ?? 0,
-    compareAtPrice: v?.compareAtPrice ?? null,
-    discount: v ? discountPercent(v) : 0,
-    stock: p.variants.reduce((s, x) => s + Math.max(0, x.stock), 0),
-    volumeMl: v?.volumeMl ?? 100,
-    variantId: v?.id ?? null,
+    pricePerGram: p.pricePerGram,
+    compareAtPricePerGram: comparePerGram,
+    discount:
+      comparePerGram && comparePerGram > p.pricePerGram
+        ? Math.round(((comparePerGram - p.pricePerGram) / comparePerGram) * 100)
+        : 0,
+    stockGrams: p.stockGrams,
+    weights: sorted.map((v) => ({
+      grams: v.grams,
+      price: v.price,
+      available: v.grams <= p.stockGrams,
+    })),
+    defaultVariantId: (sorted.find((v) => v.grams <= p.stockGrams) ?? null)?.id ?? null,
     ratingAvg: p.ratingAvg,
     ratingCount: p.ratingCount,
     isNew: p.isNew,
@@ -84,6 +101,8 @@ export const CARD_PRODUCT_SELECT = {
   gender: true,
   concentration: true,
   images: true,
+  pricePerGram: true,
+  stockGrams: true,
   ratingAvg: true,
   ratingCount: true,
   isNew: true,
@@ -93,10 +112,9 @@ export const CARD_PRODUCT_SELECT = {
   variants: {
     select: {
       id: true,
-      volumeMl: true,
+      grams: true,
       price: true,
       compareAtPrice: true,
-      stock: true,
       isActive: true,
     },
   },

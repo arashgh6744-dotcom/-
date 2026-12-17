@@ -9,6 +9,7 @@ import { formatToman, toFaDigits } from '@/lib/persian';
 import { BottleArt } from '@/components/product/BottleArt';
 import { EmptyState, PageHeader, Pagination, TableWrap, Td, Th } from '@/components/admin/ui';
 import { ProductFilters, ProductRowActions } from '@/components/admin/ProductListClient';
+import { InventoryStockEditor } from '@/components/admin/InventoryStockEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -110,7 +111,7 @@ export default async function AdminProductsPage({
             <tbody>
               {products.map((p) => {
                 const image = p.images[0];
-                const stock = p.variants.reduce((sum, v) => sum + Math.max(0, v.stock), 0);
+                const stock = p.stockGrams;
                 const minPrice = p.variants.length
                   ? Math.min(...p.variants.map((v) => v.price))
                   : null;
@@ -147,17 +148,7 @@ export default async function AdminProductsPage({
                       {minPrice === null ? '—' : formatToman(minPrice)}
                     </Td>
                     <Td>
-                      <span
-                        className={
-                          stock === 0
-                            ? 'font-bold text-brand-red'
-                            : stock <= 3
-                              ? 'font-bold text-amber-600'
-                              : 'font-semibold text-brand-green'
-                        }
-                      >
-                        {toFaDigits(stock)}
-                      </span>
+                      <InventoryStockEditor productId={p.id} currentGrams={stock} />
                     </Td>
                     <Td>
                       {p.isActive ? (
