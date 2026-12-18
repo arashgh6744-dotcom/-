@@ -9,9 +9,7 @@ import {
   LayoutDashboard,
   LogIn,
   Menu,
-  Phone,
   ShoppingBag,
-  Truck,
   User,
   X,
 } from 'lucide-react';
@@ -57,15 +55,7 @@ function MegaColumn({
   );
 }
 
-export function HeaderClient({
-  user,
-  shippingNote,
-  phone,
-}: {
-  user: HeaderUser;
-  shippingNote: string;
-  phone: string;
-}) {
+export function HeaderClient({ user }: { user: HeaderUser }) {
   const pathname = usePathname();
   const { cartCount, favorites, setCartOpen } = useStore();
   const [scrolled, setScrolled] = useState(false);
@@ -93,25 +83,6 @@ export function HeaderClient({
 
   return (
     <header className="sticky top-0 z-[90] w-full">
-      {/* announcement strip — collapses on scroll */}
-      <div
-        className={cn(
-          'overflow-hidden bg-gradient-to-l from-brand-orange to-brand-deep text-white transition-all duration-300',
-          scrolled ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100',
-        )}
-      >
-        <div className="shell flex h-9 items-center justify-between text-[11px]">
-          <span className="flex items-center gap-1.5">
-            <Truck className="size-3.5" />
-            {shippingNote}
-          </span>
-          <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="hidden items-center gap-1.5 sm:flex">
-            <Phone className="size-3.5" />
-            پشتیبانی: <span className="num">{phone}</span>
-          </a>
-        </div>
-      </div>
-
       <div
         className={cn(
           'border-b border-brand-line/70 bg-white/92 backdrop-blur-md transition-all duration-300',

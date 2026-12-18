@@ -15,6 +15,7 @@ import {
   SeasonGrid,
   SectionHeader,
 } from '@/components/home/HomeSections';
+import { FragranceGuide } from '@/components/home/FragranceGuide';
 import { ProductCard } from '@/components/product/ProductCard';
 import { discountPercent } from '@/lib/utils';
 
@@ -176,6 +177,8 @@ export default async function HomePage() {
       />
 
       <FamilyGrid families={families.map((f) => ({ slug: f.slug, nameFa: f.nameFa, nameEn: f.nameEn }))} />
+
+      <FragranceGuide />
 
       <SeasonGrid />
 

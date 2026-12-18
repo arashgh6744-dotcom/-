@@ -33,10 +33,7 @@ const OCCASION_CODES = [
   'sports',
   'travel',
 ] as const;
-const BUDGET_CODES = ['under5', '5to9', '9to15', 'over15'] as const;
-
 type StyleSlug = (typeof STYLE_SLUGS)[number];
-type BudgetCode = (typeof BUDGET_CODES)[number];
 
 const STYLE_LABEL: Record<StyleSlug, string> = {
   sweet: 'شیرین',
@@ -68,13 +65,6 @@ const STYLE_FAMILIES: Record<StyleSlug, string[]> = {
   leather: ['leather', 'woody'],
 };
 
-const BUDGET_RANGE: Record<BudgetCode, { min: number; max: number; label: string }> = {
-  under5: { min: 0, max: 5_000_000, label: 'زیر ۵ میلیون تومان' },
-  '5to9': { min: 5_000_000, max: 9_000_000, label: '۵ تا ۹ میلیون تومان' },
-  '9to15': { min: 9_000_000, max: 15_000_000, label: '۹ تا ۱۵ میلیون تومان' },
-  over15: { min: 15_000_000, max: Number.MAX_SAFE_INTEGER, label: 'بالای ۱۵ میلیون تومان' },
-};
-
 const LONGEVITY_ORDER: Longevity[] = ['LIGHT', 'MODERATE', 'GOOD', 'VERY_LONG'];
 const SILLAGE_ORDER: Sillage[] = ['SOFT', 'MODERATE', 'STRONG', 'VERY_STRONG'];
 
@@ -92,10 +82,13 @@ const schema = z.object({
     .max(3, 'حداکثر سه سبک بویایی قابل انتخاب است.')
     .transform((styles) => Array.from(new Set(styles))),
   season: z.enum(SEASON_CODES),
-  occasion: z.enum(OCCASION_CODES),
+  occasion: z
+    .array(z.enum(OCCASION_CODES))
+    .min(1, 'دست‌کم یک موقعیت انتخاب کنید.')
+    .max(3, 'حداکثر سه موقعیت قابل انتخاب است.')
+    .transform((occasions) => Array.from(new Set(occasions))),
   longevity: z.enum(['LIGHT', 'MODERATE', 'GOOD', 'VERY_LONG']),
   sillage: z.enum(['SOFT', 'MODERATE', 'STRONG', 'VERY_STRONG']),
-  budget: z.enum(BUDGET_CODES),
   presence: z.enum(['soft', 'noticeable']),
 });
 
@@ -181,9 +174,12 @@ function scoreProduct(product: ProductRow, answers: DiscoveryAnswers) {
     }
   }
 
-  if (product.occasions.includes(answers.occasion)) {
-    score += 2;
-    reasons.push(`مناسب برای ${OCCASION_LABEL[answers.occasion]}`);
+  const matchedOccasions = answers.occasion.filter((occasion) => product.occasions.includes(occasion));
+  if (matchedOccasions.length > 0) {
+    score += Math.min(matchedOccasions.length, 3) * 2;
+    reasons.push(
+      `مناسب برای ${matchedOccasions.map((occasion) => OCCASION_LABEL[occasion]).join(' و ')}`,
+    );
   }
 
   const longevityDiff = Math.abs(
@@ -252,7 +248,6 @@ export async function POST(request: Request) {
   }
 
   const answers = parsed.data;
-  const budget = BUDGET_RANGE[answers.budget];
 
   const products = (await prisma.product.findMany({
     where: {
@@ -272,23 +267,13 @@ export async function POST(request: Request) {
       Boolean(entry),
     );
 
-  const inBudget = withPrice.filter((entry) => entry.price >= budget.min && entry.price < budget.max);
-
-  const relaxed = inBudget.length === 0;
-  const pool = relaxed ? withPrice : inBudget;
+  const pool = withPrice;
 
   const ranked = pool
     .map((entry) => {
       const { score, reasons } = scoreProduct(entry.product, answers);
 
-      const budgetReason =
-        entry.price >= budget.min && entry.price < budget.max
-          ? 'در محدودهٔ بودجه شما'
-          : entry.price < budget.min
-            ? 'اقتصادی‌تر از بودجه‌ای که تعیین کردید'
-            : 'کمی بالاتر از بودجهٔ انتخابی شما';
-
-      const uniqueReasons = Array.from(new Set([budgetReason, ...reasons])).slice(0, 4);
+      const uniqueReasons = Array.from(new Set(reasons)).slice(0, 4);
       const card = toCardProduct(entry.product);
 
       return {
@@ -324,15 +309,13 @@ export async function POST(request: Request) {
     card,
   }));
 
-  const note = relaxed
-    ? results.length > 0
-      ? `هیچ عطری دقیقاً در محدودهٔ بودجهٔ «${budget.label}» با سلیقهٔ شما پیدا نشد؛ نزدیک‌ترین گزینه‌ها را بدون در نظر گرفتن بودجه نشان می‌دهیم.`
-      : 'در حال حاضر عطری با این مشخصات در فروشگاه موجود نیست. لطفاً آزمون را دوباره با انتخاب‌های متفاوت تکمیل کنید.'
-    : undefined;
+  const note =
+    results.length > 0
+      ? undefined
+      : 'در حال حاضر عطری با این مشخصات در فروشگاه موجود نیست. لطفاً آزمون را دوباره با انتخاب‌های متفاوت تکمیل کنید.';
 
   return NextResponse.json({
     ok: true,
-    relaxed,
     note,
     profile: {
       gender: answers.gender,
@@ -341,14 +324,12 @@ export async function POST(request: Request) {
       styleLabels: answers.styles.map((style) => STYLE_LABEL[style]),
       season: answers.season,
       seasonLabel: SEASON_LABEL[answers.season] ?? answers.season,
-      occasion: answers.occasion,
-      occasionLabel: OCCASION_LABEL[answers.occasion] ?? answers.occasion,
+      occasions: answers.occasion,
+      occasionLabels: answers.occasion.map((occasion) => OCCASION_LABEL[occasion] ?? occasion),
       longevity: answers.longevity,
       longevityLabel: LONGEVITY_LABEL[answers.longevity],
       sillage: answers.sillage,
       sillageLabel: SILLAGE_LABEL[answers.sillage],
-      budget: answers.budget,
-      budgetLabel: budget.label,
       presence: answers.presence,
       presenceLabel: answers.presence === 'soft' ? 'ملایم و بی‌آزار' : 'پرحضور و به‌یادماندنی',
     },

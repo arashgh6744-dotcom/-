@@ -22,10 +22,9 @@ type Answers = {
   gender: string;
   styles: string[];
   season: string;
-  occasion: string;
+  occasion: string[];
   longevity: string;
   sillage: string;
-  budget: string;
   presence: string;
 };
 
@@ -33,10 +32,9 @@ const EMPTY_ANSWERS: Answers = {
   gender: '',
   styles: [],
   season: '',
-  occasion: '',
+  occasion: [],
   longevity: '',
   sillage: '',
-  budget: '',
   presence: '',
 };
 
@@ -59,10 +57,9 @@ type DiscoveryProfile = {
   genderLabel: string;
   styleLabels: string[];
   seasonLabel: string;
-  occasionLabel: string;
+  occasionLabels: string[];
   longevityLabel: string;
   sillageLabel: string;
-  budgetLabel: string;
   presenceLabel: string;
 };
 
@@ -204,10 +201,9 @@ export function DiscoveryWizard() {
           profile.genderLabel,
           ...profile.styleLabels,
           profile.seasonLabel,
-          profile.occasionLabel,
+          ...profile.occasionLabels,
           `ماندگاری ${profile.longevityLabel}`,
           `پخش ${profile.sillageLabel}`,
-          profile.budgetLabel,
           profile.presenceLabel,
         ]
       : [];
@@ -226,11 +222,11 @@ export function DiscoveryWizard() {
             </h2>
             <p className="mt-2 max-w-2xl text-[12px] leading-7 text-[#5a5a5a] md:text-[12.5px]">
               {response.note ??
-                'بر اساس پاسخ‌های شما، این عطرها بیشترین هم‌خوانی را با سلیقه، فصل و بودجه‌تان دارند.'}
+                'بر اساس پاسخ‌های شما، این عطرها بیشترین هم‌خوانی را با سلیقه، فصل و موقعیت‌هایی که انتخاب کرده‌اید دارند.'}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {chips.map((chip) => (
+              {Array.from(new Set(chips)).map((chip) => (
                 <span
                   key={chip}
                   className="rounded-full border border-white/80 bg-white/85 px-2.5 py-1 text-[10.5px] font-semibold text-[#6b5c45]"
@@ -268,8 +264,8 @@ export function DiscoveryWizard() {
               با این پاسخ‌ها عطری پیدا نکردیم
             </p>
             <p className="mx-auto mt-2 max-w-md text-[12px] leading-6 text-brand-muted">
-              ممکن است ترکیب بودجه و سلیقهٔ انتخابی با موجودی فعلی فروشگاه هم‌خوان نباشد. آزمون را با انتخاب
-              سبک‌های دیگر یا بودجهٔ بازتر تکرار کنید.
+              ممکن است ترکیب سلیقه و موقعیت‌های انتخابی با موجودی فعلی فروشگاه هم‌خوان نباشد. آزمون را با
+              انتخاب سبک‌های دیگر تکرار کنید.
             </p>
           </div>
         )}
@@ -467,7 +463,7 @@ export function DiscoveryWizard() {
           {!answered && (
             <p className="mt-3 text-[10.5px] text-brand-muted">
               {step.multi
-                ? 'برای ادامه، دست‌کم یک سبک بویایی را انتخاب کنید.'
+                ? 'برای ادامه، دست‌کم یک گزینه را انتخاب کنید.'
                 : 'برای ادامه، یکی از گزینه‌ها را انتخاب کنید.'}
             </p>
           )}

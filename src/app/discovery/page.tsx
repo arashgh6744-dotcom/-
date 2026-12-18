@@ -6,11 +6,11 @@ import { DiscoveryWizard } from '@/components/discovery/DiscoveryWizard';
 export const metadata: Metadata = {
   title: { absolute: 'عطر مناسب من — آزمون انتخاب رایحه | آرومیست' },
   description:
-    'با آزمون «عطر مناسب من» آرومیست در هشت گام کوتاه، عطرهایی را پیدا کنید که با سلیقه، فصل، مناسبت و بودجهٔ شما هم‌خوان باشند.',
+    'با آزمون «عطر مناسب من» آرومیست در هفت گام کوتاه، عطرهایی را پیدا کنید که با سلیقه، فصل و موقعیت‌های موردنظر شما هم‌خوان باشند.',
   alternates: { canonical: '/discovery' },
   openGraph: {
     title: 'عطر مناسب من | آزمون انتخاب رایحه آرومیست',
-    description: 'هشت پرسش کوتاه تا رسیدن به رایحه‌ای که شبیه شماست.',
+    description: 'هفت پرسش کوتاه تا رسیدن به رایحه‌ای که شبیه شماست.',
     type: 'website',
     locale: 'fa_IR',
     siteName: 'AROMIST',
@@ -49,16 +49,17 @@ export default function DiscoveryPage() {
               عطر مناسب من
             </p>
             <h1 className="mt-3 text-[26px] font-bold leading-[1.55] text-brand-ink md:text-[38px] md:leading-[1.4]">
-              رایحه‌ای که <span className="text-brand-deep">شبیه شماست</span>، در هشت گام
+              رایحه‌ای که <span className="text-brand-deep">شبیه شماست</span>، در هفت گام
             </h1>
             <p className="mt-3 max-w-xl text-[12.5px] leading-7 text-[#5a5a5a] md:text-[13.5px]">
-              انتخاب عطر نباید شانسی باشد. با چند پرسش کوتاه دربارهٔ سلیقه، فصل، مناسبت و بودجه‌تان، از میان
-              عطرهای موجود آرومیست نزدیک‌ترین رایحه‌ها را پیشنهاد می‌دهیم — همراه با دلیل هر پیشنهاد.
+              انتخاب عطر نباید شانسی باشد. با چند پرسش کوتاه دربارهٔ سلیقه، فصل و موقعیت‌هایی که عطر را برایشان
+              می‌خواهید، از میان عطرهای موجود آرومیست نزدیک‌ترین رایحه‌ها را پیشنهاد می‌دهیم — همراه با دلیل هر
+              پیشنهاد.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-brand-muted">
               <span className="inline-flex items-center gap-1.5">
                 <Compass className="size-3.5 text-brand-gold" />
-                هشت گام کوتاه، حدود دو دقیقه
+                هفت گام کوتاه، حدود دو دقیقه
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="size-3.5 text-brand-gold" />
@@ -106,8 +107,8 @@ export default function DiscoveryPage() {
               <span className="text-[11px] font-bold text-brand-gold num">۰۱</span>
               <p className="mt-1.5 text-[12.5px] font-bold text-brand-ink">فیلتر اولیه</p>
               <p className="mt-1 text-[11.5px] leading-6 text-[#5a5a5a]">
-                ابتدا عطرهای فعال فروشگاه که با جنسیت انتخابی و بودجهٔ شما هم‌خوان‌اند جدا می‌شوند؛ قیمت بر
-                اساس ارزان‌ترین حجم موجود سنجیده می‌شود.
+                ابتدا عطرهای فعال فروشگاه که با جنسیت انتخابی شما هم‌خوان‌اند جدا می‌شوند و فقط گزینه‌های موجود
+                در فهرست پیشنهاد باقی می‌مانند.
               </p>
             </div>
             <div className="card h-full p-4">
@@ -129,8 +130,8 @@ export default function DiscoveryPage() {
           </div>
 
           <p className="mt-6 text-[11px] leading-6 text-brand-muted">
-            اگر هیچ عطری با بودجهٔ انتخابی هم‌خوان نبود، نزدیک‌ترین گزینه‌ها را بدون فیلتر بودجه نشان می‌دهیم و
-            این موضوع را شفاف اعلام می‌کنیم.
+            پیشنهادها همیشه از میان عطرهای فعال و موجود فروشگاه انتخاب می‌شوند؛ اگر هیچ گزینه‌ای با پاسخ‌های
+            شما هم‌خوان نباشد، این موضوع را شفاف اعلام می‌کنیم.
           </p>
         </div>
       </section>

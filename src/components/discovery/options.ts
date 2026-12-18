@@ -26,7 +26,6 @@ export type StepKey =
   | 'occasion'
   | 'longevity'
   | 'sillage'
-  | 'budget'
   | 'presence';
 
 export type DiscoveryOption = {
@@ -94,8 +93,10 @@ export const DISCOVERY_STEPS: DiscoveryStep[] = [
   {
     key: 'occasion',
     eyebrow: 'گام چهارم',
-    question: 'عطر را بیشتر برای چه مناسبتی می‌زنید؟',
-    hint: 'هر مناسبت، شدت و شخصیت رایحهٔ متفاوتی می‌طلبد.',
+    question: 'عطر را بیشتر برای چه موقعیتی می‌خواهید؟',
+    hint: 'حداکثر ۳ موقعیت را انتخاب کنید؛ هر مناسبت، شدت و شخصیت رایحهٔ متفاوتی می‌طلبد.',
+    multi: true,
+    maxSelect: 3,
     options: [
       { value: 'daily', label: 'استفادهٔ روزانه', hint: 'سبک و بی‌آزار' },
       { value: 'office', label: 'محیط کار', hint: 'تمیز و کم‌پخش', icon: Briefcase },
@@ -132,20 +133,8 @@ export const DISCOVERY_STEPS: DiscoveryStep[] = [
     ],
   },
   {
-    key: 'budget',
-    eyebrow: 'گام هفتم',
-    question: 'بودجهٔ شما برای این خرید چقدر است؟',
-    hint: 'قیمت بر اساس ارزان‌ترین حجم موجود از هر عطر سنجیده می‌شود.',
-    options: [
-      { value: 'under5', label: 'زیر ۵ میلیون تومان', hint: 'گزینه‌های اقتصادی و روزمره' },
-      { value: '5to9', label: '۵ تا ۹ میلیون تومان', hint: 'میان‌رده و پرطرفدار' },
-      { value: '9to15', label: '۹ تا ۱۵ میلیون تومان', hint: 'پریمیوم و خاص' },
-      { value: 'over15', label: 'بالای ۱۵ میلیون تومان', hint: 'کالکشن نیش و لوکس' },
-    ],
-  },
-  {
     key: 'presence',
-    eyebrow: 'گام هشتم',
+    eyebrow: 'گام هفتم',
     question: 'ملایم یا پرحضور؟',
     hint: 'این انتخاب مشخص می‌کند رایحه چقدر در جمع دیده شود.',
     options: [

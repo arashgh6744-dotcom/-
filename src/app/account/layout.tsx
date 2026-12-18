@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShoppingBag } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth';
+import { MobileTabBar } from '@/components/site/MobileTabBar';
 import { AccountNav } from './AccountNav';
 
 export const dynamic = 'force-dynamic';
@@ -33,12 +34,14 @@ export default async function AccountLayout({ children }: { children: React.Reac
         </div>
       </header>
 
-      <div className="shell py-6 lg:py-10">
+      <div className="shell py-6 pb-[calc(88px+env(safe-area-inset-bottom))] lg:py-10 lg:pb-10">
         <div className="grid gap-6 lg:grid-cols-[268px_minmax(0,1fr)] lg:gap-8">
           <AccountNav name={user.name} />
           <main className="min-w-0 animate-fade-up">{children}</main>
         </div>
       </div>
+
+      <MobileTabBar />
     </div>
   );
 }
