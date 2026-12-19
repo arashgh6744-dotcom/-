@@ -10,6 +10,7 @@ import { Gallery } from '@/components/product/detail/Gallery';
 import { PurchasePanel } from '@/components/product/detail/PurchasePanel';
 import { SpecTable, specHasRows } from '@/components/product/detail/SpecTable';
 import { NotePyramid } from '@/components/product/detail/NotePyramid';
+import { ProductTabs } from '@/components/product/detail/ProductTabs';
 import { RadarChart } from '@/components/product/detail/RadarChart';
 import { OccasionSeason } from '@/components/product/detail/OccasionSeason';
 import { ReviewsSection } from '@/components/product/detail/ReviewsSection';
@@ -22,15 +23,6 @@ export const dynamic = 'force-dynamic';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 const NOTE_ORDER = { TOP: 0, HEART: 1, BASE: 2 } as const;
-
-function SectionHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div className="mb-5">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className="section-title mt-1">{title}</h2>
-    </div>
-  );
-}
 
 export async function generateMetadata({
   params,
@@ -90,7 +82,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       notes: {
         select: {
           type: true,
-          note: { select: { slug: true, nameFa: true, nameEn: true, description: true } },
+          note: {
+            select: { slug: true, nameFa: true, nameEn: true, description: true, imageUrl: true },
+          },
         },
       },
     },
@@ -183,6 +177,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       nameFa: pn.note.nameFa,
       nameEn: pn.note.nameEn,
       description: pn.note.description,
+      imageUrl: pn.note.imageUrl,
     }))
     .sort((a, b) => NOTE_ORDER[a.type] - NOTE_ORDER[b.type]);
 
@@ -237,97 +232,124 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <Breadcrumbs items={crumbs} origin={SITE_URL} />
 
       {/* gallery + buy box */}
-      <div className="mt-4 grid gap-6 lg:mt-6 lg:grid-cols-2 lg:gap-12">
-        <div className="self-start lg:sticky lg:top-24">
+      <div className="mt-4 grid gap-6 lg:mt-6 lg:grid-cols-[minmax(0,500px)_minmax(0,1fr)] lg:gap-10">
+        <div className="mx-auto w-full max-w-[460px] self-start lg:sticky lg:top-24 lg:mx-0 lg:max-w-none">
           <Gallery slug={product.slug} nameFa={product.nameFa} images={product.images} />
         </div>
         <PurchasePanel product={purchaseProduct} />
       </div>
 
-      {/* specifications */}
-      {specHasRows(spec) && (
-        <section className="mt-10 lg:mt-14" aria-label="مشخصات">
-          <SectionHeader eyebrow="شناسنامه رایحه" title="مشخصات محصول" />
-          <div className="rule-gold mb-6" />
-          <SpecTable spec={spec} />
-        </section>
-      )}
-
-      {/* fragrance pyramid */}
-      {notes.length > 0 && (
-        <section className="mt-10 lg:mt-14" aria-label="هرم بویایی">
-          <SectionHeader eyebrow="کالبدشکافی رایحه" title="هرم بویایی و نُت‌ها" />
-          <div className="rule-gold mb-6" />
-          <div className="card p-4 md:p-7">
-            <NotePyramid notes={notes} />
-          </div>
-        </section>
-      )}
-
-      {/* character radar + occasions */}
-      <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-10">
-        <section className="card p-5 md:p-7" aria-label="نمودار ویژگی‌ها">
-          <SectionHeader eyebrow="شخصیت‌شناسی" title="نمودار ویژگی‌های رایحه" />
-          <RadarChart
-            longevity={product.longevity}
-            sillage={product.sillage}
-            sweetness={product.sweetness}
-            freshness={product.freshness}
-            warmth={product.warmth}
-            spiciness={product.spiciness}
-            versatility={product.versatility}
-            formality={product.formality}
-          />
-        </section>
-        <section className="card p-5 md:p-7" aria-label="مناسبت و فصل">
-          <SectionHeader eyebrow="چه زمانی؟" title="مناسبت و فصل" />
-          <OccasionSeason occasions={product.occasions} seasons={product.seasons} />
-        </section>
-      </div>
-
-      {/* story + description */}
-      {(product.storyFa || descriptionParagraphs.length > 0) && (
-        <section className="mt-10 lg:mt-14" aria-label="معرفی رایحه">
-          <SectionHeader eyebrow="از زبان عطرساز" title="داستان رایحه" />
-          <div className="rule-gold mb-6" />
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-12">
-            {product.storyFa && (
-              <blockquote className="relative rounded-[20px] border border-[#F1E3CB] bg-[#FFFBF2] p-6 md:p-7">
-                <span
-                  aria-hidden
-                  className="absolute -top-4 start-6 rounded-full bg-brand-gold px-3 py-1 text-[10px] font-bold text-white"
-                >
-                  داستان رایحه
-                </span>
-                <p className="whitespace-pre-line text-[14px] leading-8 text-[#4A4234]">
-                  {product.storyFa}
-                </p>
-              </blockquote>
-            )}
-            {descriptionParagraphs.length > 0 && (
-              <div className="prose-fa text-[13.5px]">
-                {descriptionParagraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* reviews */}
-      <section id="reviews" className="mt-10 scroll-mt-24 lg:mt-14" aria-label="دیدگاه‌ها">
-        <SectionHeader
-          eyebrow="تجربه مشتریان"
-          title={`دیدگاه‌ها${product.ratingCount > 0 ? ` (${faNumber(product.ratingCount)} نظر)` : ''}`}
-        />
-        <div className="rule-gold mb-6" />
-        <ReviewsSection
-          slug={product.slug}
-          ratingAvg={product.ratingAvg}
-          ratingCount={product.ratingCount}
-          reviews={reviewItems}
-          userName={user?.name ?? null}
+      {/* every existing information block, grouped into tabs */}
+      <section id="reviews" className="mt-10 scroll-mt-24 lg:mt-14" aria-label="اطلاعات محصول">
+        <ProductTabs
+          tabs={[
+            ...((product.storyFa || descriptionParagraphs.length > 0)
+              ? [
+                  {
+                    key: 'story',
+                    label: 'معرفی رایحه',
+                    content: (
+                      <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-10">
+                        {product.storyFa && (
+                          <blockquote className="relative rounded-[18px] border border-brand-goldsoft bg-brand-cream p-6 md:p-7">
+                            <span
+                              aria-hidden
+                              className="absolute -top-3 start-6 rounded-full bg-brand-gold px-3 py-1 text-[10px] font-bold text-white"
+                            >
+                              از زبان عطرساز
+                            </span>
+                            <p className="whitespace-pre-line text-[13.5px] leading-8 text-brand-soft">
+                              {product.storyFa}
+                            </p>
+                          </blockquote>
+                        )}
+                        {descriptionParagraphs.length > 0 && (
+                          <div className="prose-fa text-[13px]">
+                            {descriptionParagraphs.map((paragraph, i) => (
+                              <p key={i}>{paragraph}</p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ),
+                  },
+                ]
+              : []),
+            ...(specHasRows(spec)
+              ? [
+                  {
+                    key: 'specs',
+                    label: 'مشخصات',
+                    content: (
+                      <div className="card p-4 md:p-6">
+                        <SpecTable spec={spec} />
+                      </div>
+                    ),
+                  },
+                ]
+              : []),
+            ...(notes.length > 0
+              ? [
+                  {
+                    key: 'notes',
+                    label: 'هرم بویایی',
+                    badge: faNumber(notes.length),
+                    content: (
+                      <div className="card p-4 md:p-6">
+                        <NotePyramid notes={notes} />
+                      </div>
+                    ),
+                  },
+                ]
+              : []),
+            {
+              key: 'character',
+              label: 'شخصیت و مناسبت',
+              content: (
+                <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+                  <section className="card p-4 md:p-6" aria-label="نمودار ویژگی‌ها">
+                    <p className="eyebrow">شخصیت‌شناسی</p>
+                    <h3 className="mt-1 text-[15px] font-bold">نمودار ویژگی‌های رایحه</h3>
+                    <div className="mt-3">
+                      <RadarChart
+                        longevity={product.longevity}
+                        sillage={product.sillage}
+                        sweetness={product.sweetness}
+                        freshness={product.freshness}
+                        warmth={product.warmth}
+                        spiciness={product.spiciness}
+                        versatility={product.versatility}
+                        formality={product.formality}
+                      />
+                    </div>
+                  </section>
+                  <section className="card p-4 md:p-6" aria-label="مناسبت و فصل">
+                    <p className="eyebrow">چه زمانی؟</p>
+                    <h3 className="mt-1 text-[15px] font-bold">مناسبت و فصل</h3>
+                    <div className="mt-3">
+                      <OccasionSeason occasions={product.occasions} seasons={product.seasons} />
+                    </div>
+                  </section>
+                </div>
+              ),
+            },
+            {
+              key: 'reviews',
+              label: 'دیدگاه‌ها',
+              badge: product.ratingCount > 0 ? faNumber(product.ratingCount) : null,
+              content: (
+                <div className="card p-4 md:p-6">
+                  <ReviewsSection
+                    slug={product.slug}
+                    ratingAvg={product.ratingAvg}
+                    ratingCount={product.ratingCount}
+                    reviews={reviewItems}
+                    userName={user?.name ?? null}
+                  />
+                </div>
+              ),
+            },
+          ]}
         />
       </section>
 
@@ -345,7 +367,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       {/* trailing space so the mobile sticky bar never covers the last card */}
-      <div aria-hidden className="h-20 md:hidden" />
+      <div aria-hidden className="h-32 md:hidden" />
 
       <script
         type="application/ld+json"

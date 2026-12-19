@@ -5,7 +5,7 @@ import { X } from 'lucide-react';
 import { list } from '@/lib/shop-query';
 import { SORT_OPTIONS } from '@/lib/nav';
 import { CONCENTRATION_LABEL, LONGEVITY_LABEL, OCCASION_LABEL, SEASON_LABEL, SILLAGE_LABEL, GENDER_LABEL } from '@/lib/labels';
-import { toFaDigits } from '@/lib/persian';
+import { formatToman, toFaDigits } from '@/lib/persian';
 
 const KEY_LABEL: Record<string, string> = {
   gender: 'جنسیت',
@@ -19,10 +19,10 @@ const KEY_LABEL: Record<string, string> = {
   sillage: 'پخش بو',
   volume: 'وزن',
   avail: 'وضعیت',
-  min: 'از قیمت',
-  max: 'تا قیمت',
+  min: 'از قیمت هر گرم',
+  max: 'تا قیمت هر گرم',
   q: 'جستجو',
-  price: 'محدوده قیمت',
+  price: 'محدوده قیمت هر گرم',
 };
 
 const VALUE_LABEL: Record<string, string> = {
@@ -109,8 +109,9 @@ export function ShopToolbar({
       if (key === 'family') label = labels.families[value] ?? value;
       if (key === 'notes') label = labels.notes[value] ?? value;
       if (key === 'volume') label = `${toFaDigits(value)} گرم`;
-      if (key === 'min') label = `از ${toFaDigits(Number(value).toLocaleString('en-US'))}`;
-      if (key === 'max') label = `تا ${toFaDigits(Number(value).toLocaleString('en-US'))}`;
+      if (key === 'price') label = `${VALUE_LABEL[value] ?? value} · هر گرم`;
+      if (key === 'min') label = `از ${formatToman(Number(value))} هر گرم`;
+      if (key === 'max') label = `تا ${formatToman(Number(value))} هر گرم`;
       chips.push({ key, value, label });
     }
   }
@@ -122,14 +123,14 @@ export function ShopToolbar({
           <span className="font-bold text-brand-ink num">{toFaDigits(total)}</span> محصول یافت شد
         </p>
         <div className="flex items-center gap-2">
-          <label htmlFor="sort" className="text-[11px] text-brand-muted">
-            مرتب‌سازی:
+          <label htmlFor="sort" className="whitespace-nowrap text-[11.5px] text-brand-muted">
+            مرتب‌سازی
           </label>
           <select
             id="sort"
             value={searchParams.get('sort') ?? 'popular'}
             onChange={(e) => setParam('sort', e.target.value)}
-            className="rounded-full border border-brand-line bg-white px-3 py-1.5 text-[12px] outline-none focus:border-brand-orange"
+            className="rounded-full border border-brand-line bg-brand-surface px-3 py-1.5 text-[12px] font-medium text-brand-ink outline-none transition focus:border-brand-gold"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -141,15 +142,15 @@ export function ShopToolbar({
       </div>
 
       {chips.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-brand-line/70 pt-3">
           {chips.map((c) => (
             <button
               key={`${c.key}-${c.value}`}
               type="button"
               onClick={() => removeValue(c.key, c.value)}
-              className="chip chip-active gap-1"
+              className="inline-flex items-center gap-1 rounded-full border border-brand-goldsoft bg-brand-cream px-2.5 py-1 text-[11px] font-medium text-[#7a5416] transition hover:border-brand-gold"
             >
-              <span className="text-[10px] text-[#a9640b]/70">{KEY_LABEL[c.key]}:</span>
+              <span className="text-[10px] text-[#7a5416]/65">{KEY_LABEL[c.key]}:</span>
               {c.label}
               <X className="size-3" />
             </button>
@@ -157,9 +158,10 @@ export function ShopToolbar({
           <button
             type="button"
             onClick={() => router.push(pathname, { scroll: false })}
-            className="text-[11px] font-semibold text-brand-red hover:underline"
+            className="ms-auto inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold text-brand-red transition hover:bg-[#FDECEC]"
           >
-            حذف همه
+            <X className="size-3" />
+            حذف همه فیلترها
           </button>
         </div>
       )}

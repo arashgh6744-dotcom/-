@@ -147,7 +147,7 @@ export default async function HomePage() {
         />
       )}
 
-      <section className="shell py-8">
+      <section className="shell py-7 md:py-9">
         <SectionHeader
           title="پرفروش‌ترین رایحه‌ها"
           subtitle="انتخاب مشتریان آرومیست"
@@ -158,7 +158,7 @@ export default async function HomePage() {
 
       <CategoryCards categories={categories} />
 
-      <section className="shell py-8">
+      <section className="shell py-7 md:py-9">
         <SectionHeader title="تازه‌ها" subtitle="جدیدترین‌های رسیده به بوتیک" href="/shop?sort=newest" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
           {newCards.slice(0, 8).map((p) => (
@@ -182,7 +182,7 @@ export default async function HomePage() {
 
       <SeasonGrid />
 
-      <section className="shell py-8">
+      <section className="shell py-7 md:py-9">
         <SectionHeader title="کالکشن هدیه" subtitle="هدیه‌ای که فراموش نمی‌شود" href="/shop?gift=1" />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {giftCards.slice(0, 4).map((p) => (
@@ -192,9 +192,9 @@ export default async function HomePage() {
       </section>
 
       {exclusiveCards.length > 0 && (
-        <section className="shell py-8">
-          <div className="relative overflow-hidden rounded-[26px] border border-[#2b2b2b] bg-[#1f1f1f] p-5 md:p-8">
-            <div className="absolute -end-16 -top-20 size-64 rounded-full bg-[#D8A83E]/20 blur-3xl" />
+        <section className="shell py-7 md:py-9">
+          <div className="relative overflow-hidden rounded-[22px] border border-[#3A2E22] bg-[#221C15] p-5 md:p-8">
+            <div className="absolute -end-16 -top-20 size-64 rounded-full bg-[#B4883F]/25 blur-3xl" />
             <div className="relative">
               <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                 <div>

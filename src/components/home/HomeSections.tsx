@@ -16,10 +16,10 @@ export function SectionHeader({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-5 flex items-end justify-between gap-4">
+    <div className="mb-5 flex items-end justify-between gap-4 md:mb-6">
       <div>
-        <h2 className="section-title flex items-center gap-2">
-          <span className="inline-block h-5 w-1 rounded-full bg-brand-orange" />
+        <h2 className="section-title flex items-center gap-2.5">
+          <span className="inline-block h-5 w-1 rounded-full bg-gradient-to-b from-brand-gold to-brand-goldsoft" />
           {title}
         </h2>
         {subtitle && <p className="mt-1.5 text-[12.5px] text-brand-muted">{subtitle}</p>}
@@ -27,7 +27,7 @@ export function SectionHeader({
       {href && (
         <Link
           href={href}
-          className="group hidden shrink-0 items-center gap-1 text-[12.5px] font-semibold text-brand-deep hover:underline sm:flex"
+          className="group hidden shrink-0 items-center gap-1.5 rounded-full border border-brand-line bg-brand-surface px-3.5 py-2 text-[12px] font-semibold text-brand-ink transition hover:border-brand-gold hover:text-brand-deep sm:flex"
         >
           {linkLabel}
           <ArrowLeft className="size-3.5 transition group-hover:-translate-x-0.5" />
@@ -48,18 +48,24 @@ const CATEGORY_ITEMS = [
 
 export function CategoryCircles() {
   return (
-    <section className="shell py-8 md:py-10">
-      <div className="hide-scrollbar flex items-start justify-between gap-2 overflow-x-auto sm:justify-center sm:gap-8">
-        {CATEGORY_ITEMS.map((c) => (
-          <Link key={c.href} href={c.href} className="group flex w-[74px] shrink-0 flex-col items-center gap-2">
-            <span className="grid size-[70px] place-items-center rounded-full border border-[#F1E3CB] bg-gradient-to-br from-[#FFF7EC] to-[#FCE9F1] transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-orange group-hover:shadow-glow sm:size-[84px]">
-              <BottleArt seed={c.seed} compact bare className="size-[70%]" />
-            </span>
-            <span className="text-center text-[11.5px] font-medium text-[#3f3f3f] transition group-hover:text-brand-deep">
-              {c.label}
-            </span>
-          </Link>
-        ))}
+    <section className="shell pt-6 md:pt-8">
+      <div className="rounded-[20px] border border-brand-line bg-brand-surface px-3 py-5 shadow-[0_18px_40px_-38px_rgba(36,30,23,0.5)] md:px-6 md:py-6">
+        <div className="hide-scrollbar flex items-start gap-1 overflow-x-auto sm:justify-between sm:gap-3">
+          {CATEGORY_ITEMS.map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="group flex w-[86px] shrink-0 flex-col items-center gap-2.5 sm:w-auto sm:flex-1"
+            >
+              <span className="grid size-[76px] place-items-center rounded-full bg-gradient-to-br from-[#FFF7EA] via-[#FDF0DC] to-[#F6E2CB] ring-1 ring-brand-goldsoft transition duration-300 group-hover:-translate-y-1 group-hover:ring-brand-gold group-hover:shadow-glow sm:size-[92px]">
+                <BottleArt seed={c.seed} compact bare className="size-[68%]" />
+              </span>
+              <span className="text-center text-[12px] font-semibold leading-5 text-brand-ink transition group-hover:text-brand-deep sm:text-[12.5px]">
+                {c.label}
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -75,17 +81,17 @@ export function CategoryCards({
       ? categories.map((c) => ({ label: c.nameFa, href: `/category/${c.slug}`, seed: c.slug }))
       : CATEGORY_ITEMS;
   return (
-    <section className="shell py-6">
+    <section className="shell py-7 md:py-9">
       <SectionHeader title="دسته‌بندی‌های محبوب" subtitle="از کجا شروع کنیم؟" href="/shop" />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         {items.map((c, i) => (
           <Link
             key={c.href}
             href={c.href}
-            className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-brand-line bg-white p-3 transition hover:-translate-y-1 hover:shadow-lift"
+            className="group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-brand-line bg-brand-surface p-2.5 transition hover:-translate-y-1 hover:border-brand-goldsoft hover:shadow-soft"
           >
             <span
-              className={`mb-2 flex h-[92px] items-center justify-center rounded-2xl ${
+              className={`mb-2 flex h-[96px] items-center justify-center rounded-xl ${
                 i % 3 === 0
                   ? 'bg-gradient-to-br from-[#FFF3E2] to-[#FCE3C0]'
                   : i % 3 === 1
@@ -115,10 +121,10 @@ export function OfferStrip({
   expiresAt?: Date | null;
 }) {
   return (
-    <section className="shell py-6">
-      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-l from-[#F49A16] via-[#F0A32F] to-[#E77A16] p-4 md:p-6">
-        <div className="absolute -end-10 -top-16 size-56 rounded-full bg-white/20 blur-2xl" />
-        <div className="absolute -bottom-20 start-10 size-64 rounded-full bg-[#F8DDE7]/40 blur-3xl" />
+    <section className="shell py-7 md:py-9">
+      <div className="relative overflow-hidden rounded-[22px] bg-gradient-to-l from-[#C87F26] via-[#B4701F] to-[#8E5313] p-4 md:p-6">
+        <div className="absolute -end-10 -top-16 size-56 rounded-full bg-white/15 blur-2xl" />
+        <div className="absolute -bottom-20 start-10 size-64 rounded-full bg-[#F5DBE4]/25 blur-3xl" />
         <div className="relative">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -152,14 +158,14 @@ export function BrandStrip({
   brands: { slug: string; nameFa: string; nameEn: string; count: number }[];
 }) {
   return (
-    <section className="shell py-8">
+    <section className="shell py-7 md:py-9">
       <SectionHeader title="برندهای منتخب" subtitle="خانه‌های عطرسازی جهان" href="/brands" />
       <div className="hide-scrollbar flex gap-3 overflow-x-auto pb-1">
         {brands.map((b) => (
           <Link
             key={b.slug}
             href={`/brand/${b.slug}`}
-            className="group flex w-[132px] shrink-0 flex-col items-center gap-2 rounded-[18px] border border-brand-line bg-white px-3 py-4 transition hover:-translate-y-1 hover:border-[#F1E3CB] hover:shadow-soft"
+            className="group flex w-[132px] shrink-0 flex-col items-center gap-2 rounded-[18px] border border-brand-line bg-brand-surface px-3 py-4 transition hover:-translate-y-1 hover:border-brand-goldsoft hover:shadow-soft"
           >
             <span className="grid h-16 w-full place-items-center">
               <BottleArt seed={b.slug} compact bare className="h-full w-12 transition group-hover:scale-105" />
@@ -183,7 +189,7 @@ export function FamilyGrid({ families }: { families: { slug: string; nameFa: str
     'from-[#FBF3E2] to-[#F5E5C6]',
   ];
   return (
-    <section className="shell py-8">
+    <section className="shell py-7 md:py-9">
       <SectionHeader title="خانواده‌های بویایی" subtitle="رایحه‌ات را از کجا بشناسی؟" href="/families" />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {families.map((f, i) => (
@@ -213,7 +219,7 @@ const SEASON_CARDS = [
 
 export function SeasonGrid() {
   return (
-    <section className="shell py-8">
+    <section className="shell py-7 md:py-9">
       <SectionHeader title="رایحه هر فصل" subtitle="برای هر فصل، یک انتخاب" href="/shop" />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {SEASON_CARDS.map((s) => (
@@ -242,16 +248,16 @@ export function BenefitsRow() {
     { icon: Gift, title: 'بسته‌بندی هدیه', desc: 'به‌صورت رایگان' },
   ];
   return (
-    <section className="shell py-8">
-      <div className="grid grid-cols-2 gap-3 rounded-[22px] border border-brand-line bg-white p-4 md:grid-cols-5 md:p-5">
+    <section className="shell py-7 md:py-9">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-[20px] border border-brand-line bg-brand-surface p-4 md:grid-cols-5 md:p-5">
         {items.map((i) => (
-          <div key={i.title} className="flex items-center gap-2.5">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#FBF3E6] text-brand-deep">
-              <i.icon className="size-4" />
+          <div key={i.title} className="flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-cream text-brand-gold ring-1 ring-brand-goldsoft">
+              <i.icon className="size-[18px]" strokeWidth={1.6} />
             </span>
             <div>
-              <p className="text-[12px] font-bold">{i.title}</p>
-              <p className="text-[10.5px] text-brand-muted">{i.desc}</p>
+              <p className="text-[12.5px] font-bold text-brand-ink">{i.title}</p>
+              <p className="mt-0.5 text-[11px] leading-5 text-brand-muted">{i.desc}</p>
             </div>
           </div>
         ))}
@@ -273,14 +279,14 @@ export function MagazinePreview({
   }[];
 }) {
   return (
-    <section className="shell py-8">
+    <section className="shell py-7 md:py-9">
       <SectionHeader title="مجله عطر" subtitle="دانش بویایی، ساده و کاربردی" href="/magazine" />
       <div className="grid gap-4 md:grid-cols-3">
         {articles.map((a, i) => (
           <Link
             key={a.slug}
             href={`/magazine/${a.slug}`}
-            className="group flex flex-col overflow-hidden rounded-[20px] border border-brand-line bg-white transition hover:-translate-y-1 hover:shadow-lift"
+            className="group flex flex-col overflow-hidden rounded-[18px] border border-brand-line bg-brand-surface transition hover:-translate-y-1 hover:border-brand-goldsoft hover:shadow-soft"
           >
             <span
               className={`relative flex h-36 items-center justify-center ${
@@ -316,10 +322,10 @@ export function MagazinePreview({
 
 export function NewsletterCta() {
   return (
-    <section className="shell py-10">
-      <div className="relative overflow-hidden rounded-[26px] border border-[#F1E3CB] bg-gradient-to-l from-[#FDEEF4] via-[#FDF3E6] to-[#FFF6EA] p-6 md:p-10">
-        <div className="absolute -start-10 -top-16 size-56 rounded-full bg-white/60 blur-2xl" />
-        <div className="absolute -bottom-20 end-10 size-64 rounded-full bg-[#F8DDE7]/70 blur-3xl" />
+    <section className="shell py-8 md:py-12">
+      <div className="relative overflow-hidden rounded-[22px] border border-brand-goldsoft bg-gradient-to-l from-[#F3E7D2] via-[#FBF3E4] to-[#FFF9EE] p-6 md:p-10">
+        <div className="absolute -start-10 -top-16 size-56 rounded-full bg-white/70 blur-2xl" />
+        <div className="absolute -bottom-20 end-10 size-64 rounded-full bg-[#E9D9B8]/60 blur-3xl" />
         <div className="relative grid items-center gap-6 md:grid-cols-2">
           <div>
             <span className="eyebrow">

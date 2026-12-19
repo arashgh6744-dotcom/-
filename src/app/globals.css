@@ -25,16 +25,23 @@
 @tailwind utilities;
 
 :root {
-  --orange: #f49a16;
-  --orange-deep: #e77a16;
-  --gold: #d8a83e;
-  --ink: #252525;
-  --muted: #888888;
-  --canvas: #fafaf8;
-  --pink: #f8dde7;
-  --line: #edeae3;
-  --green: #69b98a;
-  --red: #e85c5c;
+  /* AROMIST — warm luxury palette */
+  --canvas: #f6f1e7; /* page ivory */
+  --surface: #fffcf6; /* card cream */
+  --cream: #fbf3e4;
+  --sand: #efe5d3;
+  --ink: #241e17; /* warm near-black */
+  --ink-soft: #4a4136;
+  --muted: #7c7266;
+  --line: #e6dcc9;
+  --gold: #b4883f;
+  --gold-soft: #e9d9b8;
+  --amber: #c87f26;
+  --orange: #e08a1e;
+  --orange-deep: #b26a12;
+  --pink: #f5dbe4;
+  --green: #4f9268;
+  --red: #c9564f;
 }
 
 @layer base {
@@ -58,15 +65,19 @@
   h5 {
     font-weight: 700;
     letter-spacing: -0.01em;
-    line-height: 1.45;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  p {
+    line-height: 1.85;
   }
   ::selection {
-    background: #fbe3bd;
-    color: #252525;
+    background: #efd9b1;
+    color: #241e17;
   }
   :focus-visible {
     outline: 2px solid var(--gold);
-    outline-offset: 4px;
+    outline-offset: 3px;
     border-radius: 6px;
   }
   input,
@@ -99,13 +110,14 @@
     }
   }
 
+  /* Buttons — ink is the primary action, amber is the accent action */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    padding: 0.75rem 1.4rem;
+    padding: 0.78rem 1.45rem;
     font-size: 0.9rem;
     font-weight: 600;
     line-height: 1;
@@ -113,6 +125,7 @@
       transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
       background-color 0.25s ease,
       color 0.25s ease,
+      border-color 0.25s ease,
       box-shadow 0.25s ease;
     white-space: nowrap;
     cursor: pointer;
@@ -121,45 +134,50 @@
     transform: scale(0.97);
   }
   .btn:disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--orange);
-    color: #1f1a12;
-    box-shadow: 0 14px 30px -18px rgba(244, 154, 22, 0.9);
+    background: var(--ink);
+    color: #fff8ec;
+    box-shadow: 0 16px 32px -20px rgba(36, 30, 23, 0.85);
   }
   .btn-primary:hover {
-    background: var(--orange-deep);
+    background: #100c08;
     color: #fff;
   }
   .btn-dark {
-    background: var(--ink);
-    color: #fff;
+    background: linear-gradient(140deg, var(--amber), #a25c0c);
+    color: #fff8ec;
+    box-shadow: 0 16px 32px -22px rgba(162, 92, 12, 0.9);
   }
   .btn-dark:hover {
-    background: #000;
+    background: linear-gradient(140deg, #d68c2b, #8d4f08);
+    color: #fff;
   }
   .btn-outline {
     border: 1px solid var(--line);
-    background: #fff;
+    background: var(--surface);
     color: var(--ink);
   }
   .btn-outline:hover {
     border-color: var(--gold);
-    color: var(--orange-deep);
-  }
-  .btn-ghost {
+    background: var(--cream);
     color: var(--ink);
   }
+  .btn-ghost {
+    color: var(--ink-soft);
+  }
   .btn-ghost:hover {
-    background: #f3f1ec;
+    background: var(--sand);
+    color: var(--ink);
   }
 
   .card {
-    background: #fff;
-    border-radius: 20px;
+    background: var(--surface);
+    border-radius: 18px;
     border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -34px rgba(36, 30, 23, 0.5);
   }
 
   .chip {
@@ -168,20 +186,20 @@
     gap: 0.35rem;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: #fff;
-    padding: 0.35rem 0.7rem;
-    font-size: 0.75rem;
-    color: #5c5c5c;
+    background: var(--surface);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
     transition: all 0.2s ease;
   }
   .chip:hover {
-    border-color: var(--orange);
-    color: var(--orange-deep);
+    border-color: var(--gold);
+    color: var(--ink);
   }
   .chip-active {
-    background: #fff5e6;
-    border-color: var(--orange);
-    color: #a9640b;
+    background: var(--cream);
+    border-color: var(--gold);
+    color: #7a5416;
     font-weight: 600;
   }
 
@@ -189,8 +207,8 @@
     width: 100%;
     border-radius: 14px;
     border: 1px solid var(--line);
-    background: #fff;
-    padding: 0.75rem 1rem;
+    background: var(--surface);
+    padding: 0.78rem 1rem;
     font-size: 0.9rem;
     color: var(--ink);
     transition:
@@ -198,45 +216,51 @@
       box-shadow 0.2s ease;
   }
   .field::placeholder {
-    color: #b3aea6;
+    color: #a89c8b;
   }
   .field:focus {
     outline: none;
-    border-color: var(--orange);
-    box-shadow: 0 0 0 4px rgba(244, 154, 22, 0.12);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(180, 136, 63, 0.14);
   }
   .label {
     display: block;
     margin-bottom: 0.4rem;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: #5c5c5c;
+    color: var(--ink-soft);
   }
 
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--orange-deep);
     letter-spacing: 0.02em;
   }
 
   .section-title {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: var(--ink);
   }
   @media (min-width: 768px) {
     .section-title {
-      font-size: 1.7rem;
+      font-size: 1.6rem;
     }
   }
 
   .rule-gold {
     height: 1px;
-    background: linear-gradient(90deg, var(--gold), rgba(216, 168, 62, 0.05));
+    background: linear-gradient(90deg, var(--gold-soft), rgba(180, 136, 63, 0.08));
+  }
+
+  /* warm band used to separate homepage sections without hard white blocks */
+  .band {
+    background: linear-gradient(180deg, rgba(255, 252, 246, 0.9), rgba(251, 243, 228, 0.75));
+    border-block: 1px solid var(--line);
   }
 
   .hide-scrollbar {
@@ -250,21 +274,21 @@
   .skeleton {
     position: relative;
     overflow: hidden;
-    background: #f1eee8;
+    background: #efe7d8;
   }
   .skeleton::after {
     content: '';
     position: absolute;
     inset: 0;
     transform: translateX(100%);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
     animation: shimmer 1.6s infinite;
   }
 
   .prose-fa p {
     margin-block: 0.9rem;
     line-height: 2;
-    color: #444;
+    color: var(--ink-soft);
   }
   .prose-fa h2 {
     margin-top: 2rem;
@@ -281,7 +305,7 @@
     padding-inline-start: 1.2rem;
     list-style: disc;
     line-height: 2;
-    color: #444;
+    color: var(--ink-soft);
   }
 }
 

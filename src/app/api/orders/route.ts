@@ -21,9 +21,22 @@ const schema = z.object({
   buildingNo: z.string().optional(),
   unit: z.string().optional(),
   note: z.string().optional(),
+  /** Optional personalised name printed on the bottle label. */
+  isGift: z.boolean().optional(),
+  giftName: z.string().max(60).optional(),
+  labelName: z.string().max(60).optional(),
   shippingMethodId: z.string().min(1, 'روش ارسال را انتخاب کنید.'),
   discountCode: z.string().optional(),
 });
+
+/** Strip markup/control characters and clamp the label to a printable length. */
+function cleanLabel(value: string | undefined): string {
+  return (value ?? '')
+    .replace(/[\u0000-\u001F\u007F<>{}\\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40);
+}
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -142,6 +155,12 @@ export async function POST(request: Request) {
 
   const total = Math.max(0, subtotal - discountTotal + shippingCost);
 
+  // Label personalisation: gift orders print the recipient, otherwise the buyer.
+  const isGift = Boolean(parsed.data.isGift);
+  const labelName =
+    cleanLabel(isGift ? parsed.data.giftName : parsed.data.labelName) ||
+    cleanLabel(parsed.data.name);
+
   const order = await prisma.order.create({
     data: {
       orderNumber: makeOrderNumber(),
@@ -162,6 +181,8 @@ export async function POST(request: Request) {
       buildingNo: parsed.data.buildingNo || null,
       unit: parsed.data.unit || null,
       deliveryNote: parsed.data.note || null,
+      isGift,
+      labelName,
       shippingMethodName: method.name,
       items: { create: validLines },
       payments: { create: { gateway: 'zarinpal', amount: total, status: 'UNPAID' } },

@@ -133,19 +133,42 @@ export function NotePyramid({ notes }: { notes: DetailNote[] }) {
                   </div>
 
                   {tierNotes.length > 0 ? (
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {tierNotes.map((note) => (
-                        <button
-                          key={note.slug}
-                          type="button"
-                          onClick={() => chooseNote(note)}
-                          aria-pressed={selectedNote?.slug === note.slug}
-                          className={cn('chip', selectedNote?.slug === note.slug && 'chip-active')}
-                        >
-                          <Droplets className="size-3.5 opacity-70" />
-                          {note.nameFa}
-                        </button>
-                      ))}
+                    <div className="mt-3.5 grid grid-cols-4 gap-1.5 sm:grid-cols-5 md:grid-cols-6">
+                      {tierNotes.map((note) => {
+                        const isSelected = selectedNote?.slug === note.slug;
+                        return (
+                          <button
+                            key={note.slug}
+                            type="button"
+                            onClick={() => chooseNote(note)}
+                            aria-pressed={isSelected}
+                            className={cn(
+                              'flex flex-col items-center gap-1.5 rounded-xl px-1 py-1.5 transition',
+                              isSelected ? 'bg-brand-cream ring-1 ring-brand-gold' : 'hover:bg-brand-cream/70',
+                            )}
+                          >
+                            <span
+                              className="grid size-[52px] place-items-center overflow-hidden rounded-full border border-brand-line bg-white shadow-[0_8px_18px_-16px_rgba(36,30,23,0.6)]"
+                              style={{ boxShadow: isSelected ? `0 0 0 2px ${tier.bg}` : undefined }}
+                            >
+                              {note.imageUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={note.imageUrl}
+                                  alt={note.nameFa}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover"
+                                />
+                              ) : (
+                                <Droplets className="size-5" style={{ color: tier.ink }} strokeWidth={1.6} />
+                              )}
+                            </span>
+                            <span className="line-clamp-2 text-center text-[11px] font-medium leading-4 text-brand-ink">
+                              {note.nameFa}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
                   ) : (
                     <p className="mt-2 text-[12px] text-brand-muted">نُتی برای این طبقه ثبت نشده است.</p>

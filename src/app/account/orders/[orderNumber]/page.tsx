@@ -172,6 +172,15 @@ export default async function OrderDetailPage({ params }: PageProps) {
               <dt className="text-brand-muted">روش ارسال</dt>
               <dd className="font-semibold text-brand-ink">{order.shippingMethodName}</dd>
             </div>
+            {order.labelName && (
+              <div className="flex items-center justify-between gap-4">
+                <dt className="text-brand-muted">نام روی لیبل عطر</dt>
+                <dd className="font-semibold text-brand-ink">
+                  {order.labelName}
+                  {order.isGift && <span className="text-[11px] font-normal text-brand-muted"> (هدیه)</span>}
+                </dd>
+              </div>
+            )}
           </dl>
         </section>
       </div>

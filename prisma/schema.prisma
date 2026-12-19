@@ -354,6 +354,10 @@ model Order {
   buildingNo        String?
   unit              String?
   deliveryNote      String?
+  /// Name printed on the bottle label. Defaults to the buyer's name; when the
+  /// order is a gift it holds the recipient's name.
+  labelName         String?
+  isGift            Boolean       @default(false)
   shippingMethodName String
   trackingCode      String?
   adminNote         String?

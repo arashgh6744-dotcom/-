@@ -89,12 +89,12 @@ export async function ShopView({
       </header>
 
       <div className="flex items-start gap-6">
-        <aside className="sticky top-32 hidden w-[248px] shrink-0 rounded-[20px] border border-brand-line bg-white p-4 lg:block">
+        <aside className="sticky top-28 hidden max-h-[calc(100vh-8rem)] w-[252px] shrink-0 overflow-y-auto rounded-[18px] border border-brand-line bg-brand-surface p-4 lg:block">
           <FilterPanel options={options} />
         </aside>
 
         <div className="min-w-0 flex-1">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
+          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[16px] border border-brand-line bg-brand-surface px-3 py-2.5">
             <MobileFilterButton activeCount={activeCount}>
               <FilterPanel options={options} />
             </MobileFilterButton>
@@ -111,7 +111,7 @@ export async function ShopView({
           </div>
 
           {result.cards.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-brand-line bg-white py-16 text-center">
+            <div className="flex flex-col items-center justify-center rounded-[18px] border border-dashed border-brand-line bg-brand-surface py-16 text-center">
               <div className="grid size-14 place-items-center rounded-full bg-[#FBF3E6]">
                 <SearchX className="size-6 text-brand-orange" />
               </div>

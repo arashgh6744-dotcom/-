@@ -139,71 +139,93 @@ export function PurchasePanel({ product }: { product: PurchaseProduct }) {
         </span>
       </div>
 
-      {/* SKU + stock */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-brand-line py-3 text-[12px] text-brand-muted">
-        {selected && (
-          <span>
-            کد کالا: <span dir="ltr" className="font-medium text-brand-ink">{selected.sku}</span>
-          </span>
-        )}
-        <span className={cn('flex items-center gap-1.5 font-medium', stockState.tone)}>
-          <span className={cn('size-2 rounded-full', stockState.dot)} />
+      {/* stock */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-y border-brand-line py-2.5">
+        <span
+          className={cn(
+            'inline-flex items-center gap-1.5 rounded-full bg-brand-cream px-3 py-1.5 text-[11.5px] font-semibold',
+            stockState.tone,
+          )}
+        >
+          <span className={cn('size-1.5 rounded-full', stockState.dot)} />
           {stockState.text}
         </span>
+        {selected && (
+          <span className="text-[10.5px] text-brand-muted">
+            کد کالا: <span dir="ltr" className="num">{selected.sku}</span>
+          </span>
+        )}
       </div>
 
       {/* variant selector */}
       <div className="mt-5">
-        <p className="label">انتخاب وزن</p>
-        <div className="hide-scrollbar flex flex-wrap gap-2">
+        <p className="label">وزن خرید</p>
+        <div className="grid grid-cols-4 gap-2">
           {product.variants.map((v) => {
             const disabled = !v.isActive || v.grams > stockGrams;
+            const isActive = v.id === selected?.id;
             return (
               <button
                 key={v.id}
                 type="button"
                 disabled={disabled}
                 onClick={() => setVariantId(v.id)}
-                aria-pressed={v.id === selected?.id}
+                aria-pressed={isActive}
                 className={cn(
-                  'rounded-full border px-4 py-2 text-[13px] font-semibold transition',
-                  v.id === selected?.id
-                    ? 'border-brand-orange bg-[#FFF5E6] text-[#A9640B]'
-                    : 'border-brand-line bg-white text-brand-ink hover:border-brand-gold',
-                  disabled && 'cursor-not-allowed opacity-40 line-through',
+                  'flex flex-col items-center gap-0.5 rounded-xl border px-1.5 py-2.5 transition',
+                  isActive
+                    ? 'border-brand-gold bg-brand-cream text-[#7a5416] shadow-soft'
+                    : 'border-brand-line bg-brand-surface text-brand-ink hover:border-brand-goldsoft',
+                  disabled && 'cursor-not-allowed opacity-45',
                 )}
               >
-                <span className="num">{faNumber(v.grams)}</span> گرم
+                <span className="text-[13px] font-bold num">{faNumber(v.grams)}</span>
+                <span className="text-[10px] text-brand-muted">
+                  {disabled ? 'ناموجود' : 'گرم'}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* price */}
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          {selected && selected.compareAtPrice && selected.compareAtPrice > selected.price && (
-            <p className="text-sm text-brand-muted">
-              <span className="num line-through">{formatToman(selected.compareAtPrice)}</span> تومان
+      {/* purchase summary — per-gram price, chosen weight, final total */}
+      <div className="mt-4 rounded-[16px] border border-brand-line bg-brand-cream/70 p-3.5">
+        <dl className="space-y-1.5 text-[11.5px]">
+          <div className="flex items-center justify-between">
+            <dt className="text-brand-muted">قیمت هر گرم</dt>
+            <dd className="font-semibold text-brand-ink num">
+              {formatToman(product.pricePerGram)} <span className="text-[10px] font-normal text-brand-muted">تومان</span>
+            </dd>
+          </div>
+          <div className="flex items-center justify-between">
+            <dt className="text-brand-muted">وزن انتخابی</dt>
+            <dd className="font-semibold text-brand-ink num">
+              {selected ? `${faNumber(selected.grams)} گرم` : '—'}
+            </dd>
+          </div>
+        </dl>
+        <div className="mt-2.5 flex flex-wrap items-end justify-between gap-2 border-t border-brand-goldsoft pt-2.5">
+          <div>
+            <p className="text-[10.5px] text-brand-muted">مبلغ این وزن</p>
+            <p className="mt-0.5 flex items-baseline gap-1.5">
+              <span className="text-[24px] font-extrabold leading-none text-brand-ink num md:text-[27px]">
+                {formatToman(selected?.price ?? 0)}
+              </span>
+              <span className="text-[11px] text-brand-muted">تومان</span>
             </p>
-          )}
-          <p className="mt-1 flex items-baseline gap-1.5">
-            <span className="text-[26px] font-extrabold leading-none text-brand-ink num md:text-[30px]">
-              {formatToman(selected?.price ?? 0)}
+            {selected && selected.compareAtPrice && selected.compareAtPrice > selected.price && (
+              <p className="mt-1 text-[10.5px] text-brand-muted">
+                <span className="num line-through">{formatToman(selected.compareAtPrice)}</span> تومان
+              </p>
+            )}
+          </div>
+          {discount > 0 && (
+            <span className="num rounded-full bg-brand-red/10 px-2.5 py-1 text-[11px] font-bold text-brand-red">
+              {toFaDigits(discount)}٪ تخفیف
             </span>
-            <span className="text-[13px] text-brand-muted">تومان</span>
-          </p>
-          <p className="mt-1.5 text-[11px] text-brand-muted">
-            <span className="num">{formatToman(product.pricePerGram)}</span> تومان هر گرم
-            {selected ? ` · ${faNumber(selected.grams)} گرم` : ''}
-          </p>
+          )}
         </div>
-        {discount > 0 && (
-          <span className="num rounded-full bg-brand-red px-3 py-1.5 text-[12px] font-bold text-white">
-            {toFaDigits(discount)}٪ تخفیف
-          </span>
-        )}
       </div>
 
       {/* quantity + wishlist/share */}
@@ -289,9 +311,9 @@ export function PurchasePanel({ product }: { product: PurchaseProduct }) {
         </span>
       </div>
 
-      {/* sticky mobile bar */}
-      <div className="fixed inset-x-0 bottom-0 z-[90] border-t border-brand-line bg-white/95 shadow-lift backdrop-blur md:hidden">
-        <div className="flex items-center justify-between gap-3 px-4 pb-[calc(0.6rem+env(safe-area-inset-bottom))] pt-2.5">
+      {/* sticky mobile bar — sits above the fixed mobile tab bar */}
+      <div className="fixed inset-x-3 bottom-[calc(74px+env(safe-area-inset-bottom))] z-[85] rounded-2xl border border-brand-line bg-brand-surface/97 shadow-lift backdrop-blur md:hidden">
+        <div className="flex items-center justify-between gap-3 px-3 py-2.5">
           <div className="min-w-0">
             {selected && selected.compareAtPrice && selected.compareAtPrice > selected.price && (
               <p className="text-[10px] text-brand-muted num line-through">

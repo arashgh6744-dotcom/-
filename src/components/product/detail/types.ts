@@ -16,6 +16,8 @@ export type DetailNote = {
   nameFa: string;
   nameEn: string;
   description: string | null;
+  /** Optional ingredient image; the tile falls back to a glyph when empty. */
+  imageUrl: string | null;
 };
 
 export type DetailReview = {

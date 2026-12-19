@@ -53,7 +53,9 @@ export function AccountNav({ name }: { name: string }) {
   const linkClasses = (active: boolean) =>
     cn(
       'flex items-center gap-2.5 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold transition',
-      active ? 'bg-brand-orange text-[#241A0B]' : 'text-brand-muted hover:bg-brand-canvas hover:text-brand-ink',
+      active
+        ? 'bg-brand-ink text-[#FFF8EC] shadow-soft'
+        : 'text-brand-muted hover:bg-brand-cream hover:text-brand-ink',
     );
 
   return (

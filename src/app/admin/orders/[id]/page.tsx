@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
-import { ChevronRight, CreditCard, MapPin, Phone, User } from 'lucide-react';
+import { ChevronRight, CreditCard, Gift, MapPin, Phone, User } from 'lucide-react';
 import { getAdminUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { ORDER_STATUS_LABEL, ORDER_STATUS_TONE, PAYMENT_STATUS_LABEL } from '@/lib/labels';
@@ -152,6 +152,13 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
                   </span>
                 </p>
               </div>
+              {order.labelName && (
+                <p className="flex flex-wrap items-center gap-2 rounded-xl bg-brand-cream px-3 py-2 text-[11.5px] font-semibold text-brand-ink ring-1 ring-brand-goldsoft">
+                  <Gift size={14} className="text-brand-gold" />
+                  نام روی لیبل عطر: {order.labelName}
+                  {order.isGift && <span className="font-normal text-brand-muted">(سفارش هدیه)</span>}
+                </p>
+              )}
               {order.deliveryNote && (
                 <p className="rounded-xl bg-brand-canvas px-3 py-2 text-[11px] text-brand-muted">
                   یادداشت مشتری: {order.deliveryNote}

@@ -70,12 +70,13 @@ export const MEGA_PRICES = [
   { label: 'کالکشن اختصاصی', href: '/shop?price=exclusive' },
 ];
 
+/** Price buckets are in toman PER GRAM, matching Product.pricePerGram. */
 export const PRICE_BUCKETS: Record<string, { min: number; max: number; label: string }> = {
-  affordable: { min: 0, max: 5000000, label: 'اقتصادی' },
-  mid: { min: 5000000, max: 9000000, label: 'میان‌رده' },
-  premium: { min: 9000000, max: 15000000, label: 'پریمیوم' },
-  luxury: { min: 15000000, max: 25000000, label: 'لوکس' },
-  exclusive: { min: 25000000, max: 1000000000, label: 'کالکشن اختصاصی' },
+  affordable: { min: 0, max: 70000, label: 'اقتصادی' },
+  mid: { min: 70000, max: 120000, label: 'میان‌رده' },
+  premium: { min: 120000, max: 180000, label: 'پریمیوم' },
+  luxury: { min: 180000, max: 240000, label: 'لوکس' },
+  exclusive: { min: 240000, max: 1000000, label: 'کالکشن اختصاصی' },
 };
 
 export const SORT_OPTIONS = [

@@ -181,10 +181,15 @@ export function FilterPanel({ options }: { options: FilterOptions }) {
         </div>
       </Section>
 
-      <Section title="محدوده قیمت">
+      <Section title="محدوده قیمت هر گرم">
         <div className="space-y-3">
-          <div className="flex items-center justify-between text-[11px] text-brand-muted num">
+          <p className="text-[10.5px] leading-5 text-brand-muted">
+            بازه بر اساس قیمت <span className="font-semibold text-brand-ink">یک گرم</span> عطر است،
+            نه قیمت بسته ۲۰ تا ۱۰۰ گرمی.
+          </p>
+          <div className="flex items-center justify-between rounded-lg bg-brand-cream px-2.5 py-1.5 text-[11px] font-semibold text-brand-ink num">
             <span>{formatToman(minPrice)}</span>
+            <span className="text-[9.5px] font-normal text-brand-muted">تومان / هر گرم</span>
             <span>{formatToman(maxPrice)}</span>
           </div>
           <div>
@@ -193,14 +198,14 @@ export function FilterPanel({ options }: { options: FilterOptions }) {
               type="range"
               min={PRICE_MIN}
               max={PRICE_MAX}
-              step={500000}
+              step={5000}
               value={minPrice}
               onChange={(e) => {
-                const v = Math.min(Number(e.target.value), maxPrice - 500000);
+                const v = Math.min(Number(e.target.value), maxPrice - 5000);
                 setSingle('min', v > 0 ? String(v) : undefined);
               }}
-              className="w-full accent-[#F49A16]"
-              aria-label="حداقل قیمت"
+              className="w-full accent-[#B4883F]"
+              aria-label="حداقل قیمت هر گرم"
             />
           </div>
           <div>
@@ -209,14 +214,14 @@ export function FilterPanel({ options }: { options: FilterOptions }) {
               type="range"
               min={PRICE_MIN}
               max={PRICE_MAX}
-              step={500000}
+              step={5000}
               value={maxPrice}
               onChange={(e) => {
-                const v = Math.max(Number(e.target.value), minPrice + 500000);
+                const v = Math.max(Number(e.target.value), minPrice + 5000);
                 setSingle('max', v < PRICE_MAX ? String(v) : undefined);
               }}
-              className="w-full accent-[#F49A16]"
-              aria-label="حداکثر قیمت"
+              className="w-full accent-[#B4883F]"
+              aria-label="حداکثر قیمت هر گرم"
             />
           </div>
         </div>

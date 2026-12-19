@@ -7,8 +7,12 @@ import { PRICE_BUCKETS } from './nav';
 export type RawParams = Record<string, string | string[] | undefined>;
 
 export const PAGE_SIZE = 12;
+/**
+ * Price filters work on `Product.pricePerGram` — the catalogue's real selling
+ * unit — never on a 20/30/50/100g basket total. Range is in toman per gram.
+ */
 export const PRICE_MIN = 0;
-export const PRICE_MAX = 30000000;
+export const PRICE_MAX = 300000;
 
 export function list(value: string | string[] | undefined): string[] {
   if (!value) return [];
@@ -56,12 +60,13 @@ export function buildShopQuery(params: RawParams, extraWhere?: Prisma.ProductWhe
   const variantConditions: Prisma.ProductVariantWhereInput = { isActive: true };
 
   if (volumes.length > 0) variantConditions.grams = { in: volumes };
-  if (minPrice > 0 || maxPrice < PRICE_MAX) {
-    variantConditions.price = { gte: minPrice, lte: maxPrice };
-  }
   if (avail === 'on-sale') variantConditions.compareAtPrice = { not: null };
 
+  const priceFiltered = minPrice > 0 || maxPrice < PRICE_MAX;
+
   const and: Prisma.ProductWhereInput[] = [{ isActive: true }];
+  // Price range is the price of ONE gram, filtered on the product field itself.
+  if (priceFiltered) and.push({ pricePerGram: { gte: minPrice, lte: maxPrice } });
   if (avail === 'in-stock') and.push({ stockGrams: { gt: 0 } });
   if (avail === 'out-of-stock') and.push({ stockGrams: { lte: 0 } });
 

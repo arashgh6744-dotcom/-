@@ -167,6 +167,15 @@ export default async function OrderPage({
                 <dt className="text-brand-muted">روش ارسال</dt>
                 <dd className="font-semibold">{order.shippingMethodName}</dd>
               </div>
+              {order.labelName && (
+                <div>
+                  <dt className="text-brand-muted">نام روی لیبل عطر</dt>
+                  <dd className="font-semibold">
+                    {order.labelName}
+                    {order.isGift && <span className="text-[11px] font-normal text-brand-muted"> (هدیه)</span>}
+                  </dd>
+                </div>
+              )}
               {order.trackingCode && (
                 <div>
                   <dt className="text-brand-muted">کد رهگیری</dt>

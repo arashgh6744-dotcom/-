@@ -9,6 +9,7 @@ import {
   BadgeCheck,
   Check,
   CreditCard,
+  Gift,
   Loader2,
   MapPin,
   Package,
@@ -70,6 +71,9 @@ export function CheckoutFlow(props: Props) {
     note: '',
   });
 
+  const [isGift, setIsGift] = useState(false);
+  const [giftName, setGiftName] = useState('');
+
   const [methodId, setMethodId] = useState(props.methods[0]?.id ?? '');
   const [discountInput, setDiscountInput] = useState('');
   const [discount, setDiscount] = useState<{ code: string; amount: number } | null>(null);
@@ -126,6 +130,8 @@ export function CheckoutFlow(props: Props) {
         body: JSON.stringify({
           ...form,
           email: form.email || undefined,
+          isGift,
+          giftName: isGift ? giftName.trim() || undefined : undefined,
           shippingMethodId: methodId,
           discountCode: discount?.code,
         }),
@@ -237,6 +243,53 @@ export function CheckoutFlow(props: Props) {
                   />
                 </div>
               </div>
+
+              {/* personalised bottle label */}
+              <div className="rounded-2xl border border-brand-line bg-brand-cream/60 p-3.5">
+                <p className="flex items-center gap-1.5 text-[12.5px] font-bold text-brand-ink">
+                  <Gift className="size-4 text-brand-gold" />
+                  نام روی لیبل عطر
+                  <span className="text-[10.5px] font-normal text-brand-muted">(اختیاری)</span>
+                </p>
+                <p className="mt-1 text-[11px] leading-6 text-brand-muted">
+                  اگر دوست دارید نامی روی شیشه عطر چاپ شود، همین‌جا بنویسید. به‌صورت پیش‌فرض نام
+                  خودتان روی لیبل چاپ می‌شود.
+                </p>
+
+                <label className="mt-3 flex w-fit cursor-pointer items-center gap-2 rounded-full bg-brand-surface px-3 py-1.5 text-[12px] font-medium text-brand-ink ring-1 ring-brand-line">
+                  <input
+                    type="checkbox"
+                    checked={isGift}
+                    onChange={(e) => setIsGift(e.target.checked)}
+                    className="size-4 accent-[#B4883F]"
+                  />
+                  بله، هدیه است
+                </label>
+
+                {isGift ? (
+                  <div className="mt-3">
+                    <label className="label" htmlFor="giftName">
+                      نام گیرنده برای درج روی لیبل
+                    </label>
+                    <input
+                      id="giftName"
+                      className="field"
+                      value={giftName}
+                      maxLength={40}
+                      onChange={(e) => setGiftName(e.target.value)}
+                      placeholder="مثلاً سارا"
+                    />
+                    <p className="mt-1.5 text-[10.5px] text-brand-muted">
+                      اگر خالی بماند، نام شما روی لیبل چاپ می‌شود.
+                    </p>
+                  </div>
+                ) : (
+                  <p className="mt-2 text-[10.5px] text-brand-muted">
+                    نام فعلی روی لیبل: <span className="font-semibold text-brand-ink">{form.name || '—'}</span>
+                  </p>
+                )}
+              </div>
+
               {!props.user && (
                 <p className="text-[11px] text-brand-muted">
                   حساب دارید؟{' '}
@@ -407,6 +460,11 @@ export function CheckoutFlow(props: Props) {
                 <p className="mt-1.5 font-semibold">روش ارسال</p>
                 <p className="text-brand-muted">
                   {method?.name} ({method?.estimatedDays})
+                </p>
+                <p className="mt-1.5 font-semibold">نام روی لیبل عطر</p>
+                <p className="text-brand-muted">
+                  {isGift && giftName.trim() ? giftName.trim() : form.name}
+                  {isGift && <span className="text-[10.5px]"> (سفارش هدیه)</span>}
                 </p>
               </div>
 
