@@ -1,0 +1,130 @@
+{
+ "content": [
+  {
+   "id": "dafd978",
+   "elType": "section",
+   "settings": {
+    "structure": "10",
+    "layout": "boxed",
+    "background_background": "classic",
+    "background_color": "#FFFCF6",
+    "border_border": "solid",
+    "border_width": {
+     "unit": "px",
+     "top": 1,
+     "right": 1,
+     "bottom": 1,
+     "left": 1,
+     "isLinked": true
+    },
+    "border_color": "#E6DCC9",
+    "border_radius": {
+     "unit": "px",
+     "top": 20,
+     "right": 20,
+     "bottom": 20,
+     "left": 20,
+     "isLinked": true
+    },
+    "padding": {
+     "unit": "px",
+     "top": 28,
+     "right": 28,
+     "bottom": 28,
+     "left": 28,
+     "isLinked": false
+    }
+   },
+   "elements": [
+    {
+     "id": "b72bfbe",
+     "elType": "column",
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": 0,
+       "right": 24,
+       "bottom": 0,
+       "left": 24,
+       "isLinked": false
+      }
+     },
+     "elements": [
+      {
+       "id": "a84e31d",
+       "elType": "widget",
+       "settings": {
+        "title": "وزن مورد نظرت را انتخاب کن",
+        "header_size": "h3",
+        "align": "right",
+        "title_color": "#241E17",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 22,
+         "sizes": []
+        },
+        "typography_font_weight": "700",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.7,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "heading"
+      },
+      {
+       "id": "64809be",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[aromist_price_per_gram]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      },
+      {
+       "id": "6a1c3f7",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[aromist_weights]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      },
+      {
+       "id": "8fda3a7",
+       "elType": "widget",
+       "settings": {
+        "editor": "جمع هر گزینه = وزن × قیمت هر گرم. قیمت نهایی در سرور دوباره محاسبه می‌شود.",
+        "align": "right",
+        "text_color": "#7C7266",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 14,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 2,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "text-editor"
+      }
+     ],
+     "isInner": false
+    }
+   ],
+   "isInner": false
+  }
+ ],
+ "page_settings": [],
+ "version": "0.4",
+ "title": "AROMIST — انتخاب وزن (بلوک محصول)",
+ "type": "section"
+}

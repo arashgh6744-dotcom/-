@@ -1,0 +1,635 @@
+{
+ "content": [
+  {
+   "id": "6f0bb1d",
+   "elType": "section",
+   "settings": {
+    "structure": "10",
+    "layout": "boxed",
+    "background_background": "classic",
+    "background_color": "#F6F1E7",
+    "padding": {
+     "unit": "px",
+     "top": 110,
+     "right": 24,
+     "bottom": 110,
+     "left": 24,
+     "isLinked": false
+    },
+    "content_position": "middle",
+    "gap": "extended"
+   },
+   "elements": [
+    {
+     "id": "8abcfac",
+     "elType": "column",
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null,
+      "padding": {
+       "unit": "px",
+       "top": 0,
+       "right": 24,
+       "bottom": 0,
+       "left": 24,
+       "isLinked": false
+      },
+      "_element_width": "initial"
+     },
+     "elements": [
+      {
+       "id": "541eb60",
+       "elType": "widget",
+       "settings": {
+        "editor": "AROMIST",
+        "align": "center",
+        "text_color": "#B4883F",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 13,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 2,
+         "sizes": []
+        },
+        "typography_letter_spacing": {
+         "unit": "px",
+         "size": 8,
+         "sizes": []
+        },
+        "typography_font_weight": "700"
+       },
+       "elements": [],
+       "widgetType": "text-editor"
+      },
+      {
+       "id": "d26bbf9",
+       "elType": "widget",
+       "settings": {
+        "title": "عطر، به گرم — همان‌قدر که می‌خواهی",
+        "header_size": "h1",
+        "align": "center",
+        "title_color": "#241E17",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 44,
+         "sizes": []
+        },
+        "typography_font_weight": "700",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.7,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "heading"
+      },
+      {
+       "id": "aeac233",
+       "elType": "widget",
+       "settings": {
+        "editor": "از ۲۰ گرم برای آشنایی تا ۱۰۰ گرم برای عطر امضای تو؛ قیمت هر گرم شفاف، موجودی واقعی و ارسال از تهران. هیچ حجمی را که لازم نداری پرداخت نمی‌کنی.",
+        "align": "center",
+        "text_color": "#4A4136",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 18,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 2,
+         "sizes": []
+        },
+        "text_columns": "none"
+       },
+       "elements": [],
+       "widgetType": "text-editor"
+      },
+      {
+       "id": "c55d2bc",
+       "elType": "widget",
+       "settings": {
+        "text": "خرید عطر",
+        "link": {
+         "url": "/shop",
+         "is_external": "",
+         "nofollow": ""
+        },
+        "align": "center",
+        "size": "md",
+        "background_color": "#B4883F",
+        "button_text_color": "#FFFFFF",
+        "border_radius": {
+         "unit": "px",
+         "top": 999,
+         "right": 999,
+         "bottom": 999,
+         "left": 999,
+         "isLinked": true
+        },
+        "typography_typography": "custom",
+        "typography_font_weight": "600",
+        "text_padding": {
+         "unit": "px",
+         "top": 16,
+         "right": 34,
+         "bottom": 16,
+         "left": 34,
+         "isLinked": false
+        }
+       },
+       "elements": [],
+       "widgetType": "button"
+      },
+      {
+       "id": "1c2ed31",
+       "elType": "widget",
+       "settings": {
+        "text": "راهنمای انتخاب عطر",
+        "link": {
+         "url": "/fragrance-guide",
+         "is_external": "",
+         "nofollow": ""
+        },
+        "align": "center",
+        "size": "md",
+        "background_color": "rgba(0,0,0,0)",
+        "button_text_color": "#B26A12",
+        "border_radius": {
+         "unit": "px",
+         "top": 999,
+         "right": 999,
+         "bottom": 999,
+         "left": 999,
+         "isLinked": true
+        },
+        "typography_typography": "custom",
+        "typography_font_weight": "600",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 16,
+         "sizes": []
+        },
+        "text_padding": {
+         "unit": "px",
+         "top": 16,
+         "right": 34,
+         "bottom": 16,
+         "left": 34,
+         "isLinked": false
+        },
+        "border_border": "solid",
+        "border_width": {
+         "unit": "px",
+         "top": 1,
+         "right": 1,
+         "bottom": 1,
+         "left": 1,
+         "isLinked": true
+        },
+        "border_color": "#B4883F"
+       },
+       "elements": [],
+       "widgetType": "button"
+      }
+     ],
+     "isInner": false
+    }
+   ],
+   "isInner": false
+  },
+  {
+   "id": "5dce001",
+   "elType": "section",
+   "settings": {
+    "structure": "40",
+    "layout": "boxed",
+    "background_background": "classic",
+    "background_color": "#FFFCF6",
+    "padding": {
+     "unit": "px",
+     "top": 90,
+     "right": 24,
+     "bottom": 40,
+     "left": 24,
+     "isLinked": false
+    },
+    "gap": "extended"
+   },
+   "elements": [
+    {
+     "id": "5f286c8",
+     "elType": "column",
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "48f2679",
+       "elType": "widget",
+       "settings": {
+        "title": "چرا عطر را با گرم می‌خریم؟",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#241E17",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 32,
+         "sizes": []
+        },
+        "typography_font_weight": "700",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.7,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "heading"
+      },
+      {
+       "id": "4417be0",
+       "elType": "widget",
+       "settings": {
+        "editor": "مدل فروش AROMIST بر پایهٔ وزن است، نه شیشه‌های ثابت.",
+        "align": "center",
+        "text_color": "#7C7266",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 16,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 2,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "text-editor"
+      }
+     ],
+     "isInner": false
+    },
+    {
+     "id": "95460cc",
+     "elType": "column",
+     "settings": {
+      "_column_size": 33,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "798fec4",
+       "elType": "widget",
+       "settings": {
+        "selected_icon": {
+         "value": "eicon-price-table",
+         "library": "eicons"
+        },
+        "title_text": "قیمت هر گرم، شفاف",
+        "description_text": "قیمت هر گرم روی کارت محصول نوشته شده؛ جمع نهایی همان وزن × قیمت هر گرم است.",
+        "position": "top",
+        "title_size": "h3",
+        "primary_color": "#B4883F",
+        "title_color": "#241E17",
+        "description_color": "#7C7266",
+        "icon_size": {
+         "unit": "px",
+         "size": 34,
+         "sizes": []
+        },
+        "title_typography_typography": "custom",
+        "title_typography_font_weight": "700",
+        "title_typography_font_size": {
+         "unit": "px",
+         "size": 19,
+         "sizes": []
+        },
+        "description_typography_typography": "custom",
+        "description_typography_font_size": {
+         "unit": "px",
+         "size": 15,
+         "sizes": []
+        },
+        "description_typography_line_height": {
+         "unit": "em",
+         "size": 1.9,
+         "sizes": []
+        },
+        "title_bottom_space": {
+         "unit": "px",
+         "size": 10,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "icon-box"
+      }
+     ],
+     "isInner": false
+    },
+    {
+     "id": "7124022",
+     "elType": "column",
+     "settings": {
+      "_column_size": 33,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "1c82d6d",
+       "elType": "widget",
+       "settings": {
+        "selected_icon": {
+         "value": "eicon-product-stock",
+         "library": "eicons"
+        },
+        "title_text": "یک موجودی واقعی به گرم",
+        "description_text": "موجودی هر عطر یک عدد مشترک به گرم است و روی همهٔ وزن‌ها یکسان اعمال می‌شود.",
+        "position": "top",
+        "title_size": "h3",
+        "primary_color": "#B4883F",
+        "title_color": "#241E17",
+        "description_color": "#7C7266",
+        "icon_size": {
+         "unit": "px",
+         "size": 34,
+         "sizes": []
+        },
+        "title_typography_typography": "custom",
+        "title_typography_font_weight": "700",
+        "title_typography_font_size": {
+         "unit": "px",
+         "size": 19,
+         "sizes": []
+        },
+        "description_typography_typography": "custom",
+        "description_typography_font_size": {
+         "unit": "px",
+         "size": 15,
+         "sizes": []
+        },
+        "description_typography_line_height": {
+         "unit": "em",
+         "size": 1.9,
+         "sizes": []
+        },
+        "title_bottom_space": {
+         "unit": "px",
+         "size": 10,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "icon-box"
+      }
+     ],
+     "isInner": false
+    },
+    {
+     "id": "5ee1bf9",
+     "elType": "column",
+     "settings": {
+      "_column_size": 33,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "aa55468",
+       "elType": "widget",
+       "settings": {
+        "selected_icon": {
+         "value": "eicon-lock-user",
+         "library": "eicons"
+        },
+        "title_text": "رزرو ۱۵ دقیقه‌ای در تسویه",
+        "description_text": "گرم‌های سبد خریدت هنگام تسویه ۱۵ دقیقه نگه داشته می‌شود تا موجودی از دست نرود.",
+        "position": "top",
+        "title_size": "h3",
+        "primary_color": "#B4883F",
+        "title_color": "#241E17",
+        "description_color": "#7C7266",
+        "icon_size": {
+         "unit": "px",
+         "size": 34,
+         "sizes": []
+        },
+        "title_typography_typography": "custom",
+        "title_typography_font_weight": "700",
+        "title_typography_font_size": {
+         "unit": "px",
+         "size": 19,
+         "sizes": []
+        },
+        "description_typography_typography": "custom",
+        "description_typography_font_size": {
+         "unit": "px",
+         "size": 15,
+         "sizes": []
+        },
+        "description_typography_line_height": {
+         "unit": "em",
+         "size": 1.9,
+         "sizes": []
+        },
+        "title_bottom_space": {
+         "unit": "px",
+         "size": 10,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "icon-box"
+      }
+     ],
+     "isInner": false
+    }
+   ],
+   "isInner": false
+  },
+  {
+   "id": "c47f659",
+   "elType": "section",
+   "settings": {
+    "structure": "10",
+    "layout": "boxed",
+    "background_background": "classic",
+    "background_color": "#FBF3E4",
+    "padding": {
+     "unit": "px",
+     "top": 40,
+     "right": 24,
+     "bottom": 90,
+     "left": 24,
+     "isLinked": false
+    }
+   },
+   "elements": [
+    {
+     "id": "476bbce",
+     "elType": "column",
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "a0bfae5",
+       "elType": "widget",
+       "settings": {
+        "title": "پرفروش‌ترین عطرها",
+        "header_size": "h2",
+        "align": "center",
+        "title_color": "#241E17",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 30,
+         "sizes": []
+        },
+        "typography_font_weight": "700",
+        "typography_line_height": {
+         "unit": "em",
+         "size": 1.7,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "heading"
+      },
+      {
+       "id": "4d0eaf6",
+       "elType": "widget",
+       "settings": {
+        "editor": "همهٔ محصولات با قیمت هر گرم و انتخاب وزن ۲۰ / ۳۰ / ۵۰ / ۱۰۰ گرم.",
+        "align": "center",
+        "text_color": "#7C7266",
+        "typography_typography": "custom",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 16,
+         "sizes": []
+        },
+        "typography_line_height": {
+         "unit": "em",
+         "size": 2,
+         "sizes": []
+        }
+       },
+       "elements": [],
+       "widgetType": "text-editor"
+      },
+      {
+       "id": "9ec0153",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[products limit=\"8\" columns=\"4\" orderby=\"popularity\"]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      },
+      {
+       "id": "e20544b",
+       "elType": "widget",
+       "settings": {
+        "text": "همهٔ عطرها",
+        "link": {
+         "url": "/shop",
+         "is_external": "",
+         "nofollow": ""
+        },
+        "align": "center",
+        "size": "md",
+        "background_color": "#B4883F",
+        "button_text_color": "#FFFFFF",
+        "border_radius": {
+         "unit": "px",
+         "top": 999,
+         "right": 999,
+         "bottom": 999,
+         "left": 999,
+         "isLinked": true
+        },
+        "typography_typography": "custom",
+        "typography_font_weight": "600",
+        "typography_font_size": {
+         "unit": "px",
+         "size": 16,
+         "sizes": []
+        },
+        "text_padding": {
+         "unit": "px",
+         "top": 16,
+         "right": 34,
+         "bottom": 16,
+         "left": 34,
+         "isLinked": false
+        }
+       },
+       "elements": [],
+       "widgetType": "button"
+      }
+     ],
+     "isInner": false
+    }
+   ],
+   "isInner": false
+  },
+  {
+   "id": "5cc89d2",
+   "elType": "section",
+   "settings": {
+    "structure": "10",
+    "layout": "boxed",
+    "background_background": "classic",
+    "background_color": "#F6F1E7",
+    "padding": {
+     "unit": "px",
+     "top": 0,
+     "right": 24,
+     "bottom": 90,
+     "left": 24,
+     "isLinked": false
+    }
+   },
+   "elements": [
+    {
+     "id": "1d1fc39",
+     "elType": "column",
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "b6be287",
+       "elType": "widget",
+       "settings": {
+        "shortcode": "[aromist_guide_cta]"
+       },
+       "elements": [],
+       "widgetType": "shortcode"
+      }
+     ],
+     "isInner": false
+    }
+   ],
+   "isInner": false
+  }
+ ],
+ "page_settings": [],
+ "version": "0.4",
+ "title": "AROMIST — صفحهٔ اصلی",
+ "type": "page"
+}
