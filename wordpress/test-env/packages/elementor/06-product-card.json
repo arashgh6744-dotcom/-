@@ -1,0 +1,108 @@
+{
+    "content": [
+        {
+            "id": "bc24edf",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FFFCF6",
+                "padding": {
+                    "unit": "px",
+                    "top": "12",
+                    "right": "0",
+                    "bottom": "12",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "699e798",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "c6fcd11",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "تصویر محصول"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "77a1937",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "نام عطر",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "733aca8",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>از ۱٬۲۰۰ تومان / هر گرم</p>",
+                                "align": "center",
+                                "text_color": "#B26A12"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "1db23e9",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "انتخاب وزن",
+                                "link": {
+                                    "url": "/shop/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "#241E17",
+                                "button_text_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": [],
+    "version": "0.4",
+    "title": "AROMIST — کارت محصول (مرجع طراحی)",
+    "type": "section"
+}

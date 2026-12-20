@@ -65,6 +65,8 @@ final class AROMIST_Plugin {
 		AROMIST_Admin_Product_Meta::init();
 		AROMIST_Admin::init();
 		AROMIST_REST::init();
+		AROMIST_Gift::init();
+		AROMIST_Guide::init();
 
 		// Elementor integration (stays inert when Elementor is absent).
 		require_once AROMIST_CORE_DIR . 'elementor/class-elementor.php';

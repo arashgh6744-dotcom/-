@@ -251,6 +251,141 @@
 	}
 
 	/* ------------------------------------------------------------------
+	 * 4. Fragrance guide quiz.
+	 * ---------------------------------------------------------------- */
+
+	function escapeHtml(text) {
+		return String(text == null ? '' : text)
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#39;');
+	}
+
+	function initQuiz(root) {
+		var rest = root.getAttribute('data-rest');
+		var steps = Array.prototype.slice.call(
+			root.querySelectorAll('.aromist-quiz__step')
+		);
+		var results = root.querySelector('[data-aromist-quiz-results]');
+		var grid = results ? results.querySelector('.aromist-quiz__grid') : null;
+		var restart = root.querySelector('[data-aromist-quiz-restart]');
+		var answers = {};
+		var index = 0;
+
+		if (!steps.length || !results || !grid) {
+			return; // Server-rendered results (no-JS path) — nothing to drive.
+		}
+
+		function showStep(next) {
+			index = Math.max(0, Math.min(steps.length - 1, next));
+			steps.forEach(function (step, i) {
+				step.classList.toggle('is-active', i === index);
+			});
+		}
+
+		function submit() {
+			steps.forEach(function (step) {
+				step.classList.remove('is-active');
+			});
+			results.hidden = false;
+			results.classList.add('is-visible');
+			grid.innerHTML = '<p class="aromist-quiz__loading">در حال انتخاب پیشنهادها…</p>';
+
+			var params = [];
+			Object.keys(answers).forEach(function (key) {
+				params.push(encodeURIComponent(key) + '=' + encodeURIComponent(answers[key]));
+			});
+			var url = rest + (rest.indexOf('?') === -1 ? '?' : '&') + params.join('&');
+
+			window
+				.fetch(url, { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+				.then(function (response) {
+					return response.json();
+				})
+				.then(function (data) {
+					if (!data || !data.items || !data.items.length) {
+						grid.innerHTML = '<p class="aromist-quiz__loading">فعلاً محصول مناسبی برای این ترکیب پیدا نشد؛ از فروشگاه شروع کنید.</p>';
+						return;
+					}
+					grid.innerHTML = data.items
+						.map(function (item) {
+							return (
+								'<div class="aromist-quiz__result">' +
+								(item.html || '') +
+								'<p class="aromist-quiz__reason">دلیل پیشنهاد: ' +
+								escapeHtml(item.reason) +
+								'</p></div>'
+							);
+						})
+						.join('');
+				})
+				.catch(function () {
+					grid.innerHTML = '<p class="aromist-quiz__loading">دریافت پیشنهادها ممکن نشد؛ دوباره تلاش کنید.</p>';
+				});
+		}
+
+		steps.forEach(function (step) {
+			var key = step.getAttribute('data-key');
+
+			Array.prototype.forEach.call(
+				step.querySelectorAll('.aromist-quiz__option'),
+				function (button) {
+					button.addEventListener('click', function () {
+						if (!button.hasAttribute('data-skip')) {
+							answers[key] = button.getAttribute('data-value');
+						}
+						if (index < steps.length - 1) {
+							showStep(index + 1);
+						} else {
+							submit();
+						}
+					});
+				}
+			);
+
+			var back = step.querySelector('[data-back]');
+			if (back) {
+				back.addEventListener('click', function () {
+					showStep(index - 1);
+				});
+			}
+		});
+
+		if (restart) {
+			restart.addEventListener('click', function () {
+				answers = {};
+				results.hidden = true;
+				results.classList.remove('is-visible');
+				grid.innerHTML = '';
+				showStep(0);
+			});
+		}
+
+		showStep(0);
+	}
+
+	/* ------------------------------------------------------------------
+	 * 5. Gift label toggle at checkout.
+	 * ---------------------------------------------------------------- */
+
+	function syncGiftField() {
+		var checkbox = document.getElementById('aromist_is_gift');
+		var field = document.getElementById('aromist_gift_label_field');
+		if (!checkbox || !field) {
+			return;
+		}
+		field.hidden = !checkbox.checked;
+		if (!checkbox.checked) {
+			var input = field.querySelector('input');
+			if (input) {
+				input.value = '';
+			}
+		}
+	}
+
+	/* ------------------------------------------------------------------
 	 * Boot.
 	 * ---------------------------------------------------------------- */
 
@@ -265,6 +400,16 @@
 			),
 			initCountdown
 		);
+		Array.prototype.forEach.call(
+			document.querySelectorAll('[data-aromist-quiz]'),
+			initQuiz
+		);
+		syncGiftField();
+		document.addEventListener('change', function (event) {
+			if (event.target && event.target.id === 'aromist_is_gift') {
+				syncGiftField();
+			}
+		});
 		syncReservation();
 	}
 

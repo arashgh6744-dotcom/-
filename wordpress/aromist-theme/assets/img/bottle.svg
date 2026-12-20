@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360" role="img" aria-label="Aromist bottle">
+	<defs>
+		<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#E9C97E"/>
+			<stop offset="0.55" stop-color="#F6E7C8"/>
+			<stop offset="1" stop-color="#C9A257"/>
+		</linearGradient>
+		<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#8A6425"/>
+			<stop offset="1" stop-color="#5D4316"/>
+		</linearGradient>
+		<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.7"/>
+			<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+		</linearGradient>
+	</defs>
+	<rect x="96" y="18" width="48" height="30" rx="7" fill="url(#cap)"/>
+	<rect x="92" y="44" width="56" height="14" rx="5" fill="#7A5620"/>
+	<path d="M74 82c0-13 14-22 46-22s46 9 46 22v198c0 17-15 29-46 29s-46-12-46-29V82Z" fill="url(#glass)"/>
+	<path d="M74 82c0-13 14-22 46-22 8 0 15 0.6 21 1.8-22 3-35 10-35 21v198c0 8 3 15 9 20-25-2-41-13-41-28V82Z" fill="#FFFFFF" opacity="0.22"/>
+	<rect x="92" y="150" width="56" height="78" rx="7" fill="#FFFCF6" opacity="0.9"/>
+	<text x="120" y="178" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#7A5620">AROMIST</text>
+	<path d="M104 190h32M104 199h22M104 208h28" stroke="#B4883F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+	<path d="M88 92c0-8 10-12 30-13" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.5" fill="none"/>
+	<ellipse cx="120" cy="316" rx="52" ry="9" fill="#B4883F" opacity="0.18"/>
+</svg>

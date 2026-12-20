@@ -1,0 +1,183 @@
+{
+    "content": [
+        {
+            "id": "49528a1",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "45f5f3c",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "2230f04",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "تماس با آرومیست",
+                                "header_size": "h1",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "7e5ced1",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>برای مشاورهٔ انتخاب عطر، پیگیری سفارش یا هر پرسش دیگری با ما در تماس باشید.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "628a68c",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "text": "۰۲۱-۰۰۰۰۰۰۰۰ (شنبه تا پنجشنبه ۱۰ تا ۱۹)",
+                                        "selected_icon": {
+                                            "value": "fas fa-circle",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "tel:02100000000",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "fec9afe"
+                                    },
+                                    {
+                                        "text": "hello@aromist.ir",
+                                        "selected_icon": {
+                                            "value": "fas fa-circle",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "mailto:hello@aromist.ir",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "5e1bfb9"
+                                    },
+                                    {
+                                        "text": "تهران، خیابان ولیعصر",
+                                        "selected_icon": {
+                                            "value": "fas fa-circle",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "c5b07ce"
+                                    }
+                                ],
+                                "view": "block",
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "icon_color": "#B4883F",
+                                "text_color": "#3F3F3F",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "0bf983e",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "4f57787",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پیام بفرستید",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "703836e",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>فرم تماس را با افزونهٔ فرم دلخواه (مثلاً Contact Form 7) در همین ستون قرار دهید؛ جایگاه آن از قبل آماده است.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "804c9ef",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "ارسال ایمیل",
+                                "link": {
+                                    "url": "mailto:hello@aromist.ir",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "#B26A12",
+                                "button_text_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — تماس با ما",
+    "type": "page"
+}

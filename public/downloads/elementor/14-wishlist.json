@@ -1,0 +1,72 @@
+{
+    "content": [
+        {
+            "id": "6a24263",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "1793075",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "f93abb8",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "علاقه‌مندی‌ها",
+                                "header_size": "h1",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "8217f22",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>عطرهایی که ذخیره کرده‌اید؛ روی همین دستگاه نگهداری می‌شوند.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "abb0a21",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[aromist_wishlist]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — علاقه‌مندی‌ها",
+    "type": "page"
+}

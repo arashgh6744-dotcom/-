@@ -1,0 +1,222 @@
+{
+    "content": [
+        {
+            "id": "0ad17d3",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "16",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "css_classes": "aromist-product-layout"
+            },
+            "elements": [
+                {
+                    "id": "5f40750",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "f445496",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "gallery",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "1350f6a",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 50,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "883f000",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "title",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        },
+                        {
+                            "id": "51e5b79",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "rating",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        },
+                        {
+                            "id": "f4927fa",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "price",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        },
+                        {
+                            "id": "8aae99b",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "price_per_gram",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        },
+                        {
+                            "id": "40bd903",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "excerpt",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        },
+                        {
+                            "id": "58ab709",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "add_to_cart",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        },
+                        {
+                            "id": "b75dbe4",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "stock",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        },
+                        {
+                            "id": "cc081d2",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "meta",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "1d741ed",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "8",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "a35be43",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "d231c97",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "tabs",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "47c8709",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "8",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "cf70d00",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "e53653c",
+                            "elType": "widget",
+                            "settings": {
+                                "field": "related",
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-product-part"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — صفحهٔ محصول",
+    "type": "page"
+}

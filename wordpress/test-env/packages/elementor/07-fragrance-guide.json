@@ -1,0 +1,132 @@
+{
+    "content": [
+        {
+            "id": "a007094",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "8",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "00ab6cd",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "e74a687",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "راهنمای انتخاب عطر",
+                                "header_size": "h1",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "4f933f0",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>در چند پرسش کوتاه، وزن و رایحهٔ مناسب خود را پیدا کنید. پیشنهادها بر اساس محصولات موجود و قیمت هر گرم محاسبه می‌شوند.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "7f756f2",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default"
+            },
+            "elements": [
+                {
+                    "id": "58b06b5",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "ef6eedf",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عطر مناسب من",
+                                "description": "با چند پرسش کوتاه، رایحه‌ای متناسب با سلیقه، فصل و موقعیت خود پیدا کنید."
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-guide-quiz"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "7afed3c",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "ce69667",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "f374f34",
+                            "elType": "widget",
+                            "settings": [],
+                            "elements": [],
+                            "widgetType": "aromist-guide-cta"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — راهنمای انتخاب عطر",
+    "type": "page"
+}

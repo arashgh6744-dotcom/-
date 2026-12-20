@@ -133,19 +133,53 @@ final class AROMIST_Cart {
 
 		$grams = self::requested_grams();
 
-		if ( $grams <= 0 || ! AROMIST_Product::is_valid_weight( $grams ) ) {
-			// The validation filter already rejected invalid submissions; the
-			// server-side default keeps loop adds working.
+		if ( $grams <= 0 ) {
+			// No weight posted (shop-loop link): use the first sellable weight.
 			$grams = AROMIST_Product::default_weight( $product_id );
 		}
 
 		if ( $grams <= 0 ) {
-			return $cart_item_data;
+			throw new Exception( esc_html__( 'برای افزودن این عطر به سبد خرید، ابتدا یک وزن انتخاب کنید.', 'aromist-core' ) );
 		}
+
+		// WooCommerce 11 validates through exceptions raised inside
+		// add_to_cart(); older versions also run the dedicated validation
+		// filter above. Checking here keeps the rule identical on both.
+		self::assert_purchasable_grams( $product_id, $grams, $quantity );
 
 		$cart_item_data[ self::ITEM_GRAMS_KEY ] = $grams;
 
 		return $cart_item_data;
+	}
+
+	/**
+	 * Throws when the requested grams are not one of the fixed weights or do
+	 * not fit the sellable grams.
+	 *
+	 * @param int $product_id Product ID.
+	 * @param int $grams      Requested weight.
+	 * @param int $quantity   Quantity.
+	 * @return void
+	 * @throws Exception When the weight or the stock is not acceptable.
+	 */
+	private static function assert_purchasable_grams( $product_id, $grams, $quantity = 1 ) {
+		if ( ! AROMIST_Product::is_valid_weight( $grams ) ) {
+			throw new Exception( esc_html__( 'وزن انتخاب‌شده معتبر نیست؛ یکی از وزن‌های ۲۰، ۳۰، ۵۰ یا ۱۰۰ گرم را انتخاب کنید.', 'aromist-core' ) );
+		}
+
+		$quantity  = max( 1, absint( $quantity ) );
+		$available = AROMIST_Inventory::available_grams( $product_id, AROMIST_Inventory::session_key() );
+		$in_cart   = self::cart_grams_for_product( $product_id );
+
+		if ( ( $grams * $quantity + $in_cart ) > $available ) {
+			throw new Exception(
+				sprintf(
+					/* translators: %s: formatted sellable grams. */
+					esc_html__( 'موجودی کافی نیست؛ در حال حاضر %s گرم از این عطر قابل فروش است.', 'aromist-core' ),
+					esc_html( AROMIST_Format::fa_number( $available ) )
+				)
+			);
+		}
 	}
 
 	/**

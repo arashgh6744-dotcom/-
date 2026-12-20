@@ -111,6 +111,24 @@ final class AROMIST_REST {
 
 		register_rest_route(
 			self::ROUTE_NAMESPACE,
+			'/products',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'get_products' ),
+					'permission_callback' => '__return_true',
+					'args'                => array(
+						'ids' => array(
+							'required'          => true,
+							'sanitize_callback' => 'sanitize_text_field',
+						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::ROUTE_NAMESPACE,
 			'/reservation',
 			array(
 				array(
@@ -229,6 +247,42 @@ final class AROMIST_REST {
 		}
 
 		return rest_ensure_response( self::stock_payload( $product_id ) );
+	}
+
+	/**
+	 * GET /aromist/v1/products?ids=1,2,3 — public product cards by ID.
+	 *
+	 * Used by the wishlist (IDs live in the visitor's localStorage), so only
+	 * published products are returned and nothing private is exposed.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public static function get_products( $request ) {
+		$ids = array_filter( array_map( 'absint', explode( ',', (string) $request->get_param( 'ids' ) ) ) );
+		$ids = array_slice( array_values( array_unique( $ids ) ), 0, 24 );
+
+		$html  = '';
+		$count = 0;
+
+		foreach ( $ids as $id ) {
+			if ( 'product' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+				continue;
+			}
+
+			$card = \Aromist\Core\Frontend\Cards::html( $id );
+			if ( '' !== $card ) {
+				$html .= $card;
+				$count++;
+			}
+		}
+
+		return rest_ensure_response(
+			array(
+				'count' => $count,
+				'html'  => $html,
+			)
+		);
 	}
 
 	/**

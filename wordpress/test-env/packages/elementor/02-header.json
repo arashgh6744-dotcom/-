@@ -1,0 +1,273 @@
+{
+    "content": [
+        {
+            "id": "8c69975",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "padding": {
+                    "unit": "px",
+                    "top": "12",
+                    "right": "0",
+                    "bottom": "12",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "structure": "30",
+                "css_classes": "aromist-header-layout"
+            },
+            "elements": [
+                {
+                    "id": "e8d43fd",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "b31ff67",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[aromist_brand]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "57de315",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 45,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "ce1dbdb",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[aromist_search]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "f03630f",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 30,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "3098f53",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[aromist_header_tools]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "0a7790a",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "padding": {
+                    "unit": "px",
+                    "top": "0",
+                    "right": "0",
+                    "bottom": "8",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "border_border": "solid",
+                "border_width": {
+                    "unit": "px",
+                    "top": "1",
+                    "right": "0",
+                    "bottom": "0",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "border_color": "#E6DCC9"
+            },
+            "elements": [
+                {
+                    "id": "3dd7ac1",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "aa70ed7",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "text": "خانه",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "a01b198"
+                                    },
+                                    {
+                                        "text": "همه عطرها",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "e7e6ea7"
+                                    },
+                                    {
+                                        "text": "عطر زنانه",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?gender=women",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "2ea2916"
+                                    },
+                                    {
+                                        "text": "عطر مردانه",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?gender=men",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "4bfd830"
+                                    },
+                                    {
+                                        "text": "عطر مشترک",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?gender=unisex",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "ca89aa2"
+                                    },
+                                    {
+                                        "text": "راهنمای انتخاب عطر",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/fragrance-guide/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "651af57"
+                                    },
+                                    {
+                                        "text": "مجله عطر",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/magazine/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "61eb914"
+                                    },
+                                    {
+                                        "text": "درباره ما",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/about/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "b25e9c2"
+                                    },
+                                    {
+                                        "text": "تماس با ما",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "b229926"
+                                    }
+                                ],
+                                "view": "inline",
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 18
+                                },
+                                "icon_color": "#B4883F",
+                                "text_color": "#3F3F3F",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — هدر",
+    "type": "page"
+}

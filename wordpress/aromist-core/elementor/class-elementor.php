@@ -100,11 +100,19 @@ final class Bootstrap {
 		require_once __DIR__ . '/widgets/class-widget-weights.php';
 		require_once __DIR__ . '/widgets/class-widget-guide-cta.php';
 		require_once __DIR__ . '/widgets/class-widget-price-per-gram.php';
+		require_once __DIR__ . '/widgets/class-widget-products.php';
+		require_once __DIR__ . '/widgets/class-widget-product-part.php';
+		require_once __DIR__ . '/widgets/class-widget-guide-quiz.php';
+		require_once __DIR__ . '/widgets/class-widget-shop-loop.php';
 
 		$widgets = array(
 			new Widget_Weights(),
 			new Widget_Guide_CTA(),
 			new Widget_Price_Per_Gram(),
+			new Widget_Products(),
+			new Widget_Product_Part(),
+			new Widget_Guide_Quiz(),
+			new Widget_Shop_Loop(),
 		);
 
 		foreach ( $widgets as $widget ) {

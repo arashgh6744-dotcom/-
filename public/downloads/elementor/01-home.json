@@ -1,635 +1,2285 @@
 {
- "content": [
-  {
-   "id": "60d3c07",
-   "elType": "section",
-   "settings": {
-    "structure": "10",
-    "layout": "boxed",
-    "background_background": "classic",
-    "background_color": "#F6F1E7",
-    "padding": {
-     "unit": "px",
-     "top": 110,
-     "right": 24,
-     "bottom": 110,
-     "left": 24,
-     "isLinked": false
+    "content": [
+        {
+            "id": "76bd8d1",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#F9EDD8",
+                "padding": {
+                    "unit": "px",
+                    "top": "40",
+                    "right": "0",
+                    "bottom": "40",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "border_radius": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "24",
+                    "bottom": "24",
+                    "left": "24",
+                    "isLinked": true
+                }
+            },
+            "elements": [
+                {
+                    "id": "13cc9ad",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 55,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "21c93fc",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "بوتیک عطر آرومیست",
+                                "header_size": "h6",
+                                "align": "right",
+                                "title_color": "#B26A12"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "73e06fe",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عطر اورجینال را با گرم انتخاب کنید",
+                                "header_size": "h1",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "bec7da5",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>به اندازهٔ نیازتان بخرید: وزن دلخواه را انتخاب کنید و قیمت همان لحظه بر اساس قیمت هر گرم محاسبه می‌شود.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "9654d4e",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "شروع خرید",
+                                "link": {
+                                    "url": "/shop/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "#B26A12",
+                                "button_text_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        },
+                        {
+                            "id": "3c39188",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "راهنمای انتخاب عطر",
+                                "link": {
+                                    "url": "/fragrance-guide/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "d5fa61c",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 45,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "abeb3b5",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "بطری عطر آرومیست"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "f50e45d",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "4",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "6bbe08f",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "6526b00",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "دسته‌بندی‌های محبوب",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "d90f72e",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>از کجا شروع کنیم؟</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "d6a43f9",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "4",
+                    "right": "0",
+                    "bottom": "28",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "29fdbd9",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "05c83e1",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "عطر زنانه"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "8d286a0",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عطر زنانه",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "33a171f",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "مشاهده",
+                                "link": {
+                                    "url": "/shop/?gender=women",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "98fd5e9",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "532eb66",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "عطر مردانه"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "a2c94e4",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عطر مردانه",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "bff63b6",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "مشاهده",
+                                "link": {
+                                    "url": "/shop/?gender=men",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "1535187",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "b064f63",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "عطر مشترک"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "689fc93",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عطر مشترک",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "7b26ff5",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "مشاهده",
+                                "link": {
+                                    "url": "/shop/?gender=unisex",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "255a532",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "5c2a147",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "عطرهای خاص"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "9bc2644",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عطرهای خاص",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "258c745",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "مشاهده",
+                                "link": {
+                                    "url": "/shop/?avail=exclusive",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "8c5a4a2",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "23dbf20",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "پرفروش‌ها"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "b05624a",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پرفروش‌ها",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "2c0d89a",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "مشاهده",
+                                "link": {
+                                    "url": "/shop/?orderby=popularity",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "3892e48",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "df1a3e1",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "ست هدیه"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        },
+                        {
+                            "id": "9ca1c36",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "ست هدیه",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "5cbdfee",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "مشاهده",
+                                "link": {
+                                    "url": "/shop/?gift=1",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "e1ca3ed",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#B4701F",
+                "padding": {
+                    "unit": "px",
+                    "top": "28",
+                    "right": "0",
+                    "bottom": "28",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "border_radius": {
+                    "unit": "px",
+                    "top": "22",
+                    "right": "22",
+                    "bottom": "22",
+                    "left": "22",
+                    "isLinked": true
+                }
+            },
+            "elements": [
+                {
+                    "id": "8b444ab",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "a845a50",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پیشنهادهای ویژه",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "32f7f8b",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>فرصت محدود روی رایحه‌های منتخب</p>",
+                                "align": "right",
+                                "text_color": "rgba(255,255,255,0.85)"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "69dfc21",
+                            "elType": "widget",
+                            "settings": {
+                                "source": "offers",
+                                "limit": 8,
+                                "layout": "rail",
+                                "columns": "4",
+                                "compact": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-products"
+                        },
+                        {
+                            "id": "1891711",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "همهٔ تخفیف‌ها",
+                                "link": {
+                                    "url": "/shop/?on_sale=1",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "88fea1f",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "597d22f",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "247740d",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پرفروش‌ترین رایحه‌ها",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "98b7bfa",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>انتخاب مشتریان آرومیست</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "5dda976",
+                            "elType": "widget",
+                            "settings": {
+                                "source": "bestsellers",
+                                "limit": 8,
+                                "layout": "rail",
+                                "columns": "4",
+                                "compact": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-products"
+                        },
+                        {
+                            "id": "8e77567",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "مشاهده همه",
+                                "link": {
+                                    "url": "/shop/?orderby=popularity",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "4e64ffc",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FFFCF6",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "ad7cf96",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "2fc0b29",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "تازه‌ها",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "8a0ffcc",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>جدیدترین‌های رسیده به بوتیک</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "d34bd61",
+                            "elType": "widget",
+                            "settings": {
+                                "source": "newest",
+                                "limit": 8,
+                                "layout": "grid",
+                                "columns": "4",
+                                "compact": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-products"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "491e79e",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "4594fe5",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "ae9910f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "برندهای منتخب",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6593734",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>از خانه‌های عطرسازی معتبر جهان؛ همه با ضمانت اصالت.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "39adac7",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "text": "دیور",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?brand=dior",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "a7f34e8"
+                                    },
+                                    {
+                                        "text": "شنل",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?brand=chanel",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "df9db43"
+                                    },
+                                    {
+                                        "text": "تام فورد",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?brand=tom-ford",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "0d1a47d"
+                                    },
+                                    {
+                                        "text": "ایو سن لورن",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?brand=ysl",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "d776c1a"
+                                    },
+                                    {
+                                        "text": "لانکوم",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?brand=lancome",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "175d88c"
+                                    }
+                                ],
+                                "view": "inline",
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 18
+                                },
+                                "icon_color": "#B4883F",
+                                "text_color": "#3F3F3F",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "1f68d2c",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "4",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "bb4a809",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "d98418f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "خانواده‌های بویایی",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6a02b47",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>از کدام خانواده شروع می‌کنید؟</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "0027010",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "4",
+                    "right": "0",
+                    "bottom": "28",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "c051b24",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "1a73d22",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "گلی",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "9ecec74",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Floral</p>",
+                                "align": "center",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "2057f89",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "deeb6ae",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "چوبی",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "0a52654",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Woody</p>",
+                                "align": "center",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "6422c5a",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "3695ca8",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "شرقی",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "da8604e",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Oriental</p>",
+                                "align": "center",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "02c6170",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "090a8ee",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "تازه",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "b007427",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Fresh</p>",
+                                "align": "center",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "0361cc6",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "199ca22",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "گورماند",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "94000fc",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Gourmand</p>",
+                                "align": "center",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "fdacd91",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 16,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "4e8e680",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "چیپره",
+                                "header_size": "h3",
+                                "align": "center",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "231bcb0",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>Chypre</p>",
+                                "align": "center",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "2d47fc3",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "fc7ecad",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "752b88c",
+                            "elType": "widget",
+                            "settings": [],
+                            "elements": [],
+                            "widgetType": "aromist-guide-cta"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "78a0cc4",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "4",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "135aa81",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "3a88a78",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عطر هر فصل",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "38e2fac",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#4A3D2D",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "28fff72",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "6e7a564",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "بهار",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "b9754bb",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>رایحه‌های سبک و گلی</p>",
+                                "align": "right",
+                                "text_color": "rgba(255,255,255,0.8)"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "12e3975",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "3b41339",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "تابستان",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6b7f648",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>مرکباتی و تازه</p>",
+                                "align": "right",
+                                "text_color": "rgba(255,255,255,0.8)"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "8baa0e7",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "36127c1",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پاییز",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "71967be",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>چوبی و ادویه‌ای</p>",
+                                "align": "right",
+                                "text_color": "rgba(255,255,255,0.8)"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "1e1ad50",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "d85101a",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "زمستان",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "2f465ce",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>گرم و امبری</p>",
+                                "align": "right",
+                                "text_color": "rgba(255,255,255,0.8)"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "b264182",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "c9a5612",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "44e751c",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "کالکشن هدیه",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "ff1c5c3",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>هدیه‌ای که فراموش نمی‌شود؛ با کارت هدیهٔ اختصاصی.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "669b732",
+                            "elType": "widget",
+                            "settings": {
+                                "source": "featured",
+                                "limit": 4,
+                                "layout": "grid",
+                                "columns": "4",
+                                "compact": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-products"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "ea08649",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#221C15",
+                "padding": {
+                    "unit": "px",
+                    "top": "32",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "4fd25bd",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "013c7cb",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "کمیاب‌ترین رایحه‌های جهان",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#FFFFFF"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "76a12bd",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>انتخاب‌هایی برای کسانی که دنبال چیزهای معمولی نیستند.</p>",
+                                "align": "right",
+                                "text_color": "rgba(255,255,255,0.7)"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "4d8cc1e",
+                            "elType": "widget",
+                            "settings": {
+                                "source": "offers",
+                                "limit": 8,
+                                "layout": "rail",
+                                "columns": "4",
+                                "compact": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-products"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "db9063a",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "28",
+                    "right": "0",
+                    "bottom": "4",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "8192fbc",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "ff5ab3b",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "از مجلهٔ عطر",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "4378408",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>راهنماها و نکته‌های انتخاب رایحه</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "3b14304",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "4",
+                    "right": "0",
+                    "bottom": "28",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "2bf953d",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 33,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "5241caa",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "چطور عطر مناسب پوست خود را انتخاب کنیم؟",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "52ee93b",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>مطالعهٔ کامل در مجلهٔ آرومیست</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "2c2ad35",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "خواندن مقاله",
+                                "link": {
+                                    "url": "/magazine/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "a3d0178",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 33,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "9afaf26",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "تفاوت ادوپرفیوم و ادوتویلت در چیست؟",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "9ae4714",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>مطالعهٔ کامل در مجلهٔ آرومیست</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "fed2e55",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "خواندن مقاله",
+                                "link": {
+                                    "url": "/magazine/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "bed89e3",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 33,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "fd3a05a",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پنج رایحهٔ مردانه برای پاییز",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "0c733d5",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>مطالعهٔ کامل در مجلهٔ آرومیست</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "88cca6e",
+                            "elType": "widget",
+                            "settings": {
+                                "text": "خواندن مقاله",
+                                "link": {
+                                    "url": "/magazine/",
+                                    "is_external": "",
+                                    "nofollow": ""
+                                },
+                                "align": "right",
+                                "size": "sm",
+                                "border_radius": {
+                                    "unit": "px",
+                                    "top": "999",
+                                    "right": "999",
+                                    "bottom": "999",
+                                    "left": "999",
+                                    "isLinked": true
+                                },
+                                "background_color": "rgba(255,255,255,0)",
+                                "button_text_color": "#241E17",
+                                "border_border": "solid",
+                                "border_width": {
+                                    "unit": "px",
+                                    "top": "1",
+                                    "right": "1",
+                                    "bottom": "1",
+                                    "left": "1",
+                                    "isLinked": true
+                                },
+                                "border_color": "#E6DCC9"
+                            },
+                            "elements": [],
+                            "widgetType": "button"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "167731a",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FBF3E4",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "6cf3158",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "82837a7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "ضمانت اصالت کالا",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "df11682",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>تمام محصولات اورجینال</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "4dafde3",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "a34d527",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "ارسال سریع",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "22e56bb",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>تهران و سراسر ایران</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "3a2ed8a",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "5b8a5c7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "۷ روز ضمانت بازگشت",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "279f06c",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>در صورت باز نشدن پلمب</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "114fcf9",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "fe6b82b",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پرداخت امن",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "5c33a10",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>درگاه بانکی معتبر</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "bbece70",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "1461020",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "4e73d5b",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عضویت در خبرنامه آرومیست",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "6abea34",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>از کالکشن‌های جدید و پیشنهادهای ویژه زودتر از دیگران باخبر شوید.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "ac3c5da",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[aromist_newsletter]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
     },
-    "content_position": "middle",
-    "gap": "extended"
-   },
-   "elements": [
-    {
-     "id": "b83ba03",
-     "elType": "column",
-     "settings": {
-      "_column_size": 100,
-      "_inline_size": null,
-      "padding": {
-       "unit": "px",
-       "top": 0,
-       "right": 24,
-       "bottom": 0,
-       "left": 24,
-       "isLinked": false
-      },
-      "_element_width": "initial"
-     },
-     "elements": [
-      {
-       "id": "0ae1596",
-       "elType": "widget",
-       "settings": {
-        "editor": "AROMIST",
-        "align": "center",
-        "text_color": "#B4883F",
-        "typography_typography": "custom",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 13,
-         "sizes": []
-        },
-        "typography_line_height": {
-         "unit": "em",
-         "size": 2,
-         "sizes": []
-        },
-        "typography_letter_spacing": {
-         "unit": "px",
-         "size": 8,
-         "sizes": []
-        },
-        "typography_font_weight": "700"
-       },
-       "elements": [],
-       "widgetType": "text-editor"
-      },
-      {
-       "id": "95d2f42",
-       "elType": "widget",
-       "settings": {
-        "title": "عطر، به گرم — همان‌قدر که می‌خواهی",
-        "header_size": "h1",
-        "align": "center",
-        "title_color": "#241E17",
-        "typography_typography": "custom",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 44,
-         "sizes": []
-        },
-        "typography_font_weight": "700",
-        "typography_line_height": {
-         "unit": "em",
-         "size": 1.7,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "heading"
-      },
-      {
-       "id": "f7889af",
-       "elType": "widget",
-       "settings": {
-        "editor": "از ۲۰ گرم برای آشنایی تا ۱۰۰ گرم برای عطر امضای تو؛ قیمت هر گرم شفاف، موجودی واقعی و ارسال از تهران. هیچ حجمی را که لازم نداری پرداخت نمی‌کنی.",
-        "align": "center",
-        "text_color": "#4A4136",
-        "typography_typography": "custom",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 18,
-         "sizes": []
-        },
-        "typography_line_height": {
-         "unit": "em",
-         "size": 2,
-         "sizes": []
-        },
-        "text_columns": "none"
-       },
-       "elements": [],
-       "widgetType": "text-editor"
-      },
-      {
-       "id": "7979ef2",
-       "elType": "widget",
-       "settings": {
-        "text": "خرید عطر",
-        "link": {
-         "url": "/shop",
-         "is_external": "",
-         "nofollow": ""
-        },
-        "align": "center",
-        "size": "md",
-        "background_color": "#B4883F",
-        "button_text_color": "#FFFFFF",
-        "border_radius": {
-         "unit": "px",
-         "top": 999,
-         "right": 999,
-         "bottom": 999,
-         "left": 999,
-         "isLinked": true
-        },
-        "typography_typography": "custom",
-        "typography_font_weight": "600",
-        "text_padding": {
-         "unit": "px",
-         "top": 16,
-         "right": 34,
-         "bottom": 16,
-         "left": 34,
-         "isLinked": false
-        }
-       },
-       "elements": [],
-       "widgetType": "button"
-      },
-      {
-       "id": "6c6ea1f",
-       "elType": "widget",
-       "settings": {
-        "text": "راهنمای انتخاب عطر",
-        "link": {
-         "url": "/fragrance-guide",
-         "is_external": "",
-         "nofollow": ""
-        },
-        "align": "center",
-        "size": "md",
-        "background_color": "rgba(0,0,0,0)",
-        "button_text_color": "#B26A12",
-        "border_radius": {
-         "unit": "px",
-         "top": 999,
-         "right": 999,
-         "bottom": 999,
-         "left": 999,
-         "isLinked": true
-        },
-        "typography_typography": "custom",
-        "typography_font_weight": "600",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 16,
-         "sizes": []
-        },
-        "text_padding": {
-         "unit": "px",
-         "top": 16,
-         "right": 34,
-         "bottom": 16,
-         "left": 34,
-         "isLinked": false
-        },
-        "border_border": "solid",
-        "border_width": {
-         "unit": "px",
-         "top": 1,
-         "right": 1,
-         "bottom": 1,
-         "left": 1,
-         "isLinked": true
-        },
-        "border_color": "#B4883F"
-       },
-       "elements": [],
-       "widgetType": "button"
-      }
-     ],
-     "isInner": false
-    }
-   ],
-   "isInner": false
-  },
-  {
-   "id": "cee42b2",
-   "elType": "section",
-   "settings": {
-    "structure": "40",
-    "layout": "boxed",
-    "background_background": "classic",
-    "background_color": "#FFFCF6",
-    "padding": {
-     "unit": "px",
-     "top": 90,
-     "right": 24,
-     "bottom": 40,
-     "left": 24,
-     "isLinked": false
-    },
-    "gap": "extended"
-   },
-   "elements": [
-    {
-     "id": "1c3c808",
-     "elType": "column",
-     "settings": {
-      "_column_size": 100,
-      "_inline_size": null
-     },
-     "elements": [
-      {
-       "id": "d9dff2a",
-       "elType": "widget",
-       "settings": {
-        "title": "چرا عطر را با گرم می‌خریم؟",
-        "header_size": "h2",
-        "align": "center",
-        "title_color": "#241E17",
-        "typography_typography": "custom",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 32,
-         "sizes": []
-        },
-        "typography_font_weight": "700",
-        "typography_line_height": {
-         "unit": "em",
-         "size": 1.7,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "heading"
-      },
-      {
-       "id": "533e663",
-       "elType": "widget",
-       "settings": {
-        "editor": "مدل فروش AROMIST بر پایهٔ وزن است، نه شیشه‌های ثابت.",
-        "align": "center",
-        "text_color": "#7C7266",
-        "typography_typography": "custom",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 16,
-         "sizes": []
-        },
-        "typography_line_height": {
-         "unit": "em",
-         "size": 2,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "text-editor"
-      }
-     ],
-     "isInner": false
-    },
-    {
-     "id": "adf0607",
-     "elType": "column",
-     "settings": {
-      "_column_size": 33,
-      "_inline_size": null
-     },
-     "elements": [
-      {
-       "id": "2f3d62c",
-       "elType": "widget",
-       "settings": {
-        "selected_icon": {
-         "value": "eicon-price-table",
-         "library": "eicons"
-        },
-        "title_text": "قیمت هر گرم، شفاف",
-        "description_text": "قیمت هر گرم روی کارت محصول نوشته شده؛ جمع نهایی همان وزن × قیمت هر گرم است.",
-        "position": "top",
-        "title_size": "h3",
-        "primary_color": "#B4883F",
-        "title_color": "#241E17",
-        "description_color": "#7C7266",
-        "icon_size": {
-         "unit": "px",
-         "size": 34,
-         "sizes": []
-        },
-        "title_typography_typography": "custom",
-        "title_typography_font_weight": "700",
-        "title_typography_font_size": {
-         "unit": "px",
-         "size": 19,
-         "sizes": []
-        },
-        "description_typography_typography": "custom",
-        "description_typography_font_size": {
-         "unit": "px",
-         "size": 15,
-         "sizes": []
-        },
-        "description_typography_line_height": {
-         "unit": "em",
-         "size": 1.9,
-         "sizes": []
-        },
-        "title_bottom_space": {
-         "unit": "px",
-         "size": 10,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "icon-box"
-      }
-     ],
-     "isInner": false
-    },
-    {
-     "id": "93142d9",
-     "elType": "column",
-     "settings": {
-      "_column_size": 33,
-      "_inline_size": null
-     },
-     "elements": [
-      {
-       "id": "b7ae8d6",
-       "elType": "widget",
-       "settings": {
-        "selected_icon": {
-         "value": "eicon-product-stock",
-         "library": "eicons"
-        },
-        "title_text": "یک موجودی واقعی به گرم",
-        "description_text": "موجودی هر عطر یک عدد مشترک به گرم است و روی همهٔ وزن‌ها یکسان اعمال می‌شود.",
-        "position": "top",
-        "title_size": "h3",
-        "primary_color": "#B4883F",
-        "title_color": "#241E17",
-        "description_color": "#7C7266",
-        "icon_size": {
-         "unit": "px",
-         "size": 34,
-         "sizes": []
-        },
-        "title_typography_typography": "custom",
-        "title_typography_font_weight": "700",
-        "title_typography_font_size": {
-         "unit": "px",
-         "size": 19,
-         "sizes": []
-        },
-        "description_typography_typography": "custom",
-        "description_typography_font_size": {
-         "unit": "px",
-         "size": 15,
-         "sizes": []
-        },
-        "description_typography_line_height": {
-         "unit": "em",
-         "size": 1.9,
-         "sizes": []
-        },
-        "title_bottom_space": {
-         "unit": "px",
-         "size": 10,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "icon-box"
-      }
-     ],
-     "isInner": false
-    },
-    {
-     "id": "8f005ed",
-     "elType": "column",
-     "settings": {
-      "_column_size": 33,
-      "_inline_size": null
-     },
-     "elements": [
-      {
-       "id": "b8b86c9",
-       "elType": "widget",
-       "settings": {
-        "selected_icon": {
-         "value": "eicon-lock-user",
-         "library": "eicons"
-        },
-        "title_text": "رزرو ۱۵ دقیقه‌ای در تسویه",
-        "description_text": "گرم‌های سبد خریدت هنگام تسویه ۱۵ دقیقه نگه داشته می‌شود تا موجودی از دست نرود.",
-        "position": "top",
-        "title_size": "h3",
-        "primary_color": "#B4883F",
-        "title_color": "#241E17",
-        "description_color": "#7C7266",
-        "icon_size": {
-         "unit": "px",
-         "size": 34,
-         "sizes": []
-        },
-        "title_typography_typography": "custom",
-        "title_typography_font_weight": "700",
-        "title_typography_font_size": {
-         "unit": "px",
-         "size": 19,
-         "sizes": []
-        },
-        "description_typography_typography": "custom",
-        "description_typography_font_size": {
-         "unit": "px",
-         "size": 15,
-         "sizes": []
-        },
-        "description_typography_line_height": {
-         "unit": "em",
-         "size": 1.9,
-         "sizes": []
-        },
-        "title_bottom_space": {
-         "unit": "px",
-         "size": 10,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "icon-box"
-      }
-     ],
-     "isInner": false
-    }
-   ],
-   "isInner": false
-  },
-  {
-   "id": "8088b83",
-   "elType": "section",
-   "settings": {
-    "structure": "10",
-    "layout": "boxed",
-    "background_background": "classic",
-    "background_color": "#FBF3E4",
-    "padding": {
-     "unit": "px",
-     "top": 40,
-     "right": 24,
-     "bottom": 90,
-     "left": 24,
-     "isLinked": false
-    }
-   },
-   "elements": [
-    {
-     "id": "896ea0a",
-     "elType": "column",
-     "settings": {
-      "_column_size": 100,
-      "_inline_size": null
-     },
-     "elements": [
-      {
-       "id": "c447550",
-       "elType": "widget",
-       "settings": {
-        "title": "پرفروش‌ترین عطرها",
-        "header_size": "h2",
-        "align": "center",
-        "title_color": "#241E17",
-        "typography_typography": "custom",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 30,
-         "sizes": []
-        },
-        "typography_font_weight": "700",
-        "typography_line_height": {
-         "unit": "em",
-         "size": 1.7,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "heading"
-      },
-      {
-       "id": "d0a0b58",
-       "elType": "widget",
-       "settings": {
-        "editor": "همهٔ محصولات با قیمت هر گرم و انتخاب وزن ۲۰ / ۳۰ / ۵۰ / ۱۰۰ گرم.",
-        "align": "center",
-        "text_color": "#7C7266",
-        "typography_typography": "custom",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 16,
-         "sizes": []
-        },
-        "typography_line_height": {
-         "unit": "em",
-         "size": 2,
-         "sizes": []
-        }
-       },
-       "elements": [],
-       "widgetType": "text-editor"
-      },
-      {
-       "id": "b21589d",
-       "elType": "widget",
-       "settings": {
-        "shortcode": "[products limit=\"8\" columns=\"4\" orderby=\"popularity\"]"
-       },
-       "elements": [],
-       "widgetType": "shortcode"
-      },
-      {
-       "id": "a1bdef6",
-       "elType": "widget",
-       "settings": {
-        "text": "همهٔ عطرها",
-        "link": {
-         "url": "/shop",
-         "is_external": "",
-         "nofollow": ""
-        },
-        "align": "center",
-        "size": "md",
-        "background_color": "#B4883F",
-        "button_text_color": "#FFFFFF",
-        "border_radius": {
-         "unit": "px",
-         "top": 999,
-         "right": 999,
-         "bottom": 999,
-         "left": 999,
-         "isLinked": true
-        },
-        "typography_typography": "custom",
-        "typography_font_weight": "600",
-        "typography_font_size": {
-         "unit": "px",
-         "size": 16,
-         "sizes": []
-        },
-        "text_padding": {
-         "unit": "px",
-         "top": 16,
-         "right": 34,
-         "bottom": 16,
-         "left": 34,
-         "isLinked": false
-        }
-       },
-       "elements": [],
-       "widgetType": "button"
-      }
-     ],
-     "isInner": false
-    }
-   ],
-   "isInner": false
-  },
-  {
-   "id": "0567d4b",
-   "elType": "section",
-   "settings": {
-    "structure": "10",
-    "layout": "boxed",
-    "background_background": "classic",
-    "background_color": "#F6F1E7",
-    "padding": {
-     "unit": "px",
-     "top": 0,
-     "right": 24,
-     "bottom": 90,
-     "left": 24,
-     "isLinked": false
-    }
-   },
-   "elements": [
-    {
-     "id": "1ef9fa1",
-     "elType": "column",
-     "settings": {
-      "_column_size": 100,
-      "_inline_size": null
-     },
-     "elements": [
-      {
-       "id": "2a5dd80",
-       "elType": "widget",
-       "settings": {
-        "shortcode": "[aromist_guide_cta]"
-       },
-       "elements": [],
-       "widgetType": "shortcode"
-      }
-     ],
-     "isInner": false
-    }
-   ],
-   "isInner": false
-  }
- ],
- "page_settings": [],
- "version": "0.4",
- "title": "AROMIST — صفحهٔ اصلی",
- "type": "page"
+    "version": "0.4",
+    "title": "AROMIST — صفحهٔ اصلی",
+    "type": "page"
 }

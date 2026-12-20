@@ -1,0 +1,128 @@
+[
+    {
+        "file": "01-home.json",
+        "title": "AROMIST — صفحهٔ اصلی",
+        "type": "page",
+        "bytes": 94644
+    },
+    {
+        "file": "02-header.json",
+        "title": "AROMIST — هدر",
+        "type": "page",
+        "bytes": 11877
+    },
+    {
+        "file": "02b-header-theme-builder.json",
+        "title": "AROMIST — هدر (Theme Builder)",
+        "type": "header",
+        "bytes": 11914
+    },
+    {
+        "file": "03-footer.json",
+        "title": "AROMIST — فوتر",
+        "type": "page",
+        "bytes": 23224
+    },
+    {
+        "file": "03b-footer-theme-builder.json",
+        "title": "AROMIST — فوتر (Theme Builder)",
+        "type": "footer",
+        "bytes": 23261
+    },
+    {
+        "file": "04-shop-archive.json",
+        "title": "AROMIST — بایگانی فروشگاه",
+        "type": "page",
+        "bytes": 2736
+    },
+    {
+        "file": "04b-shop-archive-theme-builder.json",
+        "title": "AROMIST — بایگانی فروشگاه (Theme Builder)",
+        "type": "archive",
+        "bytes": 2782
+    },
+    {
+        "file": "05-product-single.json",
+        "title": "AROMIST — صفحهٔ محصول",
+        "type": "page",
+        "bytes": 7912
+    },
+    {
+        "file": "05b-product-single-theme-builder.json",
+        "title": "AROMIST — صفحهٔ محصول (Theme Builder)",
+        "type": "single",
+        "bytes": 7949
+    },
+    {
+        "file": "06-product-card.json",
+        "title": "AROMIST — کارت محصول (مرجع طراحی)",
+        "type": "section",
+        "bytes": 4295
+    },
+    {
+        "file": "07-fragrance-guide.json",
+        "title": "AROMIST — راهنمای انتخاب عطر",
+        "type": "page",
+        "bytes": 4657
+    },
+    {
+        "file": "08-about.json",
+        "title": "AROMIST — درباره ما",
+        "type": "page",
+        "bytes": 12689
+    },
+    {
+        "file": "09-contact.json",
+        "title": "AROMIST — تماس با ما",
+        "type": "page",
+        "bytes": 8179
+    },
+    {
+        "file": "10-faq.json",
+        "title": "AROMIST — پرسش‌های متداول",
+        "type": "page",
+        "bytes": 6569
+    },
+    {
+        "file": "11-cart.json",
+        "title": "AROMIST — سبد خرید",
+        "type": "page",
+        "bytes": 1958
+    },
+    {
+        "file": "12-checkout.json",
+        "title": "AROMIST — تسویه‌حساب",
+        "type": "page",
+        "bytes": 1974
+    },
+    {
+        "file": "13-account.json",
+        "title": "AROMIST — حساب کاربری",
+        "type": "page",
+        "bytes": 1976
+    },
+    {
+        "file": "14-wishlist.json",
+        "title": "AROMIST — علاقه‌مندی‌ها",
+        "type": "page",
+        "bytes": 2573
+    },
+    {
+        "file": "15-weights-block.json",
+        "title": "AROMIST — بلوک انتخاب وزن و قیمت هر گرم",
+        "type": "section",
+        "bytes": 1542
+    },
+    {
+        "file": "16-guide-cta-block.json",
+        "title": "AROMIST — بلوک راهنمای انتخاب عطر",
+        "type": "section",
+        "bytes": 1078
+    },
+    {
+        "file": "17-mobile-nav.json",
+        "title": "AROMIST — ناوبری پایین موبایل",
+        "type": "page",
+        "bytes": 5655
+    }
+]

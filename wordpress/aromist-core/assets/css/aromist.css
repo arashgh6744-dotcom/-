@@ -421,11 +421,262 @@
  * prefers-reduced-motion: drop every transition/animation.
  * ------------------------------------------------------------------------- */
 
+/* ---------------------------------------------------------------------------
+ * Fragrance guide quiz.
+ * ------------------------------------------------------------------------- */
+
+.aromist-quiz {
+	direction: rtl;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: clamp(1.25rem, 3vw, 2.25rem);
+	border: 1px solid var(--aromist-line);
+	border-radius: 22px;
+	background: linear-gradient(140deg, #fffaf1, #f7ecdc 60%, #f3e7e9);
+}
+
+.aromist-quiz__head {
+	max-width: 620px;
+	margin-bottom: 1.25rem;
+}
+
+.aromist-quiz__eyebrow {
+	margin: 0 0 0.35rem;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	color: var(--aromist-gold-deep);
+}
+
+.aromist-quiz__title {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.1rem, 2vw, 1.45rem);
+	font-weight: 800;
+	color: var(--aromist-ink);
+}
+
+.aromist-quiz__description {
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.9;
+	color: var(--aromist-soft);
+}
+
+.aromist-quiz__steps {
+	position: relative;
+}
+
+.aromist-quiz__step {
+	display: none;
+}
+
+.aromist-quiz__step.is-active {
+	display: block;
+	animation: aromist-fade-up 0.35s ease both;
+}
+
+@keyframes aromist-fade-up {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.aromist-quiz__count {
+	margin: 0 0 0.35rem;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	color: var(--aromist-muted);
+}
+
+.aromist-quiz__question {
+	margin: 0 0 0.9rem;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--aromist-ink);
+}
+
+.aromist-quiz__options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+	gap: 0.5rem;
+}
+
+.aromist-quiz__option {
+	padding: 0.75rem 0.9rem;
+	border: 1px solid var(--aromist-line);
+	border-radius: 14px;
+	background: var(--aromist-surface);
+	color: var(--aromist-ink);
+	font-family: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.aromist-quiz__option:hover,
+.aromist-quiz__option:focus-visible {
+	border-color: var(--aromist-gold);
+	background: var(--aromist-cream);
+	transform: translateY(-1px);
+}
+
+.aromist-quiz__option--skip {
+	color: var(--aromist-muted);
+	font-weight: 500;
+}
+
+.aromist-quiz__nav {
+	margin-top: 0.9rem;
+}
+
+.aromist-quiz__back {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--aromist-muted);
+	font-family: inherit;
+	font-size: 0.75rem;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.aromist-quiz__results {
+	margin-top: 0.5rem;
+}
+
+.aromist-quiz__results-title {
+	margin: 0 0 0.9rem;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	color: var(--aromist-gold-deep);
+}
+
+.aromist-quiz__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+	.aromist-quiz__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.aromist-quiz__reason {
+	margin: 0.4rem 0 0;
+	font-size: 0.6875rem;
+	line-height: 1.7;
+	color: var(--aromist-muted);
+}
+
+.aromist-quiz__restart {
+	display: inline-block;
+	margin-top: 1rem;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--aromist-gold-deep);
+	font-family: inherit;
+	font-size: 0.75rem;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.aromist-quiz__loading {
+	margin: 0;
+	font-size: 0.8125rem;
+	color: var(--aromist-muted);
+}
+
+/* ---------------------------------------------------------------------------
+ * Fallback product card (when a non-AROMIST theme renders the widgets).
+ * ------------------------------------------------------------------------- */
+
+.aromist-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--aromist-line);
+	border-radius: var(--aromist-radius);
+	background: var(--aromist-surface);
+}
+
+.aromist-card__media { display: block; aspect-ratio: 4 / 5; background: #fdf6ea; }
+.aromist-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.aromist-card__body { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.7rem; }
+.aromist-card__title { font-size: 0.8125rem; font-weight: 700; color: var(--aromist-ink); }
+.aromist-card__price { font-size: 0.75rem; font-weight: 700; color: var(--aromist-gold-deep); }
+
+/* ---------------------------------------------------------------------------
+ * Gift label at checkout.
+ * ------------------------------------------------------------------------- */
+
+.aromist-gift {
+	margin: 0 0 1rem;
+	padding: 0.85rem 1rem;
+	border: 1px solid var(--aromist-line);
+	border-radius: 14px;
+	background: var(--aromist-cream);
+	direction: rtl;
+}
+
+.aromist-gift__toggle { margin: 0; }
+
+.aromist-gift__toggle label {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	color: var(--aromist-ink);
+	cursor: pointer;
+}
+
+.aromist-gift__label { margin: 0.7rem 0 0; }
+
+.aromist-gift__label[hidden] { display: none; }
+
+.aromist-gift__hint {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.6875rem;
+	color: var(--aromist-muted);
+}
+
+.aromist-gift-note {
+	margin: 0.75rem 0;
+	padding: 0.6rem 0.8rem;
+	border-radius: 10px;
+	background: var(--aromist-cream);
+	font-size: 0.8125rem;
+}
+
+.aromist-stock {
+	margin: 0.4rem 0 0.8rem;
+	font-size: 0.8125rem;
+	color: var(--aromist-soft);
+}
+
+.aromist-empty {
+	margin: 0;
+	padding: 1rem;
+	border: 1px dashed var(--aromist-line);
+	border-radius: 12px;
+	font-size: 0.8125rem;
+	color: var(--aromist-muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.aromist-weights__option,
 	.aromist-guide__cta,
 	.aromist-countdown,
-	.aromist-mobile-nav a {
+	.aromist-mobile-nav a,
+	.aromist-quiz__option,
+	.aromist-quiz__step.is-active {
 		transition: none !important;
 		animation: none !important;
 	}

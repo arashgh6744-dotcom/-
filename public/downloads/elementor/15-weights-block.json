@@ -1,0 +1,48 @@
+{
+    "content": [
+        {
+            "id": "25403ef",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default"
+            },
+            "elements": [
+                {
+                    "id": "12d65b0",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "168159f",
+                            "elType": "widget",
+                            "settings": {
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-price-per-gram"
+                        },
+                        {
+                            "id": "9956639",
+                            "elType": "widget",
+                            "settings": {
+                                "product_id": ""
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-weights"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": [],
+    "version": "0.4",
+    "title": "AROMIST — بلوک انتخاب وزن و قیمت هر گرم",
+    "type": "section"
+}

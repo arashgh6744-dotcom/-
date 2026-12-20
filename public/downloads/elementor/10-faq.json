@@ -1,0 +1,138 @@
+{
+    "content": [
+        {
+            "id": "afddb89",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "8",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "3424fb7",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "29180dc",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پرسش‌های متداول",
+                                "header_size": "h1",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "4015ba6",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>پاسخ پرتکرارترین پرسش‌های مشتریان آرومیست.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "b182a62",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "8",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "c52b75a",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "b150f42",
+                            "elType": "widget",
+                            "settings": {
+                                "tabs": [
+                                    {
+                                        "tab_title": "قیمت هر گرم چگونه محاسبه می‌شود؟",
+                                        "tab_content": "<p>قیمت هر گرم روی صفحهٔ هر محصول نوشته شده است. با انتخاب وزن (۲۰، ۳۰، ۵۰ یا ۱۰۰ گرم) مبلغ نهایی همان لحظه و به‌صورت سرور-ساید محاسبه می‌شود.</p>",
+                                        "_id": "05e11e8"
+                                    },
+                                    {
+                                        "tab_title": "موجودی به گرم یعنی چه؟",
+                                        "tab_content": "<p>هر عطر یک موجودی مشترک بر حسب گرم دارد. وزن‌هایی که از موجودی بیشتر باشند غیرفعال می‌شوند و سفارش شما هنگام تسویه‌حساب ۱۵ دقیقه رزرو می‌شود.</p>",
+                                        "_id": "f85b904"
+                                    },
+                                    {
+                                        "tab_title": "ارسال چقدر طول می‌کشد؟",
+                                        "tab_content": "<p>سفارش‌ها پس از توزین و بسته‌بندی، در تهران ۲۴ تا ۴۸ ساعت و در شهرستان‌ها ۲ تا ۴ روز کاری ارسال می‌شوند.</p>",
+                                        "_id": "af2a5fa"
+                                    },
+                                    {
+                                        "tab_title": "امکان بازگشت کالا وجود دارد؟",
+                                        "tab_content": "<p>در صورت باز نشدن پلمب، تا ۷ روز امکان بازگشت وجود دارد. برای هماهنگی با پشتیبانی تماس بگیرید.</p>",
+                                        "_id": "bc6eab3"
+                                    },
+                                    {
+                                        "tab_title": "کارت هدیه چگونه کار می‌کند؟",
+                                        "tab_content": "<p>در مرحلهٔ پرداخت گزینهٔ «این سفارش هدیه است» را فعال کنید و نام دلخواه را وارد کنید؛ کارت هدیه همراه سفارش ارسال می‌شود.</p>",
+                                        "_id": "e0ca8c2"
+                                    }
+                                ],
+                                "selected_icon": {
+                                    "value": "fas fa-plus",
+                                    "library": "fa-solid"
+                                },
+                                "selected_active_icon": {
+                                    "value": "fas fa-minus",
+                                    "library": "fa-solid"
+                                },
+                                "title_color": "#241E17",
+                                "tab_active_color": "#B26A12"
+                            },
+                            "elements": [],
+                            "widgetType": "accordion"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — پرسش‌های متداول",
+    "type": "page"
+}

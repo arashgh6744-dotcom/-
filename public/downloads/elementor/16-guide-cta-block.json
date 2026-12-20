@@ -1,0 +1,37 @@
+{
+    "content": [
+        {
+            "id": "0287142",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default"
+            },
+            "elements": [
+                {
+                    "id": "a0caa78",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "ab23c5d",
+                            "elType": "widget",
+                            "settings": [],
+                            "elements": [],
+                            "widgetType": "aromist-guide-cta"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": [],
+    "version": "0.4",
+    "title": "AROMIST — بلوک راهنمای انتخاب عطر",
+    "type": "section"
+}

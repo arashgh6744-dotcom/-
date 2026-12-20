@@ -1,0 +1,511 @@
+{
+    "content": [
+        {
+            "id": "d4966fd",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FFFFFF",
+                "padding": {
+                    "unit": "px",
+                    "top": "36",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "structure": "40",
+                "css_classes": "aromist-footer-layout"
+            },
+            "elements": [
+                {
+                    "id": "0fec162",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 40,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "8381b5f",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "AROMIST",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "f9b1012",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>بوتیک آنلاین عطر و رایحه؛ عطر اورجینال را بر اساس گرم انتخاب کنید و به اندازهٔ نیازتان بخرید.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "b902263",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "text": "۰۲۱-۰۰۰۰۰۰۰۰",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "tel:02100000000",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "70aca14"
+                                    },
+                                    {
+                                        "text": "hello@aromist.ir",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "mailto:hello@aromist.ir",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "57e6544"
+                                    },
+                                    {
+                                        "text": "تهران، خیابان ولیعصر",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "62823b0"
+                                    }
+                                ],
+                                "view": "block",
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "icon_color": "#B4883F",
+                                "text_color": "#3F3F3F",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "97bbb25",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 20,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "0cfa88a",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "خرید",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "dcdadcb",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "text": "همه عطرها",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "a32331c"
+                                    },
+                                    {
+                                        "text": "عطر زنانه",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?gender=women",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "574c674"
+                                    },
+                                    {
+                                        "text": "عطر مردانه",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?gender=men",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "d8862e4"
+                                    },
+                                    {
+                                        "text": "تخفیف‌ها",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shop/?on_sale=1",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "884b54c"
+                                    }
+                                ],
+                                "view": "block",
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "icon_color": "#B4883F",
+                                "text_color": "#3F3F3F",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "7c1fb3d",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 20,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "857e9d8",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "خدمات مشتریان",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "d567cb3",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "text": "راهنمای خرید",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/faq/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "27727ad"
+                                    },
+                                    {
+                                        "text": "شرایط ارسال",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/shipping/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "c9f5976"
+                                    },
+                                    {
+                                        "text": "بازگشت کالا",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/returns/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "b37bfba"
+                                    },
+                                    {
+                                        "text": "تماس با ما",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/contact/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "5d6ee16"
+                                    }
+                                ],
+                                "view": "block",
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "icon_color": "#B4883F",
+                                "text_color": "#3F3F3F",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "821cd13",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 20,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "8bec331",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "آرومیست",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "91128e7",
+                            "elType": "widget",
+                            "settings": {
+                                "icon_list": [
+                                    {
+                                        "text": "درباره آرومیست",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/about/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "f4bee67"
+                                    },
+                                    {
+                                        "text": "راهنمای انتخاب عطر",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/fragrance-guide/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "1ed929b"
+                                    },
+                                    {
+                                        "text": "مجله عطر",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/magazine/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "a8d3f5c"
+                                    },
+                                    {
+                                        "text": "حریم خصوصی",
+                                        "selected_icon": {
+                                            "value": "fas fa-chevron-left",
+                                            "library": "fa-solid"
+                                        },
+                                        "link": {
+                                            "url": "/privacy/",
+                                            "is_external": "",
+                                            "nofollow": ""
+                                        },
+                                        "_id": "2157f88"
+                                    }
+                                ],
+                                "view": "block",
+                                "space_between": {
+                                    "unit": "px",
+                                    "size": 8
+                                },
+                                "icon_color": "#B4883F",
+                                "text_color": "#3F3F3F",
+                                "icon_size": {
+                                    "unit": "px",
+                                    "size": 11
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "icon-list"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "cf6a791",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FBF3E4",
+                "padding": {
+                    "unit": "px",
+                    "top": "20",
+                    "right": "0",
+                    "bottom": "20",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "52b93d1",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "0ead87e",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "عضویت در خبرنامه",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "a33f78f",
+                            "elType": "widget",
+                            "settings": {
+                                "shortcode": "[aromist_newsletter]"
+                            },
+                            "elements": [],
+                            "widgetType": "shortcode"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "c57c139",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FAFAF8",
+                "padding": {
+                    "unit": "px",
+                    "top": "12",
+                    "right": "0",
+                    "bottom": "12",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "157afe0",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "73bd498",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>© آرومیست — تمامی حقوق محفوظ است. · پرداخت امن از طریق درگاه بانکی</p>",
+                                "align": "center",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — فوتر",
+    "type": "page"
+}

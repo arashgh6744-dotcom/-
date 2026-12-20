@@ -1,0 +1,316 @@
+{
+    "content": [
+        {
+            "id": "164543b",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#F9EDD8",
+                "padding": {
+                    "unit": "px",
+                    "top": "36",
+                    "right": "0",
+                    "bottom": "36",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "9d2e976",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 60,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "15a15fd",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "درباره آرومیست",
+                                "header_size": "h1",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "f2a1766",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>آرومیست بوتیک آنلاین عطر و رایحه است؛ جایی که عطر اورجینال را بر اساس گرم انتخاب می‌کنید و فقط به اندازهٔ نیازتان می‌خرید.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "606d173",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 40,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "e56e3d8",
+                            "elType": "widget",
+                            "settings": {
+                                "image": {
+                                    "url": "/wp-content/themes/aromist/assets/img/bottle.svg",
+                                    "id": "",
+                                    "alt": "آرومیست"
+                                },
+                                "image_size": "full",
+                                "align": "center",
+                                "width": {
+                                    "unit": "%",
+                                    "size": 62
+                                }
+                            },
+                            "elements": [],
+                            "widgetType": "image"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "5ba4490",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "711802b",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "c36961b",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "چرا خرید با گرم؟",
+                                "header_size": "h2",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "29aaa67",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>هر عطر یک قیمت هر گرم دارد و موجودی آن به گرم نگهداری می‌شود. با انتخاب وزن ۲۰، ۳۰، ۵۰ یا ۱۰۰ گرم، قیمت همان لحظه محاسبه می‌شود؛ بدون قیمت‌های پنهان و بدون بطری‌های نیمه‌پر.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "27625e0",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>همهٔ محصولات با ضمانت اصالت و بسته‌بندی تازه توزین ارسال می‌شوند.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        },
+        {
+            "id": "5bd60a6",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "background_background": "classic",
+                "background_color": "#FBF3E4",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "24",
+                    "left": "0",
+                    "isLinked": false
+                }
+            },
+            "elements": [
+                {
+                    "id": "6cf3158",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "82837a7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "ضمانت اصالت کالا",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "df11682",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>تمام محصولات اورجینال</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "4dafde3",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "a34d527",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "ارسال سریع",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "22e56bb",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>تهران و سراسر ایران</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "3a2ed8a",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "5b8a5c7",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "۷ روز ضمانت بازگشت",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "279f06c",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>در صورت باز نشدن پلمب</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                },
+                {
+                    "id": "114fcf9",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 25,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "fe6b82b",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "پرداخت امن",
+                                "header_size": "h3",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "5c33a10",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>درگاه بانکی معتبر</p>",
+                                "align": "right",
+                                "text_color": "#7C7266"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "hide_title": "yes"
+    },
+    "version": "0.4",
+    "title": "AROMIST — درباره ما",
+    "type": "page"
+}

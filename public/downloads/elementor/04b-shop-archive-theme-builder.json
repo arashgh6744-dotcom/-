@@ -1,0 +1,75 @@
+{
+    "content": [
+        {
+            "id": "c5d4104",
+            "elType": "section",
+            "settings": {
+                "layout": "boxed",
+                "gap": "default",
+                "padding": {
+                    "unit": "px",
+                    "top": "24",
+                    "right": "0",
+                    "bottom": "32",
+                    "left": "0",
+                    "isLinked": false
+                },
+                "css_classes": "aromist-archive-layout"
+            },
+            "elements": [
+                {
+                    "id": "e902233",
+                    "elType": "column",
+                    "settings": {
+                        "_column_size": 100,
+                        "_inline_size": null
+                    },
+                    "elements": [
+                        {
+                            "id": "56b311c",
+                            "elType": "widget",
+                            "settings": {
+                                "title": "همه عطرها",
+                                "header_size": "h1",
+                                "align": "right",
+                                "title_color": "#241E17"
+                            },
+                            "elements": [],
+                            "widgetType": "heading"
+                        },
+                        {
+                            "id": "f90fe58",
+                            "elType": "widget",
+                            "settings": {
+                                "editor": "<p>عطر اورجینال را با وزن دلخواه بخرید؛ قیمت هر گرم روی هر کارت مشخص است.</p>",
+                                "align": "right",
+                                "text_color": "#4A4136"
+                            },
+                            "elements": [],
+                            "widgetType": "text-editor"
+                        },
+                        {
+                            "id": "a17d54c",
+                            "elType": "widget",
+                            "settings": {
+                                "show_toolbar": "yes",
+                                "show_pagination": "yes",
+                                "columns": "4"
+                            },
+                            "elements": [],
+                            "widgetType": "aromist-shop-loop"
+                        }
+                    ],
+                    "isInner": false
+                }
+            ],
+            "isInner": false
+        }
+    ],
+    "page_settings": {
+        "display_condition": "include/product_archive"
+    },
+    "version": "0.4",
+    "title": "AROMIST — بایگانی فروشگاه (Theme Builder)",
+    "type": "archive"
+}
