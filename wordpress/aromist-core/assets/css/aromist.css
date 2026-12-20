@@ -4,26 +4,40 @@
  * Dependency-free, RTL-first, inherits theme fonts (no font CDN).
  * Palette is exposed as CSS custom properties so themes can override:
  *
- *   --aromist-ink    #1E1B16  headline / body ink
- *   --aromist-gold   #B89635  brand accent
- *   --aromist-cream  #FAF7F1  selected chip / section fill
- *   --aromist-line   #E7E1D6  hairlines and borders
- *   --aromist-orange #D97706  warnings / expired states
+ *   --aromist-ink     #241E17  headline / body ink
+ *   --aromist-soft    #4A4136  secondary copy
+ *   --aromist-muted   #7C7266  captions and hints
+ *   --aromist-gold    #B4883F  brand accent
+ *   --aromist-gold-deep #B26A12  accent on light fills / warnings
+ *   --aromist-canvas  #F6F1E7  page canvas
+ *   --aromist-surface #FFFCF6  cards and chips
+ *   --aromist-cream   #FBF3E4  selected chip / section fill
+ *   --aromist-sand    #EFE5D3  subtle fill
+ *   --aromist-line    #E6DCC9  hairlines and borders
+ *
+ * Override any of them in the theme (Customizer → Additional CSS) to re-skin
+ * every AROMIST island at once without touching the plugin.
  */
 
 :root {
-	--aromist-ink: #1e1b16;
-	--aromist-gold: #b89635;
-	--aromist-cream: #faf7f1;
-	--aromist-line: #e7e1d6;
-	--aromist-orange: #d97706;
+	--aromist-ink: #241e17;
+	--aromist-soft: #4a4136;
+	--aromist-muted: #7c7266;
+	--aromist-gold: #b4883f;
+	--aromist-gold-deep: #b26a12;
+	--aromist-canvas: #f6f1e7;
+	--aromist-surface: #fffcf6;
+	--aromist-cream: #fbf3e4;
+	--aromist-sand: #efe5d3;
+	--aromist-line: #e6dcc9;
+	--aromist-orange: #b26a12;
 
 	/* Derived tokens (overridable by themes). */
-	--aromist-ink-soft: rgba(30, 27, 22, 0.64);
-	--aromist-gold-soft: rgba(184, 150, 53, 0.28);
+	--aromist-ink-soft: rgba(36, 30, 23, 0.64);
+	--aromist-gold-soft: rgba(180, 136, 63, 0.28);
 	--aromist-radius: 14px;
 	--aromist-radius-pill: 999px;
-	--aromist-shadow: 0 12px 32px rgba(30, 27, 22, 0.08);
+	--aromist-shadow: 0 12px 32px rgba(36, 30, 23, 0.08);
 }
 
 /* ---------------------------------------------------------------------------
@@ -66,7 +80,7 @@
 	max-width: 100%;
 	margin: 1.25rem 0 1.5rem;
 	padding: 1.25rem 1.5rem;
-	background: #fff;
+	background: var(--aromist-surface);
 	border: 1px solid var(--aromist-line);
 	border-radius: var(--aromist-radius);
 	box-shadow: var(--aromist-shadow);
@@ -96,7 +110,7 @@
 	font-weight: 500;
 	line-height: 1.2;
 	color: var(--aromist-ink);
-	background: #fff;
+	background: var(--aromist-surface);
 	border: 1px solid var(--aromist-line);
 	border-radius: var(--aromist-radius-pill);
 	padding: 0.625rem 1.25rem;
@@ -279,7 +293,7 @@
 	width: 1.75rem;
 	height: 1.75rem;
 	margin-top: 0.25rem;
-	background: #fff;
+	background: var(--aromist-surface);
 	border: 1px solid var(--aromist-gold);
 	border-radius: 50%;
 	color: var(--aromist-gold);
@@ -324,9 +338,9 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	background: #fff;
+	background: var(--aromist-surface);
 	border-top: 1px solid var(--aromist-line);
-	box-shadow: 0 -8px 24px rgba(30, 27, 22, 0.08);
+	box-shadow: 0 -8px 24px rgba(36, 30, 23, 0.08);
 }
 
 .aromist-mobile-nav li {

@@ -1,7 +1,7 @@
 {
  "content": [
   {
-   "id": "ee55732",
+   "id": "c87c07a",
    "elType": "section",
    "settings": {
     "structure": "10",
@@ -19,7 +19,7 @@
    },
    "elements": [
     {
-     "id": "026e66a",
+     "id": "e2e534c",
      "elType": "column",
      "settings": {
       "_column_size": 100,
@@ -35,7 +35,7 @@
      },
      "elements": [
       {
-       "id": "7e0f050",
+       "id": "395fd3e",
        "elType": "widget",
        "settings": {
         "shortcode": "[aromist_guide_cta]"

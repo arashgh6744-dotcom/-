@@ -1,7 +1,7 @@
 {
  "content": [
   {
-   "id": "dafd978",
+   "id": "976065d",
    "elType": "section",
    "settings": {
     "structure": "10",
@@ -37,7 +37,7 @@
    },
    "elements": [
     {
-     "id": "b72bfbe",
+     "id": "8eb8afa",
      "elType": "column",
      "settings": {
       "_column_size": 100,
@@ -53,7 +53,7 @@
      },
      "elements": [
       {
-       "id": "a84e31d",
+       "id": "4d61252",
        "elType": "widget",
        "settings": {
         "title": "وزن مورد نظرت را انتخاب کن",
@@ -77,7 +77,7 @@
        "widgetType": "heading"
       },
       {
-       "id": "64809be",
+       "id": "bdeeba1",
        "elType": "widget",
        "settings": {
         "shortcode": "[aromist_price_per_gram]"
@@ -86,7 +86,7 @@
        "widgetType": "shortcode"
       },
       {
-       "id": "6a1c3f7",
+       "id": "60278dd",
        "elType": "widget",
        "settings": {
         "shortcode": "[aromist_weights]"
@@ -95,7 +95,7 @@
        "widgetType": "shortcode"
       },
       {
-       "id": "8fda3a7",
+       "id": "5990393",
        "elType": "widget",
        "settings": {
         "editor": "جمع هر گزینه = وزن × قیمت هر گرم. قیمت نهایی در سرور دوباره محاسبه می‌شود.",

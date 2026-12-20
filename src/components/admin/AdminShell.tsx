@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   Award,
   Boxes,
+  Download,
   ExternalLink,
   FileText,
   Images,
@@ -58,6 +59,7 @@ const NAV: Array<{ group: string; items: NavItem[] }> = [
     items: [
       { href: '/admin/articles', label: 'مقالات', icon: FileText },
       { href: '/admin/settings', label: 'تنظیمات فروشگاه', icon: Settings },
+      { href: '/go-live', label: 'فایل‌های خروجی وردپرس', icon: Download },
     ],
   },
 ];
